@@ -1,0 +1,85 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC after-nav" style="min-height: 80vh; background-color: var(--lilac-500);">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">Qualification</p>
+            <div class="line-lilac"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>    
+                <a href="<%= linksEN.mentor.settings %>"><p class="textDark">Back to My profile info</p></a>
+            </div>
+
+        </div>
+        <div class="settings-right" style="background-color: var(--lilac-500);">
+            <p class="textDark-c margin-t-20 margin-b-40">
+                Documents proving qualification.<br>
+                They will not be available to other users.<br>
+                Up to 3 images of documents.
+            </p>
+            <% const sensitiveDocs = (myMentor.sensitiveDoc && Array.isArray(myMentor.sensitiveDoc)) ? myMentor.sensitiveDoc : []; %>
+            <% if (sensitiveDocs.length > 0) { %>
+                <% sensitiveDocs.forEach(sensitiveDoc => { %>
+                    <div class="margin-b-10" style="width: 100% ;display: flex; flex-direction: row; justify-content: right; align-items: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" onclick="modalImg('<%= sensitiveDoc.img %>')" class="icon-settting" style="cursor: pointer;" viewBox="0 -960 960 960"><path d="<%= attachment %>"/></svg>    
+                        <p class="textDark" style="width: calc(100% - 150px); cursor: pointer;" onclick="modalImg('<%= sensitiveDoc.img %>')"><%= sensitiveDoc.title %></p>
+                        <form action="/upload/mentor-doc-delete" method="POST" style="display:inline; margin-left: 20px;">
+                            <input type="hidden" name="publicId" value="<%= sensitiveDoc.img_publicId %>">
+                            <button type="submit" class="bt-blue-trans w100px bt-round">Delete</button>
+                        </form>
+                    </div>
+                <% }) %> 
+            <% } %>
+            
+            <% if (sensitiveDocs.length < 3) { %>
+                <button type="button" class="bt-symbol-blue margin-t-40" onclick="modalUploadDoc()">+</button>
+                <% } else { %>
+                <p class="textDark-c margin-t-40">The maximum number of uploaded documents has been reached.</p>
+            <% } %>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= locals.modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= locals.modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= locals.modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>
+
+<!-- Upload document -->
+<div id="modal-upload-doc" class="nodisplay">
+    <div class="modal-box-flex lilac">
+        <p class="textDark-c margin-b-20">Upload the document as image (jpg, jpeg, png)</p>
+        <form id="uploadForm" action="/upload/mentor-doc" method="POST" enctype="multipart/form-data" class="display-column-center margin-b-20">
+            <input type="text" name="docTitle" class="input-with-label" placeholder="Document title" maxlength="100px"> 
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="modalClose('modal-upload-doc')">Cancel</button>
+    </div>
+</div>
+<!-- Modal Img display -->
+<div id="modal_img" class="nodisplay" onclick="modalClose('modal_img')">
+    <img id="modalImg" class="modalImg">
+</div>
+
+<script>
+    const modalDoc = document.getElementById("modal-upload-doc");
+    function modalUploadDoc(index) {
+        modalDoc.removeAttribute("class");
+        modalDoc.setAttribute("class", "modal");
+    }
+
+    function modalImg(url) {
+        const img = document.getElementById("modalImg");
+        img.removeAttribute("src");
+        img.setAttribute("src", url)    
+        const modal =document.getElementById("modal_img");
+        modal.removeAttribute("class");
+        modal.setAttribute("class", "modal_img")    
+    }
+</script>
+

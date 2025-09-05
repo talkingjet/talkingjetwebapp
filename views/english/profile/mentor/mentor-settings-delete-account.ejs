@@ -1,0 +1,34 @@
+<div class="page">
+    <!-- SECTION - COOKIES and DATA-->
+     <div class="row-topC after-nav" style="min-height: 80vh;">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">Delete account</p>
+            <div class="line-lilac"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>    
+                <a href="<%= linksEN.mentor.settings %>"><p class="textDark">Back to My profile info</p></a>
+            </div>
+
+        </div>
+        <div class="settings-right" style="background-color: var(--lilac-500);">
+            <p class="textDark-c margin-t-20">Deleting your account is permanent and cannot be undone.<br>
+                All your data, including your profile and saved content, 
+                will be permanently removed.<br><br>
+                If you're sure, click <b>Delete</b> to proceed.
+            </p>
+            <form class="form-settings" action="/en/mentor/settings-delete-account" method="post">                                                          
+                <input type="submit" class="bt-trans bt-round w160px" value="Delete">
+            </form>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= locals.modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= locals.modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= locals.modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

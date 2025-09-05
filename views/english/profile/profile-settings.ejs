@@ -1,0 +1,59 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC after-nav" style="min-height: 80vh; background-color: var(--green-300);">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">My profile info</p>
+            <div class="profile-line"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>    
+                <a href="<%= linksEN.profile.myProfile %>/<%= locals.myProfileID %>"><p class="textDark">Back to profile</p></a>
+            </div>
+            <div class="line-trans-space"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                <a href="/en/profile/qa/<%= locals.myProfileID %>"><p class="textDark">My wellbeing</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                <a href="<%= linksEN.profile.settingsPassword %>"><p class="textDark">Password</p></a>
+            </div>
+            <div class="line-trans-space"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= cookie %>"/></svg>    
+                <a href="<%= linksEN.profile.settingsNav.cookiesData %>"><p class="textDark">Terms & Privacy</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= bin %>"/></svg>    
+                <a href="<%= linksEN.profile.settingsNav.deleteAccount %>"><p class="textDark">Delete account</p></a>
+                </div>
+        </div>
+        <div class="settings-right">
+            <form class="form-settings" action="/en/profile/profila-info-update" method="post">            
+                <label for="fname" class="textDark-j">First name *</label>
+                <input type="text" id="fname" name="fname" class="input-with-label" value="<%= myProfile.fname %>" maxlength="50">
+                
+                <label for="lname" class="textDark-j">Last name *</label>
+                <input type="text" id="lname" name="lname" class="input-with-label" value="<%= myProfile.lname %>" maxlength="50">
+                
+                <label for="email" class="textDark-j">Email *</label>
+                <input type="text" id="email" name="email" class="input-with-label" value="<%= myProfile.email %>" maxlength="50">
+                                                
+                <label for="description" class="textDark-j">About me | max 300 characters</label>
+                <textarea name="description" class="textarea" id="description" maxlength="300"><%= myProfile.description %></textarea>
+
+                <p class="textDark-c settings-alert"><%= locals.alertText %></p>
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </form>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= locals.modalAlert.class %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20"><%= locals.modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= locals.modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

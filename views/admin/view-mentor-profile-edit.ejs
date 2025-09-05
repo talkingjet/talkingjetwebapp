@@ -1,0 +1,41 @@
+<div class="page">
+    <div id="admin-nav">
+        <a href="/headquarters/view-profile-mentors/<%= myMentor._id %>">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon-nav" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>
+        </a>
+    </div>
+    <!-- SECTION - MENTOR PROFILE INFO UPDATE-->
+     <div class="col-topC" style="min-height: 80vh; background-color: var(--lilac-500);">
+        <div class="sub-form" style="background-color: var(--lilac-500);">
+            <form class="form-settings" action="/headquarters/view-profile-mentors-edit/<%= myMentor._id %>" method="post">            
+                <label for="fname" class="textDark-j">First name *</label>
+                <input type="text" id="fname" name="fname" class="input-with-label" value="<%= myMentor.fname %>" maxlength="50">
+                
+                <label for="lname" class="textDark-j">Last name *</label>
+                <input type="text" id="lname" name="lname" class="input-with-label" value="<%= myMentor.lname %>" maxlength="50">
+                
+                <label for="email" class="textDark-j">Email *</label>
+                <input type="text" id="email" name="email" class="input-with-label" value="<%= myMentor.email %>" maxlength="50">
+                                                
+                <label for="description" class="textDark-j">Short summary about Mentor | max 300 characters</label>
+                <textarea name="description" class="textarea-blog" id="description" maxlength="300"><%= myMentor.description %></textarea>
+                
+                <label for="description2" class="textDark-j">Longer description about Mentor | max 900 characters</label>
+                <textarea name="description2" class="textarea-blog" id="description2" maxlength="900"><%= myMentor.description2 %></textarea>
+
+                <p class="textDark-c settings-alert"><%= locals.alertText %></p>
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </form>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= locals.modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= locals.modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= locals.modalAlert.text %></p>
+        <button class="<%= locals.modalAlert.bt %>" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

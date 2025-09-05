@@ -1,0 +1,173 @@
+<div class="page">
+    <!-- SECTION 1 -->
+    <div class="col-topC pad-40-20 after-nav" style="background-color: var(--green-300);">
+        <div class="sub-title">
+            <p class="textBlueTitle tc"><%= sec1.title %></p>
+            <p class="textDark-j"><%= sec1.text %></p>
+        </div>
+        <div class="box-grid-3pc margin-b-80">
+            <!-- BLOGS -->
+                <% if (sec2.info[0] == "links_not_available" /* blogs are not stored in DB */) { %>
+                    <div class="box-3pc-white" style="cursor:default">
+                        <a href="#">
+                            <p class="textDarkTitle tc"><%= sec1.boxes[0].title %></p>
+                            <div class="img-div-vertical" style="background-image: url('<%= sec1.img[0].img %>')"></div>
+                            <p class="textDark-j"><%= sec1.boxes[0].text %></p>
+                            <div class="col-topR">
+                                <p class="textDark-j"><i><b><br>... coming soon</b></i></p>
+                            </div>
+                        </a>
+                    </div>
+                <% } else { %>
+                    <div class="box-3pc-white">
+                        <a href="/en/blog/list">
+                            <p class="textDarkTitle tc"><%= sec1.boxes[0].title %></p>
+                            <div class="img-div-vertical" style="background-image: url('<%= sec1.img[0].img %>')"></div>
+                            <p class="textDark-j preserve-whitespace"><%= sec1.boxes[0].text %></p>
+                        </a>
+                    </div>    
+                <% } %>
+
+            <!-- VIDEOS -->
+                <% if (sec3.info[0] == "links_not_available" /* videos are not stored in DB */) { %>
+                    <div class="box-3pc-white" style="cursor:default">
+                        <a href="#">
+                            <p class="textDarkTitle tc"><%= sec1.boxes[1].title %></p>
+                            <div class="img-div-vertical" style="background-image: url('<%= sec1.img[1].img %>')"></div>
+                            <p class="textDark-j preserve-whitespace"><%= sec1.boxes[1].text %></p>
+                            <div class="col-topR">
+                                <p class="textDark-j"><i><b><br>... coming soon</b></i></p>
+                            </div>
+                        </a>
+                    </div>
+                <% } else { %>
+                    <div class="box-3pc-white">
+                        <a href="/en/shop/video-list">
+                            <p class="textDarkTitle tc"><%= sec1.boxes[1].title %></p>
+                            <div class="img-div-vertical" style="background-image: url('<%= sec1.img[1].img %>')"></div>
+                            <p class="textDark-j preserve-whitespace"><%= sec1.boxes[1].text %></p>
+                        </a>
+                    </div>
+                <% } %> 
+
+            <!-- COURSES -->
+                <% if (sec4.info[0] == "links_not_available" /* videos are not stored in DB */) { %>
+                    <div class="box-3pc-white" style="cursor:default">
+                        <a href="#">
+                            <p class="textDarkTitle tc"><%= sec1.boxes[2].title %></p>
+                            <div class="img-div-vertical" style="background-image: url('<%= sec1.img[2].img %>')"></div>
+                            <p class="textDark-j preserve-whitespace"><%= sec1.boxes[2].text %></p>
+                            <div class="col-topR">
+                                <p class="textDark-j"><i><b><br>... coming soon</b></i></p>
+                            </div>
+                        </a>
+                    </div>
+                <% } else { %>
+                    <div class="box-3pc-white">
+                        <a href="/en/shop/course-list">
+                            <p class="textDarkTitle tc"><%= sec1.boxes[2].title %></p>
+                            <div class="img-div-vertical" style="background-image: url('<%= sec1.img[2].img %>')"></div>
+                            <p class="textDark-j preserve-whitespace"><%= sec1.boxes[2].text %></p>
+                        </a>
+                    </div>   
+                <% } %>
+
+        </div>
+    </div>
+    <!-- SECTION 2 -->
+    <div class="col-topC pad-120-20" style="background-color: var(--lilac-500);">
+        <div class="sub-title">
+            <p class="textBlueTitle tc"><%= sec2.title %></p>
+            <p class="textDark-j"><%= sec2.text %></p>
+        </div>
+        <div class="box-grid-4pc margin-b-80">
+            <% blogList.forEach(blog => { %>
+                <!-- Add link with ejs blog[0] -->
+                <div class="box-4pc-white" style="cursor:default">
+                    <% if (blog[3] && blog[3].length > 3) { %>
+                        <div class="img-div-horizontal" style="background-image: url('<%= blog[3] %>');"></div>
+                    <% } else { %>
+                        <div class="img-div-horizontal" style="background-image: url('<%= defaultImg %>');"></div>
+                    <% } %> 
+                    <p class="textDarkTitle tc margin-b-10"><%= blog[1] %></p>
+                    <p class="textDark-j preserve-whitespace"><%= blog[2] %></p>
+                </div>
+            <% }) %> 
+        </div>
+        
+        <% if (sec2.info[0] == "links_not_available" /* blogs are not stored in DB */) { %>
+            <div class="col-topR">
+                <p class="textDark-j"><i><b><br>... coming soon</b></i></p>
+            </div>
+        <% } else { %>
+            <div class="col-topR">
+                <a href="/en/blog/list"><button class="bt-trans bt-pad-30 bt-round">More</button></a>
+            </div>         
+        <% } %>
+    </div>
+    <!-- SECTION 3 -->
+    <div class="col-topC pad-120-20" style="background-color: var(--green-300);">
+        <div class="sub-title">
+            <p class="textBlueTitle tc"><%= sec3.title %></p>
+            <p class="textDark-j"><%= sec3.text %></p>
+
+        </div>
+        <div class="box-grid-4pc margin-b-80">
+            <% videoList.forEach(video => { %>
+                <div class="box-4pc-white" style="cursor:default">
+                    <% if (video[3] && video[3].length > 3) { %>
+                        <div class="img-div-horizontal" style="background-image: url('<%= video[3] %>');"></div>
+                    <% } else { %>
+                        <div class="img-div-horizontal" style="background-image: url('<%= defaultImg %>');"></div>
+                    <% } %>                    
+                    <p class="textDarkTitle tc margin-b-10"><%= video[1] %></p>
+                    <p class="textDark-j preserve-whitespace"><%= video[2] %></p>
+                </div>
+            <% }) %> 
+        </div>
+        <% if (sec3.info[0] == "links_not_available" /* videos are not stored in DB */) { %>
+            <div class="col-topR">
+                <p class="textDark-j"><i><b><br>... coming soon</b></i></p>
+            </div>
+        <% } else { %>
+            <div class="col-topR">
+                <a href="/en/shop/video-list"><button class="bt-trans bt-pad-30 bt-round">More</button></a>
+            </div>       
+        <% } %>
+    </div>
+    <!-- SECTION 4 -->
+    <div class="col-topC pad-120-20" style="background-color: var(--lilac-500);" id="self-help-hub-shop-div">
+        <div class="sub-title">
+            <p class="textBlueTitle tc"><%= sec4.title %></p>
+            <p class="textDark-j"><%= sec4.text %></p>
+
+        </div>
+        <div class="box-grid-4pc margin-b-80">
+            <% courseList.forEach(course => { %>
+                <div class="box-4pc-white" style="cursor:default">
+                    <% if (course[5] && course[5].length > 3) { %>
+                        <div class="img-div-horizontal" style="background-image: url('<%= course[5] %>');"></div>
+                    <% } else { %>
+                        <div class="img-div-horizontal" style="background-image: url('<%= defaultImg %>');"></div>
+                    <% } %>
+                    <p class="textDarkTitle tc margin-b-10"><%= course[1] %></p>
+                    <p class="textDark-j preserve-whitespace"><%= course[2] %></p>
+
+                    <div class="line-blue"></div>
+                    <p class="textDark-j">Author: <%= course[3] %></p>
+                    <p class="textDark-j">Price: <b><%= course[4] %>&#8364;</b></p>
+                </div>
+            <% }) %> 
+        </div>
+        <% if (sec4.info[0] == "links_not_available" /* videos are not stored in DB */) { %>
+            <div class="col-topR">
+                <p class="textDark-j"><i><b><br>... coming soon</b></i></p>
+            </div>
+        <% } else { %>
+            <div class="col-topR">
+                <a href="/en/shop/course-list"><button class="bt-trans bt-pad-30 bt-round">More</button></a>
+            </div>      
+        <% } %>
+    </div>
+</div>
+

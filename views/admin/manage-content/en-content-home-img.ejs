@@ -1,0 +1,30 @@
+<div class="page" style="background-color: var(--green-300); ">
+    <div class="admin-nav">
+        <a href="/headquarters" class="admin-nav-a-first"><p class="textDark">ADMIN</p></a>
+        <a href="/headquarters/en-content-home/text" class="admin-nav-a-second"><p class="textDark">HOME - TEXT CONTENT</p></a>
+        <a href="/headquarters/en-content-home/img" class="admin-nav-a-second"><p class="textDark">HOME - IMAGE CONTENT</p></a>
+        <a href="/" class="admin-nav-a-first" target="_blank"><p class="textDark">HOME PUBLIC</p></a>
+    </div>
+    <div class="col-topC" style="min-height: 90vh; margin-top: 20px;">
+        <div class="line-100-white"></div>
+        <p class="textDarkSubTitle margin-t-20 margin-b-20">HOME - manage image content</p>
+    <!-- Section 1 -->
+        <p class="textDarkTitle margin-b-10">Section 1</p>
+        <p class="textDark">Background image:</p>
+        <img src="<%= sec1.imgBg %>" style="width: 200px" class="margin-b-10">
+        <form action="/upload/page-img/<%= sec1._id %>/imgBg/imgBg_publicId" method="POST" enctype="multipart/form-data" class="form-modal margin-b-20 display-column-center">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+        <div class="line-100-white"></div>
+    <!-- Section 4 -->
+        <p class="textDarkTitle margin-b-10">Section 4</p>
+        <p class="textDark">Left side image:</p>
+        <img src="<%= sec4.imgBg %>" style="width: 200px" class="margin-b-10">
+        <form action="/upload/page-img/<%= sec4._id %>/imgBg/imgBg_publicId" method="POST" enctype="multipart/form-data" class="form-modal margin-b-20 display-column-center">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+     </div>
+</div>
+

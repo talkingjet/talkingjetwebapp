@@ -1,0 +1,26 @@
+<div class="page">
+    <!-- SECTION - CONTACT ADMIN-->
+    <div class="col-topC after-nav pad-40-20" style="background-color: var(--green-300); min-height: 80vh;">
+        <div class="sub-form">
+            <p class="textDarkSubTitle margin-b-20">Contact Admin</p>
+            <form action="/message/contact-admin-en?type=client" method="post" style="width: 100%;">
+                <label for="message" class="textDark-j">max 500 characters</label>
+                <textarea type="text" id="message" name="message" class="textarea-blog" maxlength="500"></textarea>
+                <div class="display-row-center margin-t-40" style="width: 100%;">
+                    <input type="submit" class="bt-trans bt-round w160px" value="Send">
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

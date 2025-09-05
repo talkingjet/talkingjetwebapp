@@ -1,0 +1,74 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC after-nav" style="min-height: 80vh; background-color: var(--lilac-500);">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">Mans profila info</p>
+            <div class="line-lilac"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>    
+                <a href="<%= linksLV.mentor.mymentor %>/<%= locals.myMentorID %>"><p class="textDark">Atpakaļ uz profilu</p></a>
+            </div>
+            <div class="line-trans-space"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                <a href="/lv/mentor/set-topics"><p class="textDark">Mentoringa tēmas</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                <a href="/lv/mentor/upload-documents"><p class="textDark">Kvalifikācija</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                <a href="/lv/mentor/settings-level"><p class="textDark">Mentoringa līmenis</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                <a href="/lv/mentor/qa"><p class="textDark">Mana labsajūta</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                    <a href="<%= linksLV.mentor.settingsPassword %>"><p class="textDark">Parole</p></a>
+                </div>
+            <div class="line-trans-space"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= cookie %>"/></svg>    
+                <a href="<%= linksLV.mentor.settingsNav.cookiesData %>"><p class="textDark">Noteikumi un konfidencialitāte</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= bin %>"/></svg>    
+                <a href="<%= linksLV.mentor.settingsNav.deleteAccount %>"><p class="textDark">Dzēst kontu</p></a>
+            </div>
+        </div>
+        <div class="settings-right" style="background-color: var(--lilac-500);">
+            <form class="form-settings" action="/lv/mentor/mentor-info-update" method="post">            
+                <label for="fname" class="textDark-j">Vārds *</label>
+                <input type="text" id="fname" name="fname" class="input-with-label" value="<%= myMentor.fname %>" maxlength="50">
+                
+                <label for="lname" class="textDark-j">Uzvārds *</label>
+                <input type="text" id="lname" name="lname" class="input-with-label" value="<%= myMentor.lname %>" maxlength="50">
+                
+                <label for="email" class="textDark-j">Epasts *</label>
+                <input type="text" id="email" name="email" class="input-with-label" value="<%= myMentor.email %>" maxlength="50">
+                                                
+                <label for="description" class="textDark-j">Īsumā par mani | max 300 rakstzīmes</label>
+                <textarea name="description" class="textarea" id="description" maxlength="300"><%= myMentor.description %></textarea>
+                
+                <label for="description2" class="textDark-j">Garāks apraksts par mani | max 900 rakstzīmes</label>
+                <textarea name="description2" class="textarea" id="description2" maxlength="900"><%= myMentor.description2 %></textarea>
+
+                <p class="textDark-c settings-alert"><%= locals.alertText %></p>
+                <input type="submit" class="bt-trans bt-round w160px" value="Saglabāt">
+            </form>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= locals.modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= locals.modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= locals.modalAlert.text %></p>
+        <button class="<%= locals.modalAlert.bt %>" onclick="modalAlertClose()">Labi</button>
+    </div>
+</div>

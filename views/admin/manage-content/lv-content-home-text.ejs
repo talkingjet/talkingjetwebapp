@@ -1,0 +1,75 @@
+<div class="page" style="background-color: var(--green-300); ">
+    <div class="admin-nav">
+        <a href="/headquarters" class="admin-nav-a-first"><p class="textDark">ADMIN</p></a>
+        <a href="/headquarters/lv-content-home/text" class="admin-nav-a-second"><p class="textDark">HOME - TEXT CONTENT</p></a>
+        <a href="/headquarters/lv-content-home/img" class="admin-nav-a-second"><p class="textDark">HOME - IMAGE CONTENT</p></a>
+        <a href="/lv" class="admin-nav-a-first" target="_blank"><p class="textDark">HOME PUBLIC</p></a>
+    </div>
+    <div class="col-topC" style="min-height: 90vh; margin-top: 20px;">
+        <div class="line-100-white"></div>
+        <p class="textDarkSubTitle" style="margin-top: 20px;">LV HOME - manage text content</p>
+        <form id="form-content" class="form-content" action="/headquarters/lv-content-home" method="post">
+        <!-- Section 1 -->
+            <p class="textDarkTitle">Section 1</p>
+            <p class="textDark">Title: max characters 100</p>
+            <input type="text" name="sec1Title" class="input-with-label" value="<%= sec1.title %>" maxlength="100">
+            <p class="textDark">Sub title: max characters 300</p>
+            <textarea name="sec1Subtitle" class="textarea-with-label" maxlength="300"><%= sec1.subtitle %></textarea>
+            <div class="profile-line-blue"></div>
+        <!-- Section 2 -->
+            <p class="textDarkTitle">Section 2</p>
+            <p class="textDark">Title: max characters 100</p>
+            <input type="text" name="sec2Title" class="input-with-label" value="<%= sec2.title %>" maxlength="100">
+            <p class="textDark">Text: max characters 500</p>
+            <textarea name="sec2Text" class="textarea-with-label" maxlength="500"><%= sec2.text[0] %></textarea>
+            <!-- Box 1 -->
+            <p class="textDark margin-t-40">Box 1 title: max characters 100</p>
+            <input type="text" name="sec2Box1Title" class="input-with-label" value="<%= sec2.boxes[0].title %>" maxlength="100">
+            <p class="textDark">Box 1 text: max characters 300</p>
+            <textarea name="sec2Box1Text" class="textarea-with-label" maxlength="300"><%= sec2.boxes[0].text %></textarea>
+            <!-- Box 2 -->
+            <p class="textDark margin-t-40">Box 2 title: max characters 100</p>
+            <input type="text" name="sec2Box2Title" class="input-with-label" value="<%= sec2.boxes[1].title %>" maxlength="100">
+            <p class="textDark">Box 2 text: max characters 300</p>
+            <textarea name="sec2Box2Text" class="textarea-with-label" maxlength="300"><%= sec2.boxes[1].text %></textarea>
+            <!-- Box 3 -->
+            <p class="textDark margin-t-40">Box 3 title: max characters 100</p>
+            <input type="text" name="sec2Box3Title" class="input-with-label" value="<%= sec2.boxes[2].title %>" maxlength="100">
+            <p class="textDark">Box 3 text: max characters 300</p>
+            <textarea name="sec2Box3Text" class="textarea-with-label" maxlength="300"><%= sec2.boxes[2].text %></textarea>
+            <div class="profile-line-blue"></div>
+        <!-- Section 3 -->
+            <p class="textDarkTitle">Section 3</p>
+            <p class="textDark">Title: max characters 100</p>
+            <input type="text" name="sec3Title" class="input-with-label" value="<%= sec3.title %>" maxlength="100">
+            <p class="textDark">Text: max characters 500</p>
+            <textarea name="sec3Text" class="textarea-with-label" maxlength="500"><%= sec3.text[0] %></textarea>
+            <!-- Box 1 -->
+            <p class="textDark margin-t-40">Box 1 title: max characters 20</p>
+            <input type="text" name="sec3Box1Title" class="input-with-label" value="<%= sec3.boxes[0].title %>" maxlength="20">
+            <!-- Box 2 -->
+            <p class="textDark margin-t-40">Box 2 title: max characters 20</p>
+            <input type="text" name="sec3Box2Title" class="input-with-label" value="<%= sec3.boxes[1].title %>" maxlength="20">
+            <!-- Box 3 -->
+            <p class="textDark margin-t-40">Box 3 title: max characters 20</p>
+            <input type="text" name="sec3Box3Title" class="input-with-label" value="<%= sec3.boxes[2].title %>" maxlength="20">
+            <div class="profile-line-blue"></div>
+
+
+            <div class="display-row-center" style="width: 100%; margin: 40px 0px 80px 0px;">
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </div>
+            
+        </form>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

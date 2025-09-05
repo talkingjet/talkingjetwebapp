@@ -1,0 +1,231 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="row-topC after-nav profile-backbround">
+        <div class="user-left">
+            <img src="<%= myMentor.imgP %>" onclick="modalUpload()" class="user-img-mentor">
+            <p class="textDark"><%= myMentor.fname %> <%= myMentor.lname %></p>
+            <div class="line-lilac"></div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= location %>"/></svg>    
+                <p class="textDark">Lokācija <%= myMentor.location[0] %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= person %>"/></svg>    
+                <p class="textDark">Pievienots <%= month[myMentor.createdAt.getMonth()] %> <%= myMentor.createdAt.getFullYear()%></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= fillerIcons.globe %>"/></svg>    
+                    <% myMentor.language.forEach(lang => { %>
+                        <p class="textDark" style="margin-right: 10px;"><%= lang.toUpperCase() %></p>
+                    <% }) %>             
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= starTwo %>"/></svg>    
+                <% if (!myMentor.rate) { %>
+                    <p class="textDark">Vēl nav vērtējuma</p>
+                <% } else { %>
+                    <p class="textDark">Novērtējums <%= myMentor.rate %></p>
+                <% } %>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= fillerIcons.star %>"/></svg>    
+                <% if (myMentor.level && myMentor.level[0] === 0) { %>
+                    <p class="textDark">Mentora līmenis — Mentors</p>
+                <% } %>
+                <% if (myMentor.level && myMentor.level[0] === 1) { %>
+                    <p class="textDark">Mentora līmenis — Advancēts mentors</p>
+                <% } %>
+                <% if (myMentor.level && myMentor.level[0] === 2) { %>
+                    <p class="textDark">Mentora līmenis — Profesionāls mentors</p>
+                <% } %> 
+            </div>
+            <div class="line-lilac"></div>
+            <div class="user-info" style="flex-wrap: wrap;">
+                <% myMentor.topics.main.forEach(topic => { %>
+                    <div class="user-topic-mentor-main"><p class="textDark"><%= topic %></p></div>
+                <% }) %> 
+                <% myMentor.topics.others.forEach(topic => { %>
+                    <div class="user-topic-mentor-other"><p class="textDark"><%= topic %></p></div>
+                <% }) %> 
+            </div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><i><%= myMentor.description %></i></p>
+            </div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><%= myMentor.description2 %></p>
+            </div>
+        </div>
+        <div class="user-right color-mentor">
+            <p class="textDark-j margin-b-20" style="margin-top: 40px;">Pieejams grafiks</p>
+            <div class="user-info-column" id="book_session_list" style="align-items: center; width: 100%;"></div>
+        </div>
+     </div>
+</div>
+
+<!-- Booking modal if mentor is Advanced or Profesional with buy bt -->
+<div id="modal-buy" class="nodisplay">
+    <div class="modal-box">
+        <p class="textDarkSubTitle margin-b-20" id="modal-buy-title"></p>
+        <p class="textDark-c margin-b-40" id="modal-buy-text"></p>
+        <form class="form-modal margin-b-20" action="/stripe/checkout/product-mentor" method="post">
+            <input type="text" name="mentorId" id="mentorId" value="<%= locals.myMentorID %>" hidden>
+
+            <input type="submit" class="bt-blue-trans bt-round w300px" value="Pirkt">
+        </form>
+        <button class="bt-trans bt-round w300px margin-t-10" onclick="modalClose('modal-buy')">Atcelt</button>
+    </div>
+</div>
+<!-- Modal for NO subscription -->
+<div id="modal-no-subscription" class="nodisplay">
+    <div class="modal-box">
+        <p class="textDarkSubTitle margin-b-20" id="modal-buy-title"></p>
+        <p class="textDark-c margin-b-40" id="modal-buy-text">Lai rezervētu mentoringa sesiju, Tev ir jābūt abonentam.</p>
+        <form class="form-modal margin-b-20" action="/stripe/connect/checkout/subscription" method="post">
+            <input type="submit" class="bt-blue-trans bt-round w300px" value="Abonēt">
+        </form>
+        <button class="bt-trans bt-round w300px margin-t-10" onclick="modalClose('modal-no-subscription')">Atcelt</button>
+    </div>
+</div>
+<!-- Booking modal step 1 -->
+<div id="modal-login-google" class="nodisplay">
+    <div class="modal-box">
+        <p class="textDarkSubTitle margin-b-20">Booking contains Google Meet.</p>
+        <p class="textDark-c margin-b-40">Lūdzu, verificējiet savu Google kontu.</p>
+        <form class="form-modal margin-b-20" action="/lv/profile/booking-step-1" method="post">
+            <input type="datetime" name="dateTime" id="dateTime"  hidden>
+            <input type="text" name="mentorId" id="mentorId" value="<%= locals.myMentorID %>" hidden>
+
+            <input type="submit" class="bt-blue-trans bt-round w300px" value="Tālāk">
+        </form>
+        <button class="bt-trans bt-round w300px margin-t-10" onclick="modalClose('modal-login-google')">Atcelt</button>
+    </div>
+</div>
+
+<!-- Booking modal step 2 -->
+<div id="modal-book-a-session" class="<%= modalBooking.class %>">
+    <div class="modal-box">
+        <form class="form-modal margin-b-20" action="/lv/profile/booking-step-2" method="post">
+            <label for="topic" class="textDark-c margin-b-10">Izvēlieties mentoringa tēmu</label>    
+            <select id="topic" name="topic" class="input-options margin-b-20">
+                <% myMentor.topics.main.forEach(topic => { %>
+                    <option value="<%= topic %>" class="option"><%= topic %></option>
+                <% }) %> 
+                <% myMentor.topics.others.forEach(topic => { %>
+                    <option value="<%= topic %>" class="option"><%= topic %></option>
+                <% }) %> 
+            </select>
+            <label for="dm" class="textDark-c margin-b-10">Īsa ziņa mentoram (ne vairāk kā 300 rakstzīmes)</label>
+            <textarea name="dm" id="dm" class="textarea-with-label" maxlength="300"></textarea>
+            <input type="submit" class="bt-trans bt-round w160px" value="Rezervēt">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="bookSession(0)">Atcelt</button>
+    </div>
+</div>
+
+<!-- Alert modal -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textDarkSubTitle margin-b-20"><%= modalAlert.title %></p>
+        <% modalAlert.text.forEach(text => { %>
+            <p class="textDark-c margin-b-40"><%= text %></p>
+        <% }) %>  
+        <button class="bt-trans bt-round w300px margin-t-10" onclick="modalAlertClose()">Aizvērt</button>
+    </div>
+</div>
+
+<!-- Veto modal if user is the same as mentor -->
+<div id="modal-the-same-user" class="<%= theSameUser.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textDarkSubTitle margin-b-20"><%= theSameUser.title %></p>
+        <p class="textDark-c"><%= theSameUser.text %></p>
+    </div>
+</div>
+
+<script>
+/* Convert UTC to display */
+const utcTimeTable = <%- JSON.stringify(timeTable) %>;
+const subscription = <%- JSON.stringify(myProfile.subscriptionId || null) %>;
+const mentorId = <%- JSON.stringify(myMentor._id) %>;
+const mentorLevel = <%- JSON.stringify(myMentor.level[0]) %>;
+const price = <%- JSON.stringify(myMentor.stripe.eur) || 0 %>;
+const profileCredit = <%- JSON.stringify(myProfile.bookingCredits) || [] %>;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const list = document.getElementById('book_session_list');
+    console.log(profileCredit)
+    console.log(mentorLevel)
+    console.log(subscription)
+    console.log("Hello Ance")
+        if (Array.isArray(utcTimeTable)) {
+            utcTimeTable.forEach((utc, idx) => {
+                //convert date and time to local
+                const utcDateTime = new Date(utc);
+                const localDate = utcDateTime.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const localTime = utcDateTime.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit'})
+
+                let modalBuyTitle = document.getElementById('modal-buy-title');
+                let modalBuyText = document.getElementById('modal-buy-text');
+
+
+                //button
+                const button = document.createElement('button');
+                button.setAttribute("class", "bt-blue-trans w100 bt-round margin-b-10");
+                button.setAttribute("style", "display: flex; flex-direction: row; align-items: center;");
+                if (mentorLevel == "1" && !profileCredit.includes(mentorId) && subscription ) {
+                    //Advanced mentor - buy the session
+                    button.setAttribute("onclick", `openMedal('modal-buy', '${utc}')`);
+                    modalBuyTitle.innerHTML = "Advancēts mentors";
+                    modalBuyText.innerHTML = `Mentora stundas likme ir ${price}&#8364;`;
+                } else if (mentorLevel == "2" && !profileCredit.includes(mentorId) && subscription ) {
+                    //Professioal mentor - buy the session
+                    button.setAttribute("onclick", `openMedal('modal-buy', '${utc}')`);
+                    modalBuyTitle.innerHTML = "Profesionāls mentors";
+                    modalBuyText.innerHTML = `Mentora stundas likme ir ${price}&#8364;`;
+                } else if (!subscription){
+                    button.setAttribute("onclick", `openMedal('modal-no-subscription', '${utc}')`)   
+                } else {
+                    button.setAttribute("onclick", `openMedal('modal-login-google', '${utc}')`)   
+                }
+
+                //date
+                const dateP = document.createElement('p');
+                dateP.setAttribute("style", "width: 50%;")
+                dateP.textContent = localDate;
+                button.appendChild(dateP);
+                //time
+                const timeP = document.createElement('p');
+                timeP.setAttribute("style", "width: 50%;")
+                timeP.textContent = localTime;
+                button.appendChild(timeP);
+
+                list.appendChild(button)
+            });
+        }
+});
+
+    function openMedal(modalName, datetime) {
+        const modal = document.getElementById(modalName);
+        modal.removeAttribute("class");
+        modal.setAttribute("class", "modal");
+        console.log(datetime);
+        const input = document.getElementById("dateTime");
+        input.setAttribute("value", datetime)
+    }
+
+    function loginGoogle(open) {
+        const modal = document.getElementById("modal-login-google");
+        switch (open) {
+            case 1:
+                modal.removeAttribute("class");
+                modal.setAttribute("class", "modal");
+                break;
+            case 0:
+                modal.removeAttribute("class");
+                modal.setAttribute("class", "nodisplay");
+                break;
+            default:
+                break;
+        }
+    }
+
+</script>

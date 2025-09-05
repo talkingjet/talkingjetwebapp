@@ -1,0 +1,49 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC after-nav" style="min-height: 80vh; background-color: var(--green-300);">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">My wellbeing</p>
+            <div class="profile-line"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>    
+                <a href="<%= linksEN.profile.settings %>"><p class="textDark">Back to My profile info</p></a>
+            </div>
+            <div class="profile-line"></div>
+            <div class="margin-t-20"></div>
+            <% myProfile.qa.answ.forEach(function(a, index) { %>
+                <div class="user-info-column">
+                    <p class="textDark tc"><b><%= questions2025[index].text %></b></p>
+                    <p class="textDark-c margin-b-20"><i><%= a %></i></p>
+                </div>            
+            <% }) %> 
+        </div>
+        <div class="settings-right">
+            <form class="form-100w" action="/en/profile/qa/<%= locals.myProfileID %>" method="post">          
+                <!-- Questionnaire -->
+                <% questions2025.forEach((q, index) => { %>
+                    <div class="question">
+                      <p class="textDarkBig tc" style="margin: 60px 0px 20px 0px;"><%= q.text %></p>
+                
+                      <% q.options.forEach(option => { %>
+                        <label class="option textDark">
+                          <input type="radio" name="question<%= index + 1 %>" value="<%= option %>" required>
+                          <span><%= option %></span>
+                        </label>
+                      <% }) %>
+                    </div>
+                <% }) %>
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </form>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-c margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalClose('modal-alert')">Ok</button>
+    </div>
+</div>

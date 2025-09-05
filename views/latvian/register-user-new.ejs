@@ -1,0 +1,88 @@
+<div class="page">
+    <!-- SECTION LOGIN-->
+    <div class="row-topC after-nav" style="background-color: var(--lilac-500);">
+        <div class="register-left">
+            <p class="textBlueTitle">Izveidot TalkingJet kontu</p>
+
+            <form class="form-register" action="/lv/register-user" method="post">
+                <input type="text" id="lname" name="fname" placeholder="Vārds" class="input" maxlength="50" required>
+                <input type="text" id="fname" name="lname" placeholder="Uzvārds" class="input" maxlength="50" required>
+                <p class="textDark-c margin-t-20">
+                    Pakalpojumu sniegšanai mēs izmantojam Google Meet. 
+                    Lūdzam reģistrējoties izmantot aktīvu Google e-pasta adresi.                
+                </p>
+                <input type="email" id="email" name="email" placeholder="Epasts" class="input" maxlength="50" required>
+                <p class="textDark" style="margin-top: 20px;">Parolei jāsastāv no:</p>
+                <p class="textDark">
+                    Vismaz 8 rakstu zīmēm<br>
+                    Vienam lielajam burtam<br>
+                    Vienam mazajam burtam<br>
+                    Vienam ciparam<br>
+                    Vienai īpašajai rakstzīmei
+                </p>
+                <input type="password" id="password" name="password" placeholder="Parole" class="input" maxlength="50" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" required>
+
+                <label for="location" style="margin-top: 20px;"><p class="textDark">Valsts:</p></label>
+                <select name="location" id="location" class="input">
+                    <option value="-">- - -</option>
+                    <% countryList.forEach(function(country) { %>
+                      <option value="<%= country %>"><%= country %></option>
+                    <% }); %>
+                </select>
+
+                <label for="birthD" style="margin-top: 20px;"><p class="textDark">Dzimšanas datums:</p></label>
+                <input type="date" id="birthD" name="birthD" class="input" required>
+
+                <p class="textDark-c margin-t-80 margin-b-80">
+                    Pievienojoties Tu piekrīti TalkingJet
+                    <a href="<%= linksLV.terms.terms %>" style="color: var(--blue-700); font-weight: bold;">Lietošanas noteikumiem</a>
+                    un laiku pa laikam saņemt no mums e-pastus.<br>
+                    Lūdzu, izlasiet mūsu
+                    <a href="<%= linksLV.terms.privacy %>" style="color: var(--blue-700); font-weight: bold;">Privātuma politiku</a>
+                    lai uzzinātu, kā mēs izmantojam Tavus personas datus.
+                </p>
+                <div class="display-row-center">
+                    <input type="checkbox" name="agree" id="agree" class="checkbox" style="margin-right: 10px;">
+                    <p class="textDark">Piekrītu</p>
+                </div>
+                <button class="bt-trans bt-10 w300px margin-t-20 margin-b-20">Turpināt</button>
+            </form>
+
+            <a href="/auth/google"><button class="bt-trans bt-10 w300px">Reģistrēties ar Google</button></a>
+
+
+            <p class="textDark-c" style="margin-top: 40px;">
+                Jūs pašlaik atrodaties klienta profilā.<br>Lai kļūtu par mentoru, pārslēdzieties uz
+                <a href="/lv/mentor/register-mentor" style="color: var(--blue-700); font-weight: bold;">Kļūt par mentoru</a>
+                lapu.
+            </p>
+        </div>
+        <div class="register-right" style="background-image: url('<%= sec1.imgBg %>');"></div>
+     </div>
+</div>
+
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div id="modal-alert-box" class="modal-box" style="background-color: var(--green-300);">
+        <p class="textBlueTitle tc margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-c margin-b-40"><%= modalAlert.text %></p>
+
+        <button class="bt-trans bt-round w160px" onclick="modalAlert(0)">Aizvērt</button>
+    </div>
+</div>
+<script>
+    function modalAlert(open) {
+        const modal = document.getElementById ("modal-alert")
+        switch (open) {
+            case 1:
+                modal.removeAttribute("class");
+                modal.setAttribute("class", "modal")
+                break;
+            case 0:
+                modal.removeAttribute("class");
+                modal.setAttribute("class", "nodisplay")
+                break;
+            default:
+                break;
+        }
+    }
+</script>

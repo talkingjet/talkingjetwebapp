@@ -1,0 +1,94 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+    <div id="admin-nav">
+        <a href="/headquarters/view-profile-clients/<%= myProfile._id %>">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon-nav" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>
+        </a>
+    </div>
+     <div class="col-topC pad-40-20" style="min-height: 100vh;">
+        <p class="textDarkSubTitle tc">Booked sessions</p>
+        <div class="sub-list">
+            <div class="line-blue"></div>
+            <% if (paginatedList && paginatedList.length > 0) { %>
+                <% paginatedList.forEach(booking => { %>
+                    <div class="list-item">
+                        <div class="list-item-l">
+                            <p class="textDark localDateTimeItem" data-booking-id="<%= booking.id %>"></p>
+                        </div>
+                        <div class="list-item-c">
+                            <p class="textBlue margin-b-10"><%= booking.topic %>: <%= booking.fname %> <%= booking.lname %></p>
+                            <% booking.dm.forEach(dm => { %>
+                                <div class="list-item-with-icon">
+                                    <% if (dm[0] === "c") { %>
+                                        <div class="icon-list-dm" style="background-color: var(--green-500);"></div>
+                                    <% } else if (dm[0] === "m") { %>
+                                        <div class="icon-list-dm" style="background-color: var(--blue-700);"></div>
+                                    <% } else { %>
+                                        <div class="icon-list-dm" style="background-color: var(--text-dark);"></div>
+                                    <% } %> 
+                                    <p class="textDark" style="width: calc(100% - 30px);"><%= dm[1] %></p>
+                                </div>
+                            <% }) %> 
+                        </div>
+                        <div class="list-item-rating" style="justify-content: center;">
+                            <div class="rating-stars">
+                                <% if (booking.status === "Finished" && booking.rate) { %>
+                                    <% for(let i = 0; i < booking.rate[0]; i++) { %>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-list-rating" viewBox="0 -960 960 960"><path d="<%= star %>"/></svg>    
+                                    <% } %>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="line-blue"></div>
+                <% }) %>
+            <% } else { %>
+                <div class="list-item">
+                    <div class="list-item-c">
+                        <p class="textDark">No booked sessions yet</p>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+        <% if (paginatedList.length > perPage) { %>
+            <div class="pagination">
+            <% if (page > 1) { %>
+              <a href="/en/profile/book-session?page=<%= page - 1 %>">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon rotate180" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>    
+              </a>
+            <% } %>
+          
+            <% for (let i = 1; i <= totalPages; i++) { %>
+              <a href="/en/profile/book-session?page=<%= i %>" class="<%= i === page ? 'active' : '' %>"><%= i %></a>
+            <% } %>
+          
+            <% if (page < totalPages) { %>
+              <a href="/en/profile/book-session?page=<%= page + 1 %>" class="pagination-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>
+              </a>
+            <% } %>
+            </div>
+        <% } %>
+     </div>
+</div>
+
+
+<script>
+/* Convert UTC to display */
+const paginatedList = <%- JSON.stringify(paginatedList) %>;
+document.addEventListener('DOMContentLoaded', function() {
+    if (Array.isArray(paginatedList)) {
+        paginatedList.forEach(booking => {
+            const utcDateTime = new Date(booking.date);
+            const localDate = utcDateTime.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const localTime = utcDateTime.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+            // Find the corresponding p tag
+            const p = document.querySelector(`.localDateTimeItem[data-booking-id="${booking.id}"]`);
+            if (p) {
+                p.innerHTML = `${localDate}<br>${localTime}`;
+            }
+        });
+    }
+});
+
+</script>

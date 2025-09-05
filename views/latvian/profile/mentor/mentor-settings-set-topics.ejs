@@ -1,0 +1,52 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC after-nav" style="min-height: 80vh; background-color: var(--lilac-500);">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">Mentoringa tēmas</p>
+            <div class="line-lilac"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>    
+                <a href="<%= linksLV.mentor.settings %>"><p class="textDark">Atpakaļ uz Mana profila info</p></a>
+            </div>
+
+        </div>
+        <div class="settings-right" style="background-color: var(--lilac-500);">
+            <form class="form-100w margin-t-40" action="/en/mentor/set-topics?redirect=redirect_settings" method="post">
+                <p class="textDark-c margin-b-20">
+                    Lūdzu, norādiet, par kuru no šīm tēmām jūs vadīsiet mentoringa sesijas.
+                </p>
+                <div class="checkboxDiv margin-b-40">
+                    <% titles.forEach(function(title, index) { %>
+                        <div class="margin-b-10">
+                          <label class="textDark">
+                            <input type="checkbox" name="selectedTopics" value="<%= title %>" <%= myMentor.topics.main && myMentor.topics.main.includes(title) ? 'checked' : '' %>>
+                            <%= title %>
+                          </label>
+                        </div>
+                      <% }) %>
+                </div>
+                <p class="textDark-c margin-b-20">
+                    Varat arī piedāvāt savas tēmas.              
+                </p>
+                <input type="text" class="input" name="topicOther1" value="<%= myMentor.topics.others && myMentor.topics.others[0] ? myMentor.topics.others[0] : '' %>">
+                <input type="text" class="input" name="topicOther2" value="<%= myMentor.topics.others && myMentor.topics.others[1] ? myMentor.topics.others[1] : '' %>">
+                <input type="text" class="input" name="topicOther3" value="<%= myMentor.topics.others && myMentor.topics.others[2] ? myMentor.topics.others[2] : '' %>">
+
+                <p class="textDark-c settings-alert"><%= locals.alertText %></p>
+                <input type="submit" class="bt-trans bt-round w160px" value="Saglabāt">
+            </form>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Modal -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalClose('modal-alert')">Labi</button>
+    </div>
+</div>
+
+

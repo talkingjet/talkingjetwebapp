@@ -1,0 +1,35 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="row-topC after-nav profile-backbround">
+        <div class="user-left">
+            <img src="<%= myProfile.imgP %>" onclick="modalUpload()" class="user-img-profile">
+            <p class="textDark"><%= otherProfile.fname %> <%= otherProfile.lname %></p>
+            <div class="profile-line"></div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= location %>"/></svg>    
+                <p class="textDark">Lokācija <%= otherProfile.location[0] %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= person %>"/></svg>    
+                <p class="textDark">Pievienots <%= month[otherProfile.createdAt.getMonth()] %> <%= otherProfile.createdAt.getFullYear()%></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= starTwo %>"/></svg>    
+                <% if (!myProfile.rate) { %>
+                    <p class="textDark">Vēl nav vērtējuma</p>
+                <% } else { %>
+                    <p class="textDark">Novērtējums <%= myProfile.rate %></p>
+                <% } %>
+            </div>
+            <div class="profile-line"></div>
+        </div>
+        <div class="user-right">
+            <p class="textDark-j" style="margin-top: 40px;">Par mani</p>
+            <div class="line-100-white"></div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><%= myProfile.description %></p>
+            </div>
+
+        </div>
+     </div>
+</div>

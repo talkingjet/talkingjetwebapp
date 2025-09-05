@@ -1,0 +1,90 @@
+<div class="page">
+    <!-- SECTION LOGIN-->
+    <div class="row-topC after-nav" style="background-color: var(--lilac-500);">
+        <div class="register-left">
+            <p class="textBlueTitle">Create a TalkingJet account</p>
+
+            <form class="form-register" action="/en/register-user" method="post">
+                <input type="text" id="lname" name="fname" placeholder="Name" class="input" maxlength="50" required>
+                <input type="text" id="fname" name="lname" placeholder="Surname" class="input" maxlength="50" required>
+                <p class="textDark-c margin-t-20">
+                    We use Google Meet to provide services.
+                    Please use an active Google email when signing up.
+                </p>
+                <input type="email" id="email" name="email" placeholder="Email" class="input" maxlength="50" required>
+                <p class="textDark" style="margin-top: 20px;">Password must contain:</p>
+                <p class="textDark">
+                    At least 8 characters<br>
+                    One uppercase letter<br>
+                    One lowercase letter<br>
+                    One number<br>
+                    One special character
+                </p>
+                <input type="password" id="password" name="password" placeholder="Password" class="input" maxlength="50" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" required>
+
+                <label for="location" style="margin-top: 20px;"><p class="textDark">Country:</p></label>
+                <select name="location" id="location" class="input">
+                    <option value="-">- - -</option>
+                    <% countryList.forEach(function(country) { %>
+                      <option value="<%= country %>"><%= country %></option>
+                    <% }); %>
+                </select>
+
+                <label for="birthD" style="margin-top: 20px;"><p class="textDark">Date of birth:</p></label>
+                <input type="date" id="birthD" name="birthD" class="input" required>
+
+                <p class="textDark-c" style="margin: 20px 0px 10px 0px;">
+                    By joining, you agree to the TalkingJet<br>
+                    <a href="<%= linksEN.terms.terms %>" style="color: var(--blue-700); font-weight: bold;">Terms of Service</a>
+                    and to occasionally receive emails from us.<br>
+                    Please read our
+                    <a href="<%= linksEN.terms.privacy %>" style="color: var(--blue-700); font-weight: bold;">Privacy Policy</a>
+                    to learn how we use your personal data.
+                </p>
+                <div class="display-row-center">
+                    <input type="checkbox" name="agree" id="agree" class="checkbox" style="margin-right: 10px;">
+                    <p class="textDark">I agree</p>
+                </div>
+                <button class="bt-trans bt-10 w300px margin-t-20 margin-b-20">Continue</button>
+
+                <!-- <input type="submit" id="bt-login" class="bt-login" value="Continue"> -->
+            </form>
+
+            <a href="/auth/google"><button class="bt-trans bt-10 w300px">Sign up with Google</button></a>
+
+
+            <p class="textDark-c" style="margin-top: 40px;">
+                You are currently in customer profile.<br>To become a mentor, switch to
+                <a href="/en/mentor/register-mentor" style="color: var(--blue-700); font-weight: bold;">Become a mentor</a>
+                page
+            </p>
+        </div>
+        <div class="register-right" style="background-image: url('<%= sec1.imgBg %>');"></div>
+     </div>
+</div>
+
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div id="modal-alert-box" class="modal-box" style="background-color: var(--green-300);">
+        <p class="textBlueTitle tc margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-c margin-b-40"><%= modalAlert.text %></p>
+
+        <button class="bt-trans bt-round w160px" onclick="modalAlert(0)">Close</button>
+    </div>
+</div>
+<script>
+    function modalAlert(open) {
+        const modal = document.getElementById ("modal-alert")
+        switch (open) {
+            case 1:
+                modal.removeAttribute("class");
+                modal.setAttribute("class", "modal")
+                break;
+            case 0:
+                modal.removeAttribute("class");
+                modal.setAttribute("class", "nodisplay")
+                break;
+            default:
+                break;
+        }
+    }
+</script>

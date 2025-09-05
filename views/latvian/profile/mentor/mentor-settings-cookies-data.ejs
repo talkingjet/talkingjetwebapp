@@ -1,0 +1,41 @@
+<div class="page">
+    <!-- SECTION - COOKIES and DATA-->
+     <div class="row-topC after-nav" style="min-height: 80vh;">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">Noteikumi un konfidencialitāte</p>
+            <div class="line-lilac"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>    
+                <a href="<%= linksLV.mentor.settings %>"><p class="textDark">Atpakaļ uz Mana profila info</p></a>
+            </div>
+
+        </div>
+        <div class="settings-right" style="background-color: var(--lilac-500);">
+            <a href="<%= linksLV.terms.privacy %>"><p class="textBlue-a margin-t-20">Privātuma politika</p></a>
+            <a href="<%= linksLV.terms.cookie %>"><p class="textBlue-a margin-t-20">Sīkfailu politika</p></a>
+            <a href="<%= linksLV.terms.termsM %>"><p class="textBlue-a">Mentora lietošanas noteikumi</p></a>
+            <form class="form-settings" action="/lv/mentor/settings-change-cookies-policy" method="post">            
+                <label for="cookiePolicy" class="textDark-c margin-b-10">
+                    Izmantojot mūsu tīmekļa vietni, TU apliecini, ka esi izlasījis un sapratis Privātuma politiku, Sīkfailu politiku un Mentor lietošanas noteikumus.                
+                </label>
+
+                <input type="checkbox" id="cookiePolicy" name="cookiePolicy" class="checkbox-big margin-b-20" checked>
+                                                
+                <input type="submit" class="bt-trans bt-round w160px" value="Saglabāt">
+            </form>
+            <div class="line-100-white"></div>
+            <p class="textDark margin-b-20">Lejupielādēt profila datus</p>
+            <a href="/download/export-user-data-mentor-lv"><button class="bt-trans bt-round w160px">Lejupielādēt</button></a>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= locals.modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= locals.modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= locals.modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Labi</button>
+    </div>
+</div>

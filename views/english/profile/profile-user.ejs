@@ -1,0 +1,182 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="row-topC after-nav profile-backbround">
+        <div class="user-left">
+            <img src="<%= myProfile.imgP %>" onclick="modalUpload()" class="user-img-profile">
+            <p class="textDark"><%= myProfile.fname %> <%= myProfile.lname %></p>
+            <div class="profile-line"></div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= location %>"/></svg>    
+                <p class="textDark">Located in <%= myProfile.location[0] %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= person %>"/></svg>    
+                <p class="textDark">Joined in <%= month[myProfile.createdAt.getMonth()] %> <%= myProfile.createdAt.getFullYear()%></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= starTwo %>"/></svg>    
+                <% if (!myProfile.rate) { %>
+                    <p class="textDark">No rating yet</p>
+                <% } else { %>
+                    <p class="textDark">Rating of <%= myProfile.rate %></p>
+                <% } %>
+            </div>
+            
+            <div class="user-info">
+                <% if (myProfile.description && myProfile.description > 0) { %>
+                    <div class="profile-line"></div>
+                    <p class="textDark-j preserve-whitespace"><%= myProfile.description %></p>
+                <% } %>
+            </div>
+
+        </div>
+        <div class="user-right color-user">
+            <div class="user-info" style="margin-top: 40px;">
+                <p class="textDarkSubTitle">Hi</p>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-hand" viewBox="0 -960 960 960"><path d="<%= hand %>"/></svg>
+                <p class="textDarkSubTitle"><%= myProfile.fname %></p>
+            </div>
+            <% if (lastDm) { %>
+                <p class="textDark"><%= lastDm.dm %></p>
+                <div class="profile-line-light"></div>
+            <% } %>
+            <div class="user-info-center">
+                <p class="textDark">Book a session on one of the topics</p>
+            </div>
+            <div class="session-topics margin-b-20">
+                <% titles.forEach(title => { %>
+                    <a href="<%= linksEN.profile.bookSession %>?topic=<%= title.findTitle %>"><button class="bt-green bt-round bt-pad-30"><%= title.title %></button></a>
+                <% }) %> 
+            </div>
+            <div class="user-info-center">
+                <p class="textDark">Booked mentoring sessions</p>
+            </div>
+            <div class="user-info-center">
+                <a href="/en/profile/booked-sessions-list"><p class="textBlue-a">All sessions</p></a>
+            </div>
+            <div class="profile-line-light"></div>
+            <div class="user-info-column" style="align-items: center;" id="subscriptionDiv"></div> 
+            <div class="profile-line-light"></div>
+            <div class="user-info-center">
+                <a href="/en/profile/self-help-purchase-list/<%= locals.myProfileID %>"><p class="textBlue-a">Self-help purchases</p></a>
+            </div>
+            <div class="profile-line-light"></div>
+            <div class="user-info-center">
+                <a href="/en/profile/payment-history"><p class="textBlue-a">Payment history</p></a>
+            </div>
+            <div class="user-info-center">
+                <a href="/en/profile/user/<%= locals.myProfileID %>/<%= locals.myProfileID %>" class="textBlue-a">Preview public profile</a>
+            </div>
+            <div class="user-info-center">
+                <a href="<%= linksEN.profile.settings %>"><p class="textBlue-a">My profile info</p></a>
+            </div>
+            <% if (myProfile.mentorid == "" || myProfile.mentorid == null) { %>
+                <div class="user-info-center">
+                    <a href="/en/mentor/register-mentor-from-client"><p class="textBlue-a">Become a mentor</p></a>
+                </div>               
+            <% } else { %>
+                <div class="user-info-center">
+                    <a href="/en/mentor/switch-to-mentor-cookie/<%= myProfile.mentorid %>"><p class="textBlue-a">Switch to mentor profile</p></a>
+                </div>            
+            <% } %>
+            <div class="profile-line-light"></div>
+            <div class="user-info-center">
+                <a href="/message/contact-admin-en"><p class="textBlue-a">Contact Admin</p></a>
+            </div>
+            <div class="user-info-center">
+                <a href="/log-out"><p class="textBlue-a">Log out</p></a>
+            </div>
+        </div>
+     </div>
+</div>
+<!-------------------------------------------------- MODAL -->
+<!-- Complete registration -->
+<div id="modal-comlete-registration" class="<%= locals.modalReg %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20">You are almost there!</p>
+        <p class="textDark-c margin-b-20">
+            Please check your email and verify the link<br>
+            <i>(if you don't see the email in your inbox, please check your spam or junk folder as well).</i><br>
+        </p>
+    </div>
+</div>
+
+<!-- Upload profile img -->
+<div id="modal-upload" class="nodisplay">
+    <div class="modal-box-flex green">
+        <p class="textDark-c margin-b-20">Upload profile image ( 500 x 500 px )</p>
+        <form action="/upload/profile-img-en" method="POST" enctype="multipart/form-data" class="form-modal margin-b-20">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="modalClose('modal-upload')">Cancel</button>
+
+    </div>
+</div>
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-c margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalClose('modal-alert')">Ok</button>
+    </div>
+</div>
+<!-- Veto because of Admin - restricted -->
+<div id="modal-veto-restrict" class="<%= modalVetoRestrict.class %>">
+    <div class="modal-box-flex green">
+        <p class="textDark-c margin-b-20">Your account is restricted.</p>    
+    </div>
+</div>
+
+<!-- Cancel subscription question -->
+<div id="modal_cancel_sub_q" class="<%= modal_cancel_sub_q %>">
+    <div class="modal-box-flex green">
+        <p class="textDark-c margin-b-20">Are you sure you want to cancel the subscription?</p>
+        <form action="/connect/checkout/unsubscribe" method="POST" enctype="multipart/form-data" class="form-modal margin-b-20">
+            <input type="submit" class="bt-blue-trans bt-round w200px" value="Cancel subscription">
+        </form>
+        <button class="bt-blue-trans bt-round w200px" onclick="modalClose('modal_cancel_sub_q')">Close</button>
+    </div>
+</div>
+
+<script>
+//Convert UTC subscription time and compare
+const subscriptionEnd = <%- JSON.stringify(myProfile.subscriptionEnd || null) %>;
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log(subscriptionEnd)
+    const subscriptionDiv = document.getElementById("subscriptionDiv")
+    // Check if subscriptionEnd exists and is in the future
+    if (subscriptionEnd) {
+        const now = new Date();
+        const endDate = new Date(subscriptionEnd);
+        const localDate = endDate.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+        if (endDate > now) {
+            console.log("Subscription is active");
+            subscriptionDiv.innerHTML = `<p class="textDark-c">Subscription is active until<br>${localDate}</p>
+                                        <button class="bt-blue-trans bt-round w200px margin-t-10" onclick="modalOpen('modal_cancel_sub_q')">Cancel subscription</button>
+                                        `
+        } else {
+            console.log("You have to subscribe");
+            subscriptionDiv.innerHTML = `<form class="form-settings" action="/stripe/connect/checkout/subscription?lang=en" method="post">            
+                                            <input type="submit" class="bt-blue w160px bt-round" value="Subscribe">
+                                        </form>`
+        }
+    } else {
+        console.log("You have to subscribe");
+        subscriptionDiv.innerHTML = `<form class="form-settings" action="/stripe/connect/checkout/subscription?lang=en" method="post">            
+                                        <input type="submit" class="bt-blue w160px bt-round" value="Subscribe">
+                                    </form>`
+
+    }
+});
+
+
+
+//Upload profile img
+    function modalUpload() {
+        const modal =document.getElementById("modal-upload");
+        modal.removeAttribute("class");
+        modal.setAttribute("class", "modal")
+    }
+</script>

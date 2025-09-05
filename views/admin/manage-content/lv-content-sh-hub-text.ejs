@@ -1,0 +1,116 @@
+<div class="page" style="background-color: var(--green-300); ">
+    <div class="admin-nav">
+        <a href="/headquarters" class="admin-nav-a-first"><p class="textDark">ADMIN</p></a>
+        <a href="/headquarters/lv-content-sh-hub/text" class="admin-nav-a-second"><p class="textDark">LV SELF-HELP HUB - TEXT CONTENT</p></a>
+        <a href="/headquarters/lv-content-sh-hub/img" class="admin-nav-a-second"><p class="textDark">LV SELF-HELP HUB - IMAGE CONTENT</p></a>
+        <a href="/lv/self-help-hub" class="admin-nav-a-first" target="_blank"><p class="textDark">LV SELF-HELP HUB PUBLIC</p></a>
+    </div>
+    <div class="col-topC" style="min-height: 90vh; margin-top: 20px;">
+        <a href="/headquarters"><p class="textDark">Back to Admin</p></a>
+        <div class="line-100-white"></div>
+        <p class="textDarkSubTitle" style="margin-top: 20px;">Manage content for LV Self-Help Hub</p>
+        <form id="form-content" class="form-content" action="/headquarters/LV-content-sh-hub" method="post">
+            <!-- Section 1 -->
+            <p class="textDarkTitle">Section 1</p>
+            <p class="textDark">Title: max characters 100</p>
+            <input type="text" name="sec1Title" class="input-with-label" value="<%= sec1.title %>" maxlength="100">
+            <p class="textDark">Text: max characters 500</p>
+            <textarea name="sec1Text" class="textarea-with-label" maxlength="500"><%= sec1.text[0] %></textarea>
+            <!-- Box 1 -->
+            <p class="textDark margin-t-40">Box 1 title: max characters 300</p>
+            <input type="text" name="sec1Box1Title" class="input-with-label" value="<%= sec1.boxes[0].title %>" maxlength="300">
+            <p class="textDark">Box 1 text: max characters 500</p>
+            <textarea name="sec1Box1Text" class="textarea-with-label" maxlength="500"><%= sec1.boxes[0].text %></textarea>
+            <!-- Box 2 -->
+            <p class="textDark margin-t-40">Box 2 title: max characters 300</p>
+            <input type="text" name="sec1Box2Title" class="input-with-label" value="<%= sec1.boxes[1].title %>" maxlength="300">
+            <p class="textDark">Box 2 text: max characters 500</p>
+            <textarea name="sec1Box2Text" class="textarea-with-label" maxlength="500"><%= sec1.boxes[1].text %></textarea>
+            <!-- Box 3 -->
+            <p class="textDark margin-t-40">Box 3 title: max characters 300</p>
+            <input type="text" name="sec1Box3Title" class="input-with-label" value="<%= sec1.boxes[2].title %>" maxlength="300">
+            <p class="textDark">Box 3 text: max characters 500</p>
+            <textarea name="sec1Box3Text" class="textarea-with-label" maxlength="500"><%= sec1.boxes[2].text %></textarea>
+            <div class="profile-line-blue"></div>
+
+            <!-- Section 2 -->
+            <p class="textDarkTitle">Section 2</p>
+            <p class="textDark">Title: max characters 100</p>
+            <input type="text" name="sec2Title" class="input-with-label" value="<%= sec2.title %>" maxlength="100">
+            <p class="textDark">Text: max characters 500</p>
+            <textarea name="sec2Text" class="textarea-with-label" maxlength="500"><%= sec2.text[0] %></textarea>
+            <!-- Box 1 -->
+            <p class="textDark margin-t-40">Blog ID:</p>
+            <input type="text" name="sec2Blog1" class="input-with-label" value="<%= sec2.boxes[0].link %>" maxlength="300">
+            <!-- Box 2 -->
+            <p class="textDark ">Blog ID:</p>
+            <input type="text" name="sec2Blog2" class="input-with-label" value="<%= sec2.boxes[1].link %>" maxlength="300">
+            <!-- Box 3 -->
+            <p class="textDark ">Blog ID:</p>
+            <input type="text" name="sec2Blog3" class="input-with-label" value="<%= sec2.boxes[2].link %>" maxlength="300">
+            <!-- Box 4 -->
+            <p class="textDark ">Blog ID:</p>
+            <input type="text" name="sec2Blog4" class="input-with-label" value="<%= sec2.boxes[3].link %>" maxlength="300">
+            <div class="checkboxDiv-row">
+                <input type="checkbox" name="sec2Available" id="sec2Available" class="checkbox-big" style="margin-right: 10px;" <%= sec2.info && sec2.info[0] === 'links_are_available' ? 'checked' : '' %>>
+                <label for="sec2Available" class="textDark">Blogs are available to users (More button)</label>
+            </div>
+            <div class="profile-line-blue"></div>
+
+            <!-- Section 3 -->
+            <p class="textDarkTitle">Section 3</p>
+            <p class="textDark">Title: max characters 100</p>
+            <input type="text" name="sec3Title" class="input-with-label" value="<%= sec3.title %>" maxlength="100">
+            <p class="textDark">Text: max characters 500</p>
+            <textarea name="sec3Text" class="textarea-with-label" maxlength="500"><%= sec3.text[0] %></textarea>
+            <p class="textDark">Video ID</p>
+            <input type="text" name="sec3Video1" class="input-with-label" value="<%= sec3.boxes[0].link %>" maxlength="100">
+            <p class="textDark">Video ID</p>
+            <input type="text" name="sec3Video2" class="input-with-label" value="<%= sec3.boxes[1].link %>" maxlength="100">
+            <p class="textDark">Video ID</p>
+            <input type="text" name="sec3Video3" class="input-with-label" value="<%= sec3.boxes[2].link %>" maxlength="100">
+            <p class="textDark">Video ID</p>
+            <input type="text" name="sec3Video4" class="input-with-label" value="<%= sec3.boxes[3].link %>" maxlength="100">
+            <div class="checkboxDiv-row">
+                <input type="checkbox" name="sec3Available" id="sec2Available" class="checkbox-big" style="margin-right: 10px;" <%= sec3.info && sec3.info[0] === 'links_are_available' ? 'checked' : '' %>>
+                <label for="sec3Available" class="textDark">Videos are available to users (More button)</label>
+            </div>
+            <div class="profile-line-blue"></div>
+
+            <!-- Section 4 -->
+            <p class="textDarkTitle">Section 4</p>
+            <p class="textDark">Title: max characters 100</p>
+            <input type="text" name="sec4Title" class="input-with-label" value="<%= sec4.title %>" maxlength="100">
+            <p class="textDark">Text: max characters 500</p>
+            <textarea name="sec4Text" class="textarea-with-label" maxlength="500"><%= sec4.text %></textarea>
+            <p class="textDark">Course ID</p>
+            <input type="text" name="sec4Course1" class="input-with-label" value="<%= sec4.boxes[0].link %>" maxlength="100">
+            <p class="textDark">Course ID</p>
+            <input type="text" name="sec4Course2" class="input-with-label" value="<%= sec4.boxes[1].link %>" maxlength="100">
+            <p class="textDark">Course ID</p>
+            <input type="text" name="sec4Course3" class="input-with-label" value="<%= sec4.boxes[2].link %>" maxlength="100">
+            <p class="textDark">Course ID</p>
+            <input type="text" name="sec4Course4" class="input-with-label" value="<%= sec4.boxes[3].link %>" maxlength="100">
+            <div class="checkboxDiv-row">
+                <input type="checkbox" name="sec4Available" id="sec2Available" class="checkbox-big" style="margin-right: 10px;" <%= sec4.info && sec4.info[0] === 'links_are_available' ? 'checked' : '' %>>
+                <label for="sec4Available" class="textDark">Courses are available to users (More button)</label>
+            </div>
+            <div class="profile-line-blue"></div>
+
+            <div class="display-row-center" style="width: 100%; margin: 40px 0px 80px 0px;">
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </div>
+            
+        </form>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

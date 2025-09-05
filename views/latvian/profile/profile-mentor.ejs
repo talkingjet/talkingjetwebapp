@@ -1,0 +1,174 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="row-topC after-nav profile-backbround">
+        <div class="user-left">
+            <img src="<%= myMentor.imgP %>" onclick="modalUpload()" class="user-img-mentor">
+            <p class="textDark"><%= myMentor.fname %> <%= myMentor.lname %></p>
+            <div class="line-lilac"></div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= location %>"/></svg>    
+                <p class="textDark">Lokācija <%= myMentor.location[0] %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= person %>"/></svg>    
+                <p class="textDark">Pievienots <%= month[myMentor.createdAt.getMonth()] %> <%= myMentor.createdAt.getFullYear()%></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= fillerIcons.globe %>"/></svg>    
+                    <% myMentor.language.forEach(lang => { %>
+                        <p class="textDark" style="margin-right: 10px;"><%= lang.toUpperCase() %></p>
+                    <% }) %>             
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= starTwo %>"/></svg>    
+                <% if (!myMentor.rate) { %>
+                    <p class="textDark">Vēl nav vērtējuma</p>
+                <% } else { %>
+                    <p class="textDark">Novērtējums <%= myMentor.rate %></p>
+                <% } %>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= fillerIcons.star %>"/></svg>    
+                <% if (myMentor.level && myMentor.level[0] === 0) { %>
+                    <p class="textDark">Mentora līmenis — Mentors</p>
+                <% } %>
+                <% if (myMentor.level && myMentor.level[0] === 1) { %>
+                    <p class="textDark">Mentora līmenis — Advancēts mentors</p>
+                <% } %>
+                <% if (myMentor.level && myMentor.level[0] === 2) { %>
+                    <p class="textDark">Mentora līmenis — Profesionāls mentors</p>
+                <% } %> 
+            </div>
+            <div class="line-lilac"></div>
+            <div class="user-info" style="flex-wrap: wrap;">
+                <% myMentor.topics.main.forEach(topic => { %>
+                    <div class="user-topic-mentor-main"><p class="textDark"><%= topic %></p></div>
+                <% }) %> 
+                <% myMentor.topics.others.forEach(topic => { %>
+                    <div class="user-topic-mentor-other"><p class="textDark"><%= topic %></p></div>
+                <% }) %> 
+            </div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><i><%= myMentor.description %></i></p>
+            </div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><%= myMentor.description2 %></p>
+            </div>
+        </div>
+        <div class="user-right color-mentor">
+            <% if (lastDm.dm) { %>
+                <p class="textDark margin-t-20">Hi <%= myMentor.fname %>!<br><%= lastDm.dm %></p>
+                <div class="line-100-white"></div>
+            <% } %>
+            <p class="textDark-j margin-b-20" style="margin-top: 40px;">Tuvākās sesijas</p>
+            <div class="user-info-column" id="pendingBooking-list" style="align-items: center; width: 100%;"></div>
+            <div class="user-info-center">
+                <a href="/lv/mentor/booked-sessions-list" class="textBlue-a">Apskatīt visas rezervācijas</a>
+            </div>
+            <div class="user-info-center">
+                <a href="/lv/mentor/available-schedule" class="textBlue-a">Pieejams grafiks</a>
+            </div>
+            <div class="user-info-center">
+                <a href="/lv/mentor/preview/<%= locals.myMentorID %>" class="textBlue-a">Priekšskatīt publisko profilu</a>
+            </div>
+            <div class="user-info-center">
+                <a href="<%= linksEN.mentor.settings %>"><p class="textBlue-a">Mana profila info</p></a>
+            </div>
+            <% if (myMentor.userid == "" || myMentor.userid == null) { %>
+                <div class="user-info-center">
+                    <a href="/lv/register-client-from-mentor"><p class="textBlue-a">Kļūt par klientu</p></a>
+                </div>               
+            <% } else { %>
+                <div class="user-info-center">
+                    <a href="/lv/profile/switch-to-user-cookie/<%= myMentor.userid %>"><p class="textBlue-a">Pārslēgties uz klienta profilu</p></a>
+                </div>            
+            <% } %>
+            <div class="line-100-white"></div>
+            <div class="user-info-center">
+                <a href="/message/contact-admin-lv-mentor"><p class="textBlue-a">Sazinieties ar administratoru</p></a>
+            </div>
+            <div class="user-info-center">
+                <a href="/log-out"><p class="textBlue-a">Iziet</p></a>
+            </div>
+
+        </div>
+     </div>
+</div>
+<!-------------------------------------------------- MODAL -->
+<!-- Complete registration -->
+<div id="modal-comlete-registration" class="<%= locals.modalReg %>">
+    <div class="modal-card" style="background-color: var(--lilac-500);">
+        <p class="textBlueTitle margin-b-20">Tu jau gandrīz esi klāt!</p>
+        <p class="textDark-c margin-b-20">
+            Lūdzu, pārbaudi savu e-pastu un apstiprini saiti<br>
+            <i>(ja e-pastu neatrodi savā iesūtnē, lūdzu, pārbaudi arī surogpasta vai nevēlamā pasta mapi).</i><br>
+        </p>    
+    </div>
+</div>
+<!-- Veto because of the QA -->
+<div id="modal-veto" class="<%= modalVeto.class %>">
+    <div class="modal-box lilac">
+        <p class="textDark-c margin-b-20">
+            Šķiet, ka Tev ir grūts laiks.<br>
+            Atvaino, bet Tu šobrīd nevari būt mentors. Lai būtu efektīvs mentors, Tev pašam ir jābūt stabilā stāvoklī.<br><br>
+            Lūdzu, meklē profesionālu palīdzību savas labsajūtas labad. Tev tas nav jāpārdzīvo vienam.        
+        </p>    
+    </div>
+</div>
+<!-- Veto because of Admin - restricted -->
+<div id="modal-veto-restrict" class="<%= modalVetoRestrict.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textDark-c margin-b-20">Tavs konts ir ierobežots.</p>    
+    </div>
+</div>
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Labi</button>
+    </div>
+</div>
+<!-- Upload profile img -->
+<div id="modal-upload" class="nodisplay">
+    <div class="modal-box-flex lilac">
+        <p class="textDark-c margin-b-20">Augšupielādēt profila attēlu ( 500 x 500 px )</p>
+        <form action="/upload/mentor-img-en" method="POST" enctype="multipart/form-data" class="form-modal margin-b-20">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Saglabāt">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="modalClose('modal-upload')">Atcelt</button>
+    </div>
+</div>
+
+<script>
+    /* Convert UTC to display */
+const pendingBookings = <%- JSON.stringify(pendingBookings) %>;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const list = document.getElementById('pendingBooking-list');
+        if (Array.isArray(pendingBookings)) {
+            pendingBookings.forEach(booking => {
+                const utcDateTime = new Date(booking.startTime);
+                const localDate = utcDateTime.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const localTime = utcDateTime.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit'})
+                //div
+                const itemDiv = document.createElement('div');
+                itemDiv.setAttribute("class", "session-item");
+                itemDiv.innerHTML = `<div class="session-item-left">
+                            <p class="textLight" style="margin-right: 20px;">${localDate}</p>
+                            <p class="textLight" style="margin-right: 20px;">${localTime}</p>
+                        </div>
+                        <p class="textLight">${booking.fname} ${booking.lname}</p>`
+                // add to ejs list div
+                list.appendChild(itemDiv)
+            });
+        }
+});
+
+    function modalUpload() {
+        const modal =document.getElementById("modal-upload");
+        modal.removeAttribute("class");
+        modal.setAttribute("class", "modal")
+    }
+</script>

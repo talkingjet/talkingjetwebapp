@@ -1,0 +1,158 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC" style="min-height: 90vh; background-color: var(--green-300);">
+        <div class="blog-left">
+            <p class="textDarkSubTitle">Edit blog post</p>
+            <div class="profile-line"></div>
+            <div class="setting-link">
+                <a href="/headquarters"><p class="textDark">Admin</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/en/blog/add"><p class="textDark">Back to Blog list</p></a>
+            </div>
+
+            <div class="profile-line"></div>
+            <div class="setting-link">
+                <p class="textDark">
+                    Blog post section types:<br>
+                    <b>1 </b>Text<br>
+                    <b>2 </b>Img | Text<br>
+                    <b>3 </b>Text | Img<br>
+                    <b>0 </b>Empty
+                </p>            </div>
+            <div class="profile-line"></div>
+        </div>
+        <div class="blog-right">
+            <form id="form-blog" class="form-blog" action="/en/blog/edit" method="post">
+                <input type="hidden" name="postID" value="<%= blogPost._id %>">
+                <!-- Title -->
+                <input type="text" name="title" class="input" placeholder="Title max 200" maxlength="200" value="<%= blogPost.title %>">
+                <textarea name="summary" class="textarea" placeholder="Summary max 500" maxlength="500"><%= blogPost.summary %></textarea>
+
+                <div class="profile-line-blue"></div>
+                <!-- Section 1 -->
+                <div class="display-row-center">
+                    <p class="textDark">Section one type:</p>
+                    <input type="text" name="section1Type" class="input-blog-sec-type" max="1" value="<%= blogPost.sections[0]?.type || '' %>">
+                </div>
+                <% if ( blogPost.sections[0].type  == "2" || blogPost.sections[0].type  == "3" ) { %>
+                    <% if ( blogPost.sections[0].img && blogPost.sections[0].img.length > 1) { %>
+                        <img src="<%= blogPost.sections[0].img %>" onclick="modalUpload(0)" class="add-blog-img-upload" >
+                      <% } else { %>
+                        <img src="<%= defaultImg %>" onclick="modalUpload(0)" class="add-blog-img-upload" >
+                    <% } %>
+                <% } %>
+                <input type="text" name="section1bold" class="input" placeholder="Bold text max 500" maxlength="500" value="<%= blogPost.sections[0]?.bold || '' %>">
+                <textarea name="section1" class="textarea-blog" placeholder="Text max 1500" maxlength="1500"><%= blogPost.sections[0]?.text || '' %></textarea>
+                <div class="profile-line-blue"></div>
+                <!-- Section 2 -->
+                <div class="display-row-center">
+                    <p class="textDark">Section two type:</p>
+                    <input type="text" name="section2Type" class="input-blog-sec-type" max="1" value="<%= blogPost.sections[1]?.type || '' %>">
+                </div>
+                <% if ( blogPost.sections[1].type  == "2" || blogPost.sections[1].type  == "3" ) { %>
+                    <% if ( blogPost.sections[1].img && blogPost.sections[1].img.length > 1) { %>
+                        <img src="<%= blogPost.sections[1].img %>" onclick="modalUpload(1)" class="add-blog-img-upload" >
+                      <% } else { %>
+                        <img src="<%= defaultImg %>" onclick="modalUpload(1)" class="add-blog-img-upload" >
+                    <% } %>
+                <% } %>
+                <input type="text" name="section2bold" class="input" placeholder="Bold text max 500" maxlength="500" value="<%= blogPost.sections[1]?.bold || '' %>">
+                <textarea name="section2" class="textarea-blog" placeholder="Text max 1500" maxlength="1500"><%= blogPost.sections[2]?.text || '' %></textarea>
+                <div class="profile-line-blue"></div>
+                <!-- Section 3 -->
+                <div class="display-row-center">
+                    <p class="textDark">Section three type:</p>
+                    <input type="text" name="section3Type" class="input-blog-sec-type" max="1" value="<%= blogPost.sections[2]?.type || '' %>">
+                </div>
+                <% if ( blogPost.sections[2].type  == "2" || blogPost.sections[2].type  == "3" ) { %>
+                    <% if ( blogPost.sections[2].img && blogPost.sections[2].img.length > 1) { %>
+                        <img src="<%= blogPost.sections[2].img %>" onclick="modalUpload(2)" class="add-blog-img-upload" >
+                      <% } else { %>
+                        <img src="<%= defaultImg %>" onclick="modalUpload(2)" class="add-blog-img-upload" >
+                    <% } %>
+                <% } %>
+                <input type="text" name="section3bold" class="input" placeholder="Bold text max 500" maxlength="500" value="<%= blogPost.sections[2]?.bold || '' %>">
+                <textarea name="section3" class="textarea-blog" placeholder="Text max 1500" maxlength="1500"><%= blogPost.sections[2]?.text || '' %></textarea>
+                <div class="profile-line-blue"></div>
+                <!-- Section 4 -->
+                <div class="display-row-center">
+                    <p class="textDark">Section four type:</p>
+                    <input type="text" name="section4Type" class="input-blog-sec-type" max="1" value="<%= blogPost.sections[3]?.type || '' %>">
+                </div>
+                <% if ( blogPost.sections[3].type  == "2" || blogPost.sections[3].type  == "3" ) { %>
+                    <% if ( blogPost.sections[3].img && blogPost.sections[3].img.length > 1) { %>
+                        <img src="<%= blogPost.sections[3].img %>" onclick="modalUpload(3)" class="add-blog-img-upload" >
+                      <% } else { %>
+                        <img src="<%= defaultImg %>" onclick="modalUpload(3)" class="add-blog-img-upload" >
+                    <% } %>
+                <% } %>
+                <input type="text" name="section4bold" class="input" placeholder="Bold text max 500" maxlength="500" value="<%= blogPost.sections[3]?.bold || '' %>">
+                <textarea name="section4" class="textarea-blog" placeholder="Text max 1500" maxlength="1500"><%= blogPost.sections[3]?.text || '' %></textarea>
+                <div class="profile-line-blue"></div>
+                <!-- Section 5 -->
+                <div class="display-row-center">
+                    <p class="textDark">Section five type:</p>
+                    <input type="text" name="section5Type" class="input-blog-sec-type" max="1" value="<%= blogPost.sections[4]?.type || '' %>">
+                </div>
+                <% if ( blogPost.sections[4].type  == "2" || blogPost.sections[4].type  == "3" ) { %>
+                    <% if ( blogPost.sections[4].img && blogPost.sections[4].img.length > 1) { %>
+                        <img src="<%= blogPost.sections[4].img %>" onclick="modalUpload(4)" class="add-blog-img-upload" >
+                      <% } else { %>
+                        <img src="<%= defaultImg %>" onclick="modalUpload(4)" class="add-blog-img-upload" >
+                    <% } %>
+                <% } %>
+                <input type="text" name="section5bold" class="input" placeholder="Bold text max 500" maxlength="500" value="<%= blogPost.sections[4]?.bold || '' %>">
+                <textarea name="section5" class="textarea-blog" placeholder="Text max 1500" maxlength="1500"><%= blogPost.sections[4]?.text || '' %></textarea>
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+                <div class="profile-line-blue"></div>
+            </form>
+            <p class="textDark margin-t-20 margin-b-20">Upload blog's main image</p>
+            <% if ( blogPost.imgMain && blogPost.imgMain.length > 1) { %>
+                <img src="<%= blogPost.imgMain %>" onclick="modalUploadMain()" class="add-blog-img-upload" >
+              <% } else { %>
+                <img src="<%= defaultImg %>" onclick="modalUploadMain()" class="add-blog-img-upload" >
+            <% } %>
+        </div>
+     </div>
+
+</div>
+
+<!-- Upload section img -->
+<div id="modal-upload" class="nodisplay">
+    <div class="modal-box-flex green">
+        <p class="textDark-c margin-b-20">Upload section's image</p>
+        <form id="uploadForm" action="/upload/blog-img/<%= blogPost._id %>/:secIndex" method="POST" enctype="multipart/form-data" class="display-column-center margin-b-20">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="modalClose('modal-upload')">Cancel</button>
+    </div>
+</div>
+<!-- Upload Main img -->
+<div id="modal-upload-main" class="nodisplay">
+    <div class="modal-box-flex green">
+        <p class="textDark-c margin-b-20">Upload blog's main image</p>
+        <form  action="/upload/blog-img-main/<%= blogPost._id %>" method="POST" enctype="multipart/form-data" class="display-column-center margin-b-20">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="modalClose('modal-upload-main')">Cancel</button>
+    </div>
+</div>
+<script>
+    function modalUpload(index) {
+        const uploadForm = document.getElementById("uploadForm")
+        uploadForm.removeAttribute("action");
+        uploadForm.setAttribute("action", `/upload/blog-img/<%= blogPost._id %>/${index}`)
+
+        const modal =document.getElementById("modal-upload");
+        modal.removeAttribute("class");
+        modal.setAttribute("class", "modal")
+    }
+    function modalUploadMain(index) {
+        const modalMain =document.getElementById("modal-upload-main");
+        modalMain.removeAttribute("class");
+        modalMain.setAttribute("class", "modal")
+    }
+</script>

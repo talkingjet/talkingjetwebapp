@@ -1,0 +1,22 @@
+<div class="page" style="background-color: var(--green-300); ">
+    <div class="admin-nav">
+        <a href="/headquarters" class="admin-nav-a-first"><p class="textDark">ADMIN</p></a>
+        <a href="/headquarters/en-content-become-mentor/text" class="admin-nav-a-second"><p class="textDark">BECOME MENTOR - TEXT CONTENT</p></a>
+        <a href="/headquarters/en-content-become-mentor/img" class="admin-nav-a-second"><p class="textDark">BECOME MENTOR - IMAGE CONTENT</p></a>
+        <a href="/en/become-mentor" class="admin-nav-a-first" target="_blank"><p class="textDark">BECOME MENTOR PUBLIC</p></a>
+    </div>
+    <div class="col-topC" style="min-height: 90vh; margin-top: 20px;">
+        <div class="line-100-white"></div>
+        <p class="textDarkSubTitle margin-t-20 margin-b-20">BECOME MENTOR  - manage image content</p>
+    <!-- Section 2 -->
+        <p class="textDarkTitle margin-b-10">Section 2</p>
+        <p class="textDark">Left side image:</p>
+        <img src="<%= sec2.imgBg %>" style="width: 200px" class="margin-b-10">
+        <form action="/upload/page-img/<%= sec2._id %>/imgBg/imgBg_publicId" method="POST" enctype="multipart/form-data" class="form-modal margin-b-20 display-column-center">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+        <div class="line-100-white"></div>
+     </div>
+</div>
+

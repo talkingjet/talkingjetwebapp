@@ -1,0 +1,182 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="row-topC after-nav profile-backbround">
+        <div class="user-left">
+            <img src="<%= myProfile.imgP %>" onclick="modalUpload()" class="user-img-profile">
+            <p class="textDark"><%= myProfile.fname %> <%= myProfile.lname %></p>
+            <div class="profile-line"></div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= location %>"/></svg>    
+                <p class="textDark">Lokācija <%= myProfile.location[0] %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= person %>"/></svg>    
+                <p class="textDark">Pievienots <%= month[myProfile.createdAt.getMonth()] %> <%= myProfile.createdAt.getFullYear()%></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= starTwo %>"/></svg>    
+                <% if (!myProfile.rate) { %>
+                    <p class="textDark">Vēl nav vērtējuma</p>
+                <% } else { %>
+                    <p class="textDark">Novērtējums <%= myProfile.rate %></p>
+                <% } %>
+            </div>
+            
+            <div class="user-info">
+                <% if (myProfile.description && myProfile.description > 0) { %>
+                    <div class="profile-line"></div>
+                    <p class="textDark-j preserve-whitespace"><%= myProfile.description %></p>
+                <% } %>
+            </div>
+
+        </div>
+        <div class="user-right color-user">
+            <div class="user-info" style="margin-top: 40px;">
+                <p class="textDarkSubTitle">Sveiki</p>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-hand" viewBox="0 -960 960 960"><path d="<%= hand %>"/></svg>
+                <p class="textDarkSubTitle"><%= myProfile.fname %></p>
+            </div>
+            <% if (lastDm) { %>
+                <p class="textDark"><%= lastDm.dm %></p>
+                <div class="profile-line-light"></div>
+            <% } %>
+            <div class="user-info-center">
+                <p class="textDark">Rezervē sesiju par vienu no tēmām</p>
+            </div>
+            <div class="session-topics margin-b-20">
+                <% titles.forEach(title => { %>
+                    <a href="<%= linksLV.profile.bookSession %>?topic=<%= title.findTitle %>"><button class="bt-green bt-round bt-pad-30"><%= title.title %></button></a>
+                <% }) %> 
+            </div>
+            <div class="user-info-center">
+                <p class="textDark">Rezervētās mentoringa sesijas</p>
+            </div>
+            <div class="user-info-center">
+                <a href="/lv/profile/booked-sessions-list"><p class="textBlue-a">Visas sesijas</p></a>
+            </div>
+            <div class="profile-line-light"></div>
+            <div class="user-info-column" style="align-items: center;" id="subscriptionDiv"></div> 
+            <div class="profile-line-light"></div>
+            <div class="user-info-center">
+                <a href="/lv/profile/self-help-purchase-list/<%= locals.myProfileID %>"><p class="textBlue-a">Self-help pirkumi</p></a>
+            </div>
+            <div class="profile-line-light"></div>
+            <div class="user-info-center">
+                <a href="/lv/profile/payment-history"><p class="textBlue-a">Maksājumu vēsture</p></a>
+            </div>
+            <div class="user-info-center">
+                <a href="/lv/profile/user/<%= locals.myProfileID %>/<%= locals.myProfileID %>" class="textBlue-a">Priekšskatīt publisko profilu</a>
+            </div>
+            <div class="user-info-center">
+                <a href="<%= linksLV.profile.settings %>"><p class="textBlue-a">Mana profila info</p></a>
+            </div>
+            <% if (myProfile.mentorid == "" || myProfile.mentorid == null) { %>
+                <div class="user-info-center">
+                    <a href="/lv/mentor/register-mentor-from-client"><p class="textBlue-a">Kļūt par mentoru</p></a>
+                </div>               
+            <% } else { %>
+                <div class="user-info-center">
+                    <a href="/lv/mentor/switch-to-mentor-cookie/<%= myProfile.mentorid %>"><p class="textBlue-a">Pārslēgties uz mentora profilu</p></a>
+                </div>            
+            <% } %>
+            <div class="profile-line-light"></div>
+            <div class="user-info-center">
+                <a href="/message/contact-admin-lv"><p class="textBlue-a">Sazinieties ar administratoru</p></a>
+            </div>
+            <div class="user-info-center">
+                <a href="/log-out"><p class="textBlue-a">Iziet</p></a>
+            </div>
+        </div>
+     </div>
+</div>
+<!-------------------------------------------------- MODAL -->
+<!-- Complete registration -->
+<div id="modal-comlete-registration" class="<%= locals.modalReg %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20">Tu jau gandrīz esi klāt!</p>
+        <p class="textDark-c margin-b-20">
+            Lūdzu, pārbaudi savu e-pastu un apstiprini saiti<br>
+            <i>(ja e-pastu neredzi iesūtnē, lūdzu, pārbaudi arī surogpasta vai nevēlamā pasta mapi).</i><br>        
+        </p>
+    </div>
+</div>
+
+<!-- Upload profile img -->
+<div id="modal-upload" class="nodisplay">
+    <div class="modal-box-flex green">
+        <p class="textDark-c margin-b-20">Augšupielādēt profila attēlu ( 500 x 500 px )</p>
+        <form action="/upload/profile-img-en" method="POST" enctype="multipart/form-data" class="form-modal margin-b-20">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Saglabāt">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="modalClose('modal-upload')">Atcelt</button>
+
+    </div>
+</div>
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-c margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalClose('modal-alert')">Labi</button>
+    </div>
+</div>
+<!-- Veto because of Admin - restricted -->
+<div id="modal-veto-restrict" class="<%= modalVetoRestrict.class %>">
+    <div class="modal-box-flex green">
+        <p class="textDark-c margin-b-20">Tavs konts ir ierobežots.</p>    
+    </div>
+</div>
+
+<!-- Cancel subscription question -->
+<div id="modal_cancel_sub_q" class="<%= modal_cancel_sub_q %>">
+    <div class="modal-box-flex green">
+        <p class="textDark-c margin-b-20">Vai tiešām vēlaties atcelt abonementu?</p>
+        <form action="/connect/checkout/unsubscribe" method="POST" enctype="multipart/form-data" class="form-modal margin-b-20">
+            <input type="submit" class="bt-blue-trans bt-round w200px" value="Atcelt abonementu">
+        </form>
+        <button class="bt-blue-trans bt-round w200px" onclick="modalClose('modal_cancel_sub_q')">Aizvērt</button>
+    </div>
+</div>
+
+<script>
+//Convert UTC subscription time and compare
+const subscriptionEnd = <%- JSON.stringify(myProfile.subscriptionEnd || null) %>;
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log(subscriptionEnd)
+    const subscriptionDiv = document.getElementById("subscriptionDiv")
+    // Check if subscriptionEnd exists and is in the future
+    if (subscriptionEnd) {
+        const now = new Date();
+        const endDate = new Date(subscriptionEnd);
+        const localDate = endDate.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+        if (endDate > now) {
+            console.log("Subscription is active");
+            subscriptionDiv.innerHTML = `<p class="textDark-c">Abonements ir aktīvs līdz<br>${localDate}</p>
+                                        <button class="bt-blue-trans bt-round w200px margin-t-10" onclick="modalOpen('modal_cancel_sub_q')">Atcelt abonementu</button>
+                                        `
+        } else {
+            console.log("You have to subscribe");
+            subscriptionDiv.innerHTML = `<form class="form-settings" action="/stripe/connect/checkout/subscription?lang=lv" method="post">            
+                                            <input type="submit" class="bt-blue w160px bt-round" value="Abonēt">
+                                        </form>`
+        }
+    } else {
+        console.log("You have to subscribe");
+        subscriptionDiv.innerHTML = `<form class="form-settings" action="/stripe/connect/checkout/subscription?lang=lv" method="post">            
+                                        <input type="submit" class="bt-blue w160px bt-round" value="Abonēt">
+                                    </form>`
+
+    }
+});
+
+
+
+//Upload profile img
+    function modalUpload() {
+        const modal =document.getElementById("modal-upload");
+        modal.removeAttribute("class");
+        modal.setAttribute("class", "modal")
+    }
+</script>

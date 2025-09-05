@@ -1,0 +1,63 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="col-topC after-nav pad-40-20" style="min-height: 100vh;">
+        <p class="textDarkSubTitle tc">Self-help Hub purchases</p>
+        <% if ((!paginatedList || paginatedList.length === 0)) { %>
+            <div class="sub-text">
+                <div class="line-blue"></div>
+                <p class="textDark margin-b-20">No purchases yet</p>
+                <div class="sub-text" style="width: 100%;">
+                    <p class="textDark-c margin-b-20" style="margin-top: 80px;">Explore videos and courses.</p>
+                    <a href="/en/self-help-hub" class="display-row-center">
+                        <button class="bt-blue w300px bt-round">Self-help Hub</button>
+                    </a>
+                </div>
+            </div>
+        <% } else { %>
+            <div class="sub-list">
+                <% paginatedList.forEach(course => { %>
+                    <div class="line-blue"></div>
+                    <div class="list-item">
+                        <div class="list-item-l"><p class="textDark">Course</p></div>
+                        <div class="list-item-c"><p class="textDark-j"><%= course.title %></p></div>
+                        <div class="list-item-r">
+                            <a href="/en/shop/product-purchased-course/<%= course._id %>"><button class="bt-blue w160px bt-round">View</button></a>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+
+        <% if (paginatedList.length > perPage) { %>
+            <div class="pagination">
+            <% if (page > 1) { %>
+              <a href="/en/profile/book-session?page=<%= page - 1 %>">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon rotate180" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>    
+              </a>
+            <% } %>
+          
+            <% for (let i = 1; i <= totalPages; i++) { %>
+              <a href="/en/profile/book-session?page=<%= i %>" class="<%= i === page ? 'active' : '' %>"><%= i %></a>
+            <% } %>
+          
+            <% if (page < totalPages) { %>
+              <a href="/en/profile/book-session?page=<%= page + 1 %>" class="pagination-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>
+              </a>
+            <% } %>
+            </div>
+        <% } %>
+
+     </div>
+</div>
+
+<!-- Alert modal -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textDarkSubTitle margin-b-20"><%= modalAlert.title %></p>
+        <% modalAlert.text.forEach(text => { %>
+            <p class="textDark-c margin-b-40"><%= text %></p>
+        <% }) %>  
+        <button class="bt-trans bt-round w300px margin-t-10" onclick="modalAlertClose()">Close</button>
+    </div>
+</div>

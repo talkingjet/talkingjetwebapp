@@ -1,0 +1,231 @@
+@import "style.css";
+@import "STY-modal.css";
+.nodisplay {display: none;}
+
+.bt-booking {
+    width: 100%; height: 46px;
+    background-color: var(--blue-700);
+    border: 2px solid var(--blue-700);
+    border-radius: 23px;
+    color: var(--white);
+    font-size: 18px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.bt-booking:hover {
+    background-color: rgba(255, 255, 255, 0);
+    color: var(--blue-700);
+}
+.bt-booking-no-click {
+    width: 100%; height: 46px;
+    background-color: var(--blue-700);
+    border: 2px solid var(--blue-700);
+    border-radius: 23px;
+    color: var(--white);
+    font-size: 18px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+}
+.bt-booking-info {
+    width: 50%;
+    display: contents; 
+}
+
+/* ------------------------------------------------------------- PROFILE */
+.nodisplay {
+    display: none;
+}
+.profile-backbround {
+    background-color: var(--green-300);
+}
+
+/* -------------------------------------------- USER */
+.color-user {background-color: var(--green-300)}
+.color-mentor {background-color: var(--lilac-500)}
+
+.user-left {
+    width: 50%;
+    background-color: var(--white);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 40px 0px 40px;
+    box-sizing: border-box;
+}
+.user-right {
+    width: 50%; min-height: 95vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 40px;
+    box-sizing: border-box;
+}
+/* -------------------- Profile img */
+.user-img-profile {
+    width: 140px; height: 140px;
+    background-color: var(--green-300);
+    border-radius: 50%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+.user-img-profile:hover {
+    background-color: var(--green-500);
+}
+.user-img-mentor {
+    width: 140px; height: 140px;
+    background-color: var(--lilac-500);
+    border-radius: 50%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+.user-img-mentor:hover {
+    background-color: var(--lilac-600);
+}
+/* ------------------------------- */
+.user-topic-mentor-main {
+    padding: 10px 20px;
+    background-color: var(--lilac-500);
+    border: 3px solid var(--lilac-500);
+    margin: 0px 5px 5px 0px;
+}
+.user-topic-mentor-other {
+    padding: 10px 20px;
+    border: 3px solid var(--lilac-500);
+    margin: 0px 5px 5px 0px;
+}
+.user-info {
+    width: 70%;
+    display: flex; flex-direction: row; align-items: flex-end;
+    margin-bottom: 10px;
+}
+.user-info-center {
+    width: 70%;
+    display: flex; flex-direction: row; justify-content: center; align-items: center;
+    margin-bottom: 10px;
+}
+.user-info-column {
+    width: 70%;
+    display: flex; flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.user-info-icon {
+    width: 20px; height: 20px;
+    fill: var(--text-dark);
+    margin-right: 10px;
+}
+.icon-hand {
+    width: 26px; height: 26px;
+    fill: var(--text-dark);
+    margin: 0px 12px;
+}
+
+.session-topics {
+    width: 100%;
+    display: flex; flex-direction: row; flex-wrap: wrap;
+    justify-content: center; align-items: center;
+}
+/* BT with green background */
+.bt-green {
+    height: 46px;
+    background-color: var(--green-700);
+    border: 2px solid var(--green-700);
+    color: var(--text-dark);
+    font-size: 18px;
+    margin: 5px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.bt-green:hover {
+    background-color: rgba(255, 255, 255, 0);
+    color: var(--text-dark);
+}
+/* ------------------------------------ Booked session list in profile */
+.session-item {
+    width: 100%;
+    background-color: var(--blue-700);
+    display: flex; flex-direction: row;
+    border-radius: 23px;
+    padding: 20px; box-sizing: border-box;
+    margin-bottom: 10px;
+}
+.session-item-left {display: flex; flex-direction: row;}
+
+/* ------------------------------------------------------------- MODAL */
+.modal-book-a-session {
+    width: calc(100vw - 10px); height: 100vh;
+    box-sizing: border-box;
+    background-color: var(--modal-b);
+    display: flex; justify-content: center; align-items: center;
+    position: fixed;
+    z-index: 100;
+}
+.modal-box {
+    width: 90%; height: 90%;
+    background-color: var(--lilac-500);
+    border-radius: var(--br-10);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 40px 20px; box-sizing: border-box;
+}
+.form-modal {
+    width: 500px;
+    display: flex; flex-direction: column; align-items: center;
+}
+.input-options {
+    width: 100%; height: 46px;
+    background-color: var(--white);
+    border: none;
+    outline: none;
+    color: var(--text-dark);
+    font-family: 'Spinnaker', sans-serif;
+    font-size: 14px;
+    padding: 0px 10px;
+    box-sizing: border-box;
+}
+.option {
+    background-color: var(--white);
+    border: none;
+    outline: none;
+    color: var(--text-dark);
+    font-family: 'Spinnaker', sans-serif;
+    font-size: 14px;
+    padding: 0px 10px;
+    box-sizing: border-box;
+}
+.textarea-with-label {
+    width: 100%; height: 100px;
+    background-color: var(--white);
+    border: none;
+    outline: none;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-family: 'Spinnaker', sans-serif;
+    margin: 1px 0px 20px 0px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------- @media */
+@media only screen and (max-width: 1000px) {
+    .user-info {width: 80%;}
+    .bt-booking {height: 92px; flex-wrap: wrap;}
+    .bt-booking-info {width: 100%;}
+    .session-item {padding: 20px 10px;}
+    .session-item-left {display: flex; flex-direction: column;}
+}
+
+@media only screen and (max-width: 800px) {
+    .user-info {width: 90%;}
+}
+
+@media only screen and (max-width: 600px) {
+    .row-topC {flex-direction: column;}
+    .user-left{width: 100%; padding: 20px 10px 0px 10px;}
+    .user-right {width: 100%; padding: 20px 10px;}
+    .user-info {width: 80%;}
+    .session-item {padding: 20px 20px;}
+}
+
+@media only screen and (max-width: 400px) {
+    .user-info {width: 90%;}
+}

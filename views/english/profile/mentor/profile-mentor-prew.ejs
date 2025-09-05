@@ -1,0 +1,99 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="row-topC after-nav profile-backbround">
+        <div class="user-left">
+            <img src="<%= myMentor.imgP %>" onclick="modalUpload()" class="user-img-mentor">
+            <p class="textDark"><%= myMentor.fname %> <%= myMentor.lname %></p>
+            <div class="line-lilac"></div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= location %>"/></svg>    
+                <p class="textDark">Located in <%= myMentor.location[0] %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= person %>"/></svg>    
+                <p class="textDark">Joined in <%= month[myMentor.createdAt.getMonth()] %> <%= myMentor.createdAt.getFullYear()%></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= fillerIcons.globe %>"/></svg>    
+                    <% myMentor.language.forEach(lang => { %>
+                        <p class="textDark" style="margin-right: 10px;"><%= lang.toUpperCase() %></p>
+                    <% }) %>              
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= starTwo %>"/></svg>    
+                <% if (!myMentor.rate) { %>
+                    <p class="textDark">No rating yet</p>
+                <% } else { %>
+                    <p class="textDark">Rating of <%= myMentor.rate %></p>
+                <% } %>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= fillerIcons.star %>"/></svg>    
+                <% if (myMentor.level && myMentor.level[0] === 0) { %>
+                    <p class="textDark">Mentor level - Mentor</p>
+                <% } %>
+                <% if (myMentor.level && myMentor.level[0] === 1) { %>
+                    <p class="textDark">Mentor level - Advanced Mentor</p>
+                <% } %>
+                <% if (myMentor.level && myMentor.level[0] === 2) { %>
+                    <p class="textDark">Mentor level - Professional Mentor</p>
+                <% } %> 
+            </div>
+            <div class="line-lilac"></div>
+            <div class="user-info" style="flex-wrap: wrap;">
+            <div class="user-info" style="flex-wrap: wrap;">
+                <% myMentor.topics.main.forEach(topic => { %>
+                    <div class="user-topic-mentor-main"><p class="textDark"><%= topic %></p></div>
+                <% }) %> 
+                <% myMentor.topics.others.forEach(topic => { %>
+                    <div class="user-topic-mentor-other"><p class="textDark"><%= topic %></p></div>
+                <% }) %> 
+            </div>
+            </div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><%= myMentor.description %></p>
+            </div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><%= myMentor.description2 %></p>
+            </div>
+        </div>
+        <div class="user-right color-mentor">
+            <p class="textDark-j margin-b-20" style="margin-top: 40px;">Book a session</p>
+            <div class="user-info-column" id="book_session_list" style="align-items: center; width: 100%;"></div>
+        </div>
+     </div>
+</div>
+
+<script>
+/* Convert UTC to display */
+const utcTimeTable = <%- JSON.stringify(timeTable) %>;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const list = document.getElementById('book_session_list');
+        if (Array.isArray(utcTimeTable)) {
+            utcTimeTable.forEach((utc, idx) => {
+                //convert date and time to local
+                const utcDateTime = new Date(utc);
+                const localDate = utcDateTime.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const localTime = utcDateTime.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit'})
+                //button
+                const button = document.createElement('button');
+                button.setAttribute("class", "bt-blue-inactive w100 bt-round margin-b-10")
+                button.setAttribute("style", "display: flex; flex-direction: row; align-items: center;")
+                //date
+                const dateP = document.createElement('p');
+                dateP.setAttribute("style", "width: 50%;")
+                dateP.textContent = localDate;
+                button.appendChild(dateP);
+                //time
+                const timeP = document.createElement('p');
+                timeP.setAttribute("style", "width: 50%;")
+                timeP.textContent = localTime;
+                button.appendChild(timeP);
+
+                list.appendChild(button)
+            });
+        }
+});
+
+</script>

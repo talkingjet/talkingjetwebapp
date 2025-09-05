@@ -1,0 +1,183 @@
+<div class="page" style="background-color: var(--green-300); ">
+    <div class="admin-nav">
+        <a href="/headquarters" class="admin-nav-a-first"><p class="textDark">ADMIN</p></a>
+        <a href="/lv/privacy-policy" class="admin-nav-a-first" target="_blank"><p class="textDark">LV PRIVACY POLICY POLICY PUBLIC</p></a>
+    </div>
+    <div class="col-topC" style="min-height: 90vh; margin-top: 20px;">
+        <div class="line-100-white"></div>
+        <p class="textDarkSubTitle" style="margin-top: 20px;">LV PRIVACY POLICY - manage text content</p>
+        <form id="form-content" class="form-content" action="/headquarters/lv-content-privacy-policy" method="post">
+        <!-- Section 1 -->
+            <p class="textDark">Effective Date:: max characters 100</p>
+            <input type="text" name="sec1Subtitle" class="input-with-label" value="<%= sec1.subtitle %>" maxlength="100">
+            <!-- Term box 1 -->
+            <p class="textDark margin-t-40">Term 1 title: max characters 300</p>
+            <input type="text" name="sec1Box1Title" class="input-with-label" value="<%= sec1.boxes[0].title %>" maxlength="300">
+            <p class="textDark">Term 1 text: max characters 3000</p>
+            <textarea name="sec1Box1Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[0].text %></textarea>
+            <!-- Term box 2 -->
+            <p class="textDark margin-t-40">Term 2 title: max characters 300</p>
+            <input type="text" name="sec1Box2Title" class="input-with-label" value="<%= sec1.boxes[1].title %>" maxlength="300">
+            <p class="textDark">Term 2 text: max characters 3000</p>
+            <textarea name="sec1Box2Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[1].text %></textarea>
+            <!-- Term box 3 -->
+            <p class="textDark margin-t-40">Term 3 title: max characters 300</p>
+            <input type="text" name="sec1Box3Title" class="input-with-label" value="<%= sec1.boxes[2].title %>" maxlength="300">
+            <p class="textDark">Term 3 text: max characters 3000</p>
+            <textarea name="sec1Box3Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[2].text %></textarea>
+            <!-- Term box 4 -->
+            <p class="textDark margin-t-40">Term 4 title: max characters 300</p>
+            <input type="text" name="sec1Box4Title" class="input-with-label" value="<%= sec1.boxes[3].title %>" maxlength="300">
+            <p class="textDark">Term 4 text: max characters 3000</p>
+            <textarea name="sec1Box4Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[3].text %></textarea>
+            <!-- Term box 5 -->
+            <p class="textDark margin-t-40">Term 5 title: max characters 300</p>
+            <input type="text" name="sec1Box5Title" class="input-with-label" value="<%= sec1.boxes[4].title %>" maxlength="300">
+            <p class="textDark">Term 5 text: max characters 1000</p>
+            <textarea name="sec1Box5Text" class="textarea-with-label" maxlength="1000"><%= sec1.boxes[4].text %></textarea>
+            <!-- Term box 6 -->
+            <p class="textDark margin-t-40">Term 6 title: max characters 300</p>
+            <input type="text" name="sec1Box6Title" class="input-with-label" value="<%= sec1.boxes[5].title %>" maxlength="300">
+            <p class="textDark">Term 6 text: max characters 1000</p>
+            <textarea name="sec1Box6Text" class="textarea-with-label" maxlength="1000"><%= sec1.boxes[5].text %></textarea>
+            <!-- Term box 7 -->
+            <p class="textDark margin-t-40">Term 7 title: max characters 300</p>
+            <input type="text" name="sec1Box7Title" class="input-with-label" value="<%= sec1.boxes[6].title %>" maxlength="300">
+            <p class="textDark">Term 7 text: max characters 3000</p>
+            <textarea name="sec1Box7Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[6].text %></textarea>
+            <!-- Term box 8 -->
+            <p class="textDark margin-t-40">Term 8 title: max characters 300</p>
+            <input type="text" name="sec1Box8Title" class="input-with-label" value="<%= sec1.boxes[7].title %>" maxlength="300">
+            <p class="textDark">Term 8 text: max characters 3000</p>
+            <textarea name="sec1Box8Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[7].text %></textarea>
+            <!-- Term box 9 -->
+            <p class="textDark margin-t-40">Term 9 title: max characters 300</p>
+            <input type="text" name="sec1Box9Title" class="input-with-label" value="<%= sec1.boxes[8].title %>" maxlength="300">
+            <p class="textDark">Term 9 text: max characters 3000</p>
+            <textarea name="sec1Box9Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[8].text %></textarea>
+            <!-- Term box 10 -->
+            <p class="textDark margin-t-40">Term 10 title: max characters 300</p>
+            <input type="text" name="sec1Box10Title" class="input-with-label" value="<%= sec1.boxes[9].title %>" maxlength="300">
+            <p class="textDark">Term 10 text: max characters 3000</p>
+            <textarea name="sec1Box10Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[9].text %></textarea>
+            <!-- Term box 11 -->
+            <p class="textDark margin-t-40">Term 11 title: max characters 300</p>
+            <input type="text" name="sec1Box11Title" class="input-with-label" value="<%= sec1.boxes[10].title %>" maxlength="300">
+            <p class="textDark">Term 11 text: max characters 3000</p>
+            <textarea name="sec1Box11Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[10].text %></textarea>
+            <!-- Term box 12 -->
+            <p class="textDark margin-t-40">Term 12 title: max characters 300</p>
+            <input type="text" name="sec1Box12Title" class="input-with-label" value="<%= sec1.boxes[11].title %>" maxlength="300">
+            <p class="textDark">Term 12 text: max characters 3000</p>
+            <textarea name="sec1Box12Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[11].text %></textarea>
+            <!-- Term box 13 -->
+            <p class="textDark margin-t-40">Term 13 title: max characters 300</p>
+            <input type="text" name="sec1Box13Title" class="input-with-label" value="<%= sec1.boxes[12].title %>" maxlength="300">
+            <p class="textDark">Term 13 text: max characters 3000</p>
+            <textarea name="sec1Box13Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[12].text %></textarea>
+            <!-- Term box 14 -->
+            <p class="textDark margin-t-40">Term 14 title: max characters 300</p>
+            <input type="text" name="sec1Box14Title" class="input-with-label" value="<%= sec1.boxes[13].title %>" maxlength="300">
+            <p class="textDark">Term 14 text: max characters 3000</p>
+            <textarea name="sec1Box14Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[13].text %></textarea>
+            <!-- Term box 15 -->
+            <p class="textDark margin-t-40">Term 15 title: max characters 300</p>
+            <input type="text" name="sec1Box15Title" class="input-with-label" value="<%= sec1.boxes[14].title %>" maxlength="300">
+            <p class="textDark">Term 15 text: max characters 3000</p>
+            <textarea name="sec1Box15Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[14].text %></textarea>
+            <!-- Term box 16 -->
+            <p class="textDark margin-t-40">Term 16 title: max characters 300</p>
+            <input type="text" name="sec1Box16Title" class="input-with-label" value="<%= sec1.boxes[15].title %>" maxlength="300">
+            <p class="textDark">Term 16 text: max characters 3000</p>
+            <textarea name="sec1Box16Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[15].text %></textarea>
+            <!-- Term box 17 -->
+            <p class="textDark margin-t-40">Term 17 title: max characters 300</p>
+            <input type="text" name="sec1Box17Title" class="input-with-label" value="<%= sec1.boxes[16].title %>" maxlength="300">
+            <p class="textDark">Term 17 text: max characters 3000</p>
+            <textarea name="sec1Box17Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[16].text %></textarea>
+            <!-- Term box 18 -->
+            <p class="textDark margin-t-40">Term 18 title: max characters 300</p>
+            <input type="text" name="sec1Box18Title" class="input-with-label" value="<%= sec1.boxes[17].title %>" maxlength="300">
+            <p class="textDark">Term 18 text: max characters 3000</p>
+            <textarea name="sec1Box18Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[17].text %></textarea>
+            <!-- Term box 19 -->
+            <p class="textDark margin-t-40">Term 19 title: max characters 300</p>
+            <input type="text" name="sec1Box19Title" class="input-with-label" value="<%= sec1.boxes[18].title %>" maxlength="300">
+            <p class="textDark">Term 19 text: max characters 3000</p>
+            <textarea name="sec1Box19Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[18].text %></textarea>
+            <!-- Term box 20 -->
+            <p class="textDark margin-t-40">Term 20 title: max characters 300</p>
+            <input type="text" name="sec1Box20Title" class="input-with-label" value="<%= sec1.boxes[19].title %>" maxlength="300">
+            <p class="textDark">Term 20 text: max characters 3000</p>
+            <textarea name="sec1Box20Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[19].text %></textarea>
+            <!-- Term box 21 -->
+            <p class="textDark margin-t-40">Term 21 title: max characters 300</p>
+            <input type="text" name="sec1Box21Title" class="input-with-label" value="<%= sec1.boxes[20].title %>" maxlength="300">
+            <p class="textDark">Term 21 text: max characters 3000</p>
+            <textarea name="sec1Box21Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[20].text %></textarea>
+            <!-- Term box 22 -->
+            <p class="textDark margin-t-40">Term 22 title: max characters 300</p>
+            <input type="text" name="sec1Box22Title" class="input-with-label" value="<%= sec1.boxes[21].title %>" maxlength="300">
+            <p class="textDark">Term 22 text: max characters 3000</p>
+            <textarea name="sec1Box22Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[21].text %></textarea>
+            <!-- Term box 23 -->
+            <p class="textDark margin-t-40">Term 23 title: max characters 300</p>
+            <input type="text" name="sec1Box23Title" class="input-with-label" value="<%= sec1.boxes[22].title %>" maxlength="300">
+            <p class="textDark">Term 23 text: max characters 3000</p>
+            <textarea name="sec1Box23Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[22].text %></textarea>
+            <!-- Term box 24 -->
+            <p class="textDark margin-t-40">Term 24 title: max characters 300</p>
+            <input type="text" name="sec1Box24Title" class="input-with-label" value="<%= sec1.boxes[23].title %>" maxlength="300">
+            <p class="textDark">Term 24 text: max characters 3000</p>
+            <textarea name="sec1Box24Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[23].text %></textarea>
+            <!-- Term box 25 -->
+            <p class="textDark margin-t-40">Term 25 title: max characters 300</p>
+            <input type="text" name="sec1Box25Title" class="input-with-label" value="<%= sec1.boxes[24].title %>" maxlength="300">
+            <p class="textDark">Term 25 text: max characters 3000</p>
+            <textarea name="sec1Box25Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[24].text %></textarea>
+            <!-- Term box 26 -->
+            <p class="textDark margin-t-40">Term 26 title: max characters 300</p>
+            <input type="text" name="sec1Box26Title" class="input-with-label" value="<%= sec1.boxes[25].title %>" maxlength="300">
+            <p class="textDark">Term 26 text: max characters 3000</p>
+            <textarea name="sec1Box26Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[25].text %></textarea>
+            <!-- Term box 27 -->
+            <p class="textDark margin-t-40">Term 27 title: max characters 300</p>
+            <input type="text" name="sec1Box27Title" class="input-with-label" value="<%= sec1.boxes[26].title %>" maxlength="300">
+            <p class="textDark">Term 27 text: max characters 3000</p>
+            <textarea name="sec1Box27Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[26].text %></textarea>
+            <!-- Term box 28 -->
+            <p class="textDark margin-t-40">Term 28 title: max characters 300</p>
+            <input type="text" name="sec1Box28Title" class="input-with-label" value="<%= sec1.boxes[27].title %>" maxlength="300">
+            <p class="textDark">Term 28 text: max characters 3000</p>
+            <textarea name="sec1Box28Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[27].text %></textarea>
+            <!-- Term box 29 -->
+            <p class="textDark margin-t-40">Term 29 title: max characters 300</p>
+            <input type="text" name="sec1Box29Title" class="input-with-label" value="<%= sec1.boxes[28].title %>" maxlength="300">
+            <p class="textDark">Term 29 text: max characters 3000</p>
+            <textarea name="sec1Box29Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[28].text %></textarea>
+            <!-- Term box 30 -->
+            <p class="textDark margin-t-40">Term 30 title: max characters 300</p>
+            <input type="text" name="sec1Box30Title" class="input-with-label" value="<%= sec1.boxes[29].title %>" maxlength="300">
+            <p class="textDark">Term 30 text: max characters 3000</p>
+            <textarea name="sec1Box30Text" class="textarea-with-label" maxlength="3000"><%= sec1.boxes[29].text %></textarea>
+
+            <div class="profile-line-blue"></div>
+
+
+            <div class="display-row-center" style="width: 100%; margin: 40px 0px 80px 0px;">
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </div>
+            
+        </form>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

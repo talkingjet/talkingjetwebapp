@@ -1,0 +1,61 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC" style="min-height: 90vh; background-color: var(--green-300);">
+        <div class="blog-left">
+            <p class="textDarkSubTitle">Edit a product - video</p>
+            <div class="profile-line"></div>
+            <div class="setting-link">
+                <a href="/headquarters"><p class="textDark">Admin</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/en/shop/add-product-video"><p class="textDark">Back to Video list</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/en/shop/product-purchased-video/<%= productVideo._id %>"><p class="textDark">Video public page</p></a>
+            </div>
+        </div>
+        <div class="blog-right">
+            <form id="form-blog" class="form-blog" action="/en/shop/edit-product-video/<%= productVideo._id %>" method="post">
+                <p class="textDark">Title</p>
+                <input type="text" name="title" class="input-with-label" value="<%= productVideo.title %>" maxlength="200">
+                <p class="textDark">Summary</p>
+                <textarea name="summary" class="textarea-with-label" maxlength="500"><%= productVideo.summary %></textarea>
+                <p class="textDark">Video link</p>
+                <input type="text" name="link" class="input-with-label" value="<%= productVideo.link %>" maxlength="200">
+                <p class="textDark">Description</p>
+                <textarea name="text" class="textarea-blog" placeholder="Description max 1500" maxlength="1500"><%= productVideo.text %></textarea>
+                <p class="textDark margin-t-20">Video image</p>
+                <% if ( productVideo.imgMain && productVideo.imgMain.length > 1) { %>
+                    <img src="<%= productVideo.imgMain %>" onclick="modalUpload()" class="add-blog-img-upload" >
+                  <% } else { %>
+                    <img src="<%= defaultImg %>" onclick="modalUpload()" class="add-blog-img-upload" >
+                <% } %>
+                
+                <div class="profile-line-blue"></div>
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </form>
+            
+
+        </div>
+     </div>
+</div>
+
+<!-- Upload profile img -->
+<div id="modal-upload" class="nodisplay">
+    <div class="modal-box-flex green">
+        <p class="textDark-c margin-b-20">Upload image for the video</p>
+        <form id="uploadForm" action="/upload/video-img/<%= productVideo._id %>" method="POST" enctype="multipart/form-data" class="display-column-center margin-b-20">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="modalClose('modal-upload')">Cancel</button>
+
+    </div>
+</div>
+<script>
+    function modalUpload() {
+        const modal =document.getElementById("modal-upload");
+        modal.removeAttribute("class");
+        modal.setAttribute("class", "modal")
+    }
+</script>

@@ -1,0 +1,129 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC" style="min-height: 90vh; background-color: var(--green-300);">
+        <div class="blog-left">
+            <p class="textDarkSubTitle">Add a product - course</p>
+            <div class="profile-line"></div>
+            <div class="setting-link">
+                <a href="/headquarters"><p class="textDark">Admin</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/en/shop/add-product-course"><p class="textDark">Back to Course list</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/en/shop/product-purchased-course/<%= productCourse._id %>"><p class="textDark">Course public page</p></a>
+            </div>
+        </div>
+        <div class="blog-right">
+            <form id="form-blog" class="form-blog" action="/en/shop/edit-product-course/<%= productCourse._id %>" method="post">
+                <p class="textDark">Author</p>
+                <input type="text" name="author" class="input-with-label" value="<%= productCourse.author %>" maxlength="100">
+                <p class="textDark">Title</p>
+                <input type="text" name="title" class="input-with-label" value="<%= productCourse.title %>" maxlength="200">
+                <p class="textDark">Summary</p>
+                <textarea name="summary" class="textarea-with-label" maxlength="500"><%= productCourse.summary %></textarea>
+                <p class="textDark">Description</p>
+                <textarea name="text" class="textarea-blog" placeholder="Description max 1500" maxlength="1500"><%= productCourse.text %></textarea>
+                <p class="textDark margin-t-20">Course image</p>
+                <% if ( productCourse.imgMain && productCourse.imgMain.length > 1) { %>
+                    <img src="<%= productCourse.imgMain %>" onclick="modalUpload()" class="add-blog-img-upload" >
+                  <% } else { %>
+                    <img src="<%= defaultImg %>" onclick="modalUpload()" class="add-blog-img-upload" >
+                <% } %>
+                <div class="profile-line-blue"></div>
+                <!-- Video links -->
+                <p class="textDark">Video links</p>
+                <input type="text" name="video1" class="input" value="<%= productCourse.videos[0] %>" maxlength="200">
+                <input type="text" name="video2" class="input" value="<%= productCourse.videos[1] %>" maxlength="200">
+                <input type="text" name="video3" class="input" value="<%= productCourse.videos[2] %>" maxlength="200">
+                <input type="text" name="video4" class="input" value="<%= productCourse.videos[3] %>" maxlength="200">
+                <input type="text" name="video5" class="input" value="<%= productCourse.videos[4] %>" maxlength="200">
+                <input type="text" name="video6" class="input" value="<%= productCourse.videos[5] %>" maxlength="200">
+                <input type="text" name="video7" class="input" value="<%= productCourse.videos[6] %>" maxlength="200">
+                <input type="text" name="video8" class="input" value="<%= productCourse.videos[7] %>" maxlength="200">
+                <input type="text" name="video9" class="input" value="<%= productCourse.videos[8] %>" maxlength="200">
+                <input type="text" name="video10" class="input" value="<%= productCourse.videos[9] %>" maxlength="200">
+                <input type="text" name="video11" class="input" value="<%= productCourse.videos[10] %>" maxlength="200">
+                <input type="text" name="video12" class="input" value="<%= productCourse.videos[11] %>" maxlength="200">
+                <input type="text" name="video13" class="input" value="<%= productCourse.videos[12] %>" maxlength="200">
+                <input type="text" name="video14" class="input" value="<%= productCourse.videos[13] %>" maxlength="200">
+                <input type="text" name="video15" class="input" value="<%= productCourse.videos[14] %>" maxlength="200">
+                <input type="text" name="video16" class="input" value="<%= productCourse.videos[15] %>" maxlength="200">
+                <input type="text" name="video17" class="input" value="<%= productCourse.videos[16] %>" maxlength="200">
+                <input type="text" name="video18" class="input" value="<%= productCourse.videos[17] %>" maxlength="200">
+                <input type="text" name="video19" class="input" value="<%= productCourse.videos[18] %>" maxlength="200">
+                <input type="text" name="video20" class="input" value="<%= productCourse.videos[19] %>" maxlength="200">
+                <div class="profile-line-blue"></div>
+
+
+                <p class="textDark">Price in EUR</p>
+                <input type="number" name="price" class="input-number-with-label" value="<%= productCourse.price %>" maxlength="10">
+                <p class="textDark">Stripe price ID</p>
+                <input type="text" name="priceId" class="input-with-label" value="<%= productCourse.priceId %>" maxlength="100">
+                <p class="textDark">Stripe product ID</p>
+                <input type="text" name="productId" class="input-with-label" value="<%= productCourse.productId %>" maxlength="100">
+                <p class="textDark">Stripe Connect account ID</p>
+                <input type="text" name="stripeConnect" class="input-with-label" value="<%= productCourse.stripeConnect %>" maxlength="100">
+
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+                <div class="profile-line-blue"></div>
+            </form>
+            <!-- Download links -->
+            <p class="textDark margin-t-20 margin-b-20">
+                Downloadable materials ( pdf, doc, docx )
+            </p>
+            <% if (productCourse.materials && productCourse.materials.length > 0) { %>
+                <% productCourse.materials.forEach(materials => { %>
+                    <div class="margin-b-10" style="width: 100% ;display: flex; flex-direction: row; justify-content: right; align-items: center;">
+                        <p class="textDark" style="width: calc(100% - 120px);"><%= materials.title %></p> <!-- Document Title -->
+                        <form action="/upload/course-doc-delete/<%= productCourse._id %>" method="POST" style="display:inline; margin-left: 20px;">
+                            <input type="hidden" name="publicId" value="<%= materials.publicId %>">
+                            <button type="submit" class="bt-blue-trans w100px bt-round">Delete</button>
+                        </form>
+                    </div>
+                <% }) %> 
+            <% } %>
+
+            <button type="button" class="bt-trans bt-round w160px" onclick="modalUploadDoc()">Add new</button>
+            
+        </div>
+     </div>
+</div>
+
+<!-- Upload img -->
+<div id="modal-upload" class="nodisplay">
+    <div class="modal-box-flex green">
+        <p class="textDark-c margin-b-20">Upload image for the course</p>
+        <form id="uploadForm" action="/upload/course-img/<%= productCourse._id %>" method="POST" enctype="multipart/form-data" class="display-column-center margin-b-20">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="modalClose('modal-upload')">Cancel</button>
+    </div>
+</div>
+<!-- Upload document -->
+<div id="modal-upload-doc" class="nodisplay">
+    <div class="modal-box-flex green">
+        <p class="textDark-c margin-b-20">Upload document for the course</p>
+        <form id="uploadFormDoc" action="/upload/course-doc/<%= productCourse._id %>" method="POST" enctype="multipart/form-data" class="display-column-center margin-b-20">
+            <input type="text" name="docTitle" class="input-with-label" placeholder="Document title" maxlength="100px">
+            <input type="file" name="document" class="input-upload" accept="application/pdf,.doc,.docx" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="modalClose('modal-upload-doc')">Cancel</button>
+    </div>
+</div>
+<script>
+    const modal = document.getElementById("modal-upload");
+    const modalDoc = document.getElementById("modal-upload-doc");
+
+    function modalUpload() {
+        modal.removeAttribute("class");
+        modal.setAttribute("class", "modal");
+    }
+
+    function modalUploadDoc(index) {
+        modalDoc.removeAttribute("class");
+        modalDoc.setAttribute("class", "modal");
+    }
+</script>

@@ -1,0 +1,118 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="col-topC after-nav pad-40-20" style="min-height: 100vh;">
+        <p class="textDarkSubTitle tc margin-b-20">Available schedule</p>
+        <p class="<%= locals.noteClass %>">Add an available date and time.</p>
+        <% if (timeTable && timeTable.length <= 30) { %>
+            <button class="bt-symbol-blue" onclick="mentorAddSchedule(1)">+</button>               
+        <% } else { %>
+            <p class="textDark"><i>(The maximum number of 30 has been reached.)</i></p>           
+        <% } %>
+        <div class="sub-list" id="sub-list" data-utc="<%= timeTable %>"></div>
+     </div>
+</div>
+
+<div id="modal-add-schadule" class="nodisplay">
+    <div class="modal-box">
+        <p class="textDark-c">Add an available date and time:</p>
+        <form id="datetime-form" class="form-modal margin-b-20" action="/en/mentor/available-schedule-add" method="post">            
+
+            <input type="date" id="date" name="date" class="input-modal-date-time" required>
+            <div class="dateTimeInputDiv margin-b-40">
+                <select id="hour" class="dateTimeInput" name="hour" required>
+                    <% for (let i = 0; i < 24; i++) { %>
+                    <option value="<%= i.toString().padStart(2, '0') %>"><%= i.toString().padStart(2, '0') %></option>
+                    <% } %>
+                </select>
+                <div class="dateTimeDivider"><p class="textDarkSubTitle">:</p></div>
+                <select id="minute" class="dateTimeInput" name="minute" required>
+                    <option value="00">00</option>
+                    <option value="30">30</option>
+                </select>
+
+            </div>
+
+            <input type="hidden" id="utcDatetime" name="utcDatetime">
+            <input type="submit" class="bt-trans bt-round w160px" value="Save">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="mentorAddSchedule(0)">Cancel</button>
+    </div>
+</div>
+
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalClose('modal-alert')">Ok</button>
+    </div>
+</div>
+<script>
+/* Add new UTC time */
+document.getElementById('datetime-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+            
+            const date = document.getElementById('date').value;
+            const hour = document.getElementById('hour').value;
+            const minute = document.getElementById('minute').value;
+
+            // Create date in mentor's local timezone (Latvia)
+            const localDate = new Date(`${date}T${hour}:${minute}:00`);
+            
+            // Convert to UTC for storage
+            const utcString = localDate.toISOString();
+            
+            // Store both UTC and timezone information
+            document.getElementById('utcDatetime').value = utcString;
+            
+            // Now submit the form
+            this.submit();
+});
+    
+/* Convert UTC to display */
+const utcTimeTable = <%- JSON.stringify(timeTable) %>;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const subList = document.getElementById('sub-list');
+        if (Array.isArray(utcTimeTable)) {
+            utcTimeTable.forEach((utc) => {
+                const utcDateTime = new Date(utc);
+                const localDate = utcDateTime.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const localTime = utcDateTime.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit'})
+                //line
+                const line = document.createElement('div');
+                line.setAttribute("class", "line-blue")
+                subList.appendChild(line);
+                //list item
+                const list_item = document.createElement('div');
+                list_item.setAttribute("class", "list-item")
+                //date
+                const dateDiv = document.createElement('div');
+                dateDiv.setAttribute("class", "list-item-33");
+                const dateP = document.createElement('p');
+                dateP.setAttribute("class", "textDark date-display");
+                dateP.textContent = localDate;
+                dateDiv.appendChild(dateP)
+                list_item.appendChild(dateDiv);
+                //time
+                const timeDiv = document.createElement('div');
+                timeDiv.setAttribute("class", "list-item-33");
+                const timeP = document.createElement('p');
+                timeP.setAttribute("class", "textDark date-display");
+                timeP.textContent = localTime;
+                timeDiv.appendChild(timeP)
+                list_item.appendChild(timeDiv);
+                //bin
+                const binDiv = document.createElement('div');
+                binDiv.setAttribute("class", "list-item-33")
+                binDiv.innerHTML = `<form action="/en/mentor/available-schedule-delete/${utc}" method="post" style="display: inline;">
+                            <button type="submit" style="background: none; border: none; cursor: pointer; padding: 0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%- bin %>"/></svg>
+                            </button>
+                        </form>`
+                list_item.appendChild(binDiv);      
+                subList.appendChild(list_item)
+            });
+        }
+});
+
+</script>

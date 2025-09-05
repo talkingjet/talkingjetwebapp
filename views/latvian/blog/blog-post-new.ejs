@@ -1,0 +1,60 @@
+<div class="page">
+
+    <!-- SECTION -->
+    <div class="section-blog-title">
+        <p class="textDarkTitle tc pad-0-20 margin-b-20"><%= blogPost.title %></p>
+    </div>
+    <div class="col-topC pad-0-20 margin-b-40">
+        <div class="sub-blog-text" style="align-items:center;">
+            <p class="textDark-c preserve-whitespace"><i><%= blogPost.summary %></i></p>
+        </div>
+     </div>
+    <% blogPost.sections.forEach(section => { %>
+        <% if (section.type == "1" /* Text */) { %>
+            <div class="col-topC pad-40-20">
+                <div class="sub-blog-text">
+                    <p class="textDark-j preserve-whitespace"><b><%= section.bold %></b></p> <!-- section.bold -->
+                    <p class="textDark-j preserve-whitespace"><%= section.text %></p> <!-- section.paragraph -->
+                </div>
+             </div>
+        <% } %>
+
+        <% if (section.type == "2" /* IMG | Text */) { %>
+            <div class="row-topC pad-40-20">
+                <div class="sub-blog-50">
+                    <% if ( section.img && section.img.length > 1) { %>
+                        <img src="<%= section.img %>" alt="Blog img" class="blog-img">
+                    <% } else { %>
+                        <img src="<%= defaultImg %>" alt="Blog img" class="blog-img">
+                    <% } %>
+                </div>
+                <div class="sub-blog-50">
+                    <div class="sub-blog-50-text">
+                        <p class="textDark-j preserve-whitespace"><b><%= section.bold %></b></p> <!-- section.bold -->
+                        <p class="textDark-j preserve-whitespace"><%= section.text %></p>
+                    </div>
+                </div>
+             </div>
+        <% } %>
+
+        <% if (section.type == "3" /* Text | IMG */) { %>
+            <div class="row-topC pad-40-20">
+                <div class="sub-blog-50">
+                    <div class="sub-blog-50-text">
+                        <p class="textDark-j preserve-whitespace"><b><%= section.bold %></b></p> <!-- section.bold -->
+                        <p class="textDark-j preserve-whitespace"><%= section.text %></p>
+                    </div>
+                </div>
+                <div class="sub-blog-50">
+                    <% if ( section.img && section.img.length > 1) { %>
+                        <img src="<%= section.img %>" alt="Blog img" class="blog-img">
+                    <% } else { %>
+                        <img src="<%= defaultImg %>" alt="Blog img" class="blog-img">
+                    <% } %>              
+                </div>
+             </div>
+        <% } %>
+
+    <% }) %> 
+</div>
+

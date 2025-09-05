@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= locals.title %></title>
+    <meta name="description" content="<%= locals.description %>">
+    <link rel="stylesheet" href="<%= locals.css %>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Spinnaker&family=Ubuntu&family=Sigmar&display=swap" rel="stylesheet">   
+</head>
+<body> 
+    <!-- Header -->
+    <div id="header" class="display-row-center">
+        <div class="header-left">
+            <img src="/logo.png" class="header-logo" alt="TalkingJet logo"> 
+        </div>
+        <div id="nav" class="display-row-center">
+            <% navLV.forEach(link => { %>
+                <% if (link[1] == locals.currentPath) { %>
+                    <a href="<%= link[1] %>" class="nav-li-a-onPage"><%= link[0] %></a>
+                <% } else { %>
+                    <a href="<%= link[1] %>" class="nav-li-a"><%= link[0] %></a>
+                <% } %>
+            <% }) %>
+        </div>
+        <div id="burger" onclick="burger()">
+            <svg xmlns="http://www.w3.org/2000/svg" class="burger-icon" viewBox="0 -960 960 960"><path d="<%= burger %>"/></svg>
+        </div>
+        <div class="header-right">
+            <a href="/" class="nav-login">EN</a>
+            <% if (isLoggedIn) { %>
+                <% if (userType == "client") { %>
+                    <div class="profile-initials"><a href="<%= linksLV.profile.myProfile %>/<%= myID %>"><p class="textDarkSubTitle"><%= userInitials%></p></a></div>
+                <% } else { %>
+                    <div class="mentor-initials"><a href="<%= linksLV.mentor.mymentor %>/<%= myID %>"><p class="textLightSubTitle"><%= userInitials%></p></a></div>
+                <% } %>
+            <% } else { %>
+                <a href="<%= linksLV.login %>" class="nav-login">Ienākt</a>
+            <% } %>
+        </div>
+    </div>
+    <div id="burger-nav" class="burger-nav display-column-center">
+        <% navLV.forEach(link => { %>
+            <% if (link[1] == locals.currentPath) { %>
+                <a href="<%= link[1] %>"><p class="nav-li-a-onPage display-column-center"><%= link[0] %></p></a>
+            <% } else { %>
+                <a href="<%= link[1] %>"><p class="textDark display-column-center"><%= link[0] %></p></a>
+            <% } %>
+        <% }) %> 
+    </div>
+    <%- body %>
+    <!-- Cookie modal -->
+    <% if (showCookieModal) { %>
+        <!-- Cookie Consent Modal -->
+        <div id="modal-cookie" class="modal-cookie">
+            <p class="textDark-c">Mēs izmantojam sīkfailus, lai padarītu lietotāju pieredzi ērtāku.<br>
+                Vai piekrītat sīkfailu lietošanai?
+            </p>
+            <p class="textDark-c">Lūdzu, ņemiet vērā: ja nepiekrītat sīkfailiem,<br>
+                jūs nevarēsiet izmantot daļu no mūsu platformas funkcijām.<br>
+                Read our <a href="/en/privacy-policy" class="textBlue-a">Privacy Policy</a> and <a href="/en/cookie-policy" class="textBlue-a">Cookie Policy</a>.
+            </p>
+            <div class="display-row-center margin-t-10" style="width: 100%;">
+                <div class="cookie-l">
+                    <button onclick="disagree()" class="bt-trans w160px bt-round" style="margin-right: 10px;">Nepiekrītu</button>
+                </div>
+                <form class="cookie-r" action="/agree-to-cookies" method="post">
+                    <input type="hidden" name="returnUrl" value="<%= request.originalUrl %>">
+                    <button class="bt-blue-trans w160px bt-round" style="margin-left: 10px;">Piekrītu</button>
+                </form>
+            </div>
+        </div>
+    <% } %>
+
+    <script src="<%= locals.js %>"></script>
+    <script>
+        function disagree() {
+            const cookieModal = document.getElementById("modal-cookie");
+            cookieModal.removeAttribute("class");
+            cookieModal.setAttribute("class", "nodisplay")
+        }
+    </script>
+</body>
+</html>

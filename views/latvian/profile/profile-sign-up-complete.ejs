@@ -1,0 +1,41 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="col-topC after-nav" style="min-height: 80vh; background-color: var(--green-300);">
+        <div class="sub-form margin-t-40">
+            <p class="textDarkSubTitle">Pabeidz reģistrāciju</p>
+            <div class="profile-line"></div>
+            <form class="form-100w" action="/lv/profile/sign-up-complete/<%= locals.myProfileID %>" method="post">            
+                <!-- Questionnaire -->
+                <% questions2025.forEach((q, index) => { %>
+                    <div class="question">
+                      <p class="textDarkBig tc" style="margin: 60px 0px 20px 0px;"><%= q.text %></p>
+                
+                      <% q.options.forEach(option => { %>
+                        <label class="option textDark">
+                          <input type="radio" name="question<%= index + 1 %>" value="<%= option %>" required>
+                          <span><%= option %></span>
+                        </label>
+                      <% }) %>
+                    </div>
+                <% }) %>
+
+                <p class="textDark-c settings-alert"><%= locals.alertText %></p>
+                <input type="submit" class="bt-trans bt-round w160px" value="Saglabāt">
+            </form>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Complete registration -->
+<div id="modal-veto" class="<%= modalAlert.class %>">
+    <div class="modal-box green">
+        <p class="textDark-c margin-b-40">
+            Šķiet, ka Tu pārdzīvo grūtus laikus.<br>
+            Lūdzu, sazinies ar garīgās veselības speciālistu, lai saņemtu atbalstu. Tu vari
+            sazināties ar vietējo palīdzības tālruni vai krīzes dienestu savā valstī, lai saņemtu tūlītēju palīdzību.<br><br>
+            Tev ar to nav jātiek galā vienam.       
+        </p>
+        <a href="/lv/profile/<%= locals.myProfileID %>"><button class="bt-blue-trans w100px bt-round">Labi</button></a>  
+    </div>
+</div>

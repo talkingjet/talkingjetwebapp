@@ -1,0 +1,40 @@
+<div class="page">
+    <!-- SECTION DELETE-->
+     <div class="col-topC pad-40-20 after-nav" style="min-height: 80vh; background-color: var(--green-300);">
+        <p class="textBlueTitle margin-b-20"><%= course.title %></p>
+        <div class="sub-text">
+            <p class="textDark-j"><%= course.summary %></p>
+        </div>
+        <div class="sub-text margin-b-80">
+            <p class="textDark-j"><%= course.text %></p>
+        </div>
+        <div class="sub-grid-4pc">
+
+            <% course.videos.forEach(link => { %>
+                <% if (link && link.length > 0) { %>
+                    <div class="grid-pc">
+                        <iframe class="iframe-video-grid" src="<%= link %>" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                <% } %>
+            <% }) %> 
+
+            <!-- <div class="grid-pc">
+                <iframe class="iframe-video-grid" src="https://www.youtube.com/embed/v9nrh1Epsfc" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div> -->
+
+        </div>
+        <div class="sub-grid-4pc margin-t-120 margin-b-80">
+
+            <% course.materials.forEach(document => { %>
+                <div class="grid-pc">
+                    <p class="textDark tc margin-b-10"><%= document.title %></p> <!-- Document Title -->
+                    <a href="" download>
+                        <button class="bt-blue bt-pad-30 bt-10">Lejupielādēt</button>
+                    </a>
+                </div>
+            <% }) %> 
+
+        </div>
+     </div>
+</div>
+

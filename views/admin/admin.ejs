@@ -1,0 +1,120 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC" style="min-height: 80vh; background-color: var(--green-300);">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">Admin page</p>
+            <div class="profile-line"></div>
+            <div class="setting-link">
+                <a href="<%= linksEN.blog.add %>"><p class="textDark">Blog posts</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/en/shop/add-product-video"><p class="textDark">Products - videos</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/en/shop/add-product-course"><p class="textDark">Products - courses</p></a>
+            </div>
+            <div class="profile-line"></div>
+            <p class="textDarkBig margin-b-20">EN | Manage content for:</p>
+            <div class="setting-link">
+                <a href="/headquarters/en-content-home/text"><p class="textDark">Home</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/en-content-services/text"><p class="textDark">Services</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/en-content-sh-hub/text"><p class="textDark">Self-Help Hub</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/en-content-become-mentor/text"><p class="textDark">Become a mentor</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/en-content-about-us"><p class="textDark">About us</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/en-content-privacy-policy"><p class="textDark">Privacy policy</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/en-content-cookie-policy"><p class="textDark">Cookie policy</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/en-content-terms"><p class="textDark">Terms of Service</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/en-content-terms-mentor"><p class="textDark">Mentor Terms of Service</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/en-content-sign-up/img"><p class="textDark">Sign up</p></a>
+            </div>
+            <div class="profile-line"></div>
+            <p class="textDarkBig margin-b-20">LV | Manage content for:</p>
+            <div class="setting-link">
+                <a href="/headquarters/lv-content-home/text"><p class="textDark">Home</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/lv-content-services/text"><p class="textDark">Services</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/lv-content-sh-hub/text"><p class="textDark">Self-Help Hub</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/lv-content-become-mentor/text"><p class="textDark">Become a mentor</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/lv-content-about-us"><p class="textDark">About us</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/lv-content-privacy-policy"><p class="textDark">Privacy policy</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/lv-content-cookie-policy"><p class="textDark">Cookie policy</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/lv-content-terms"><p class="textDark">Terms of Service</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/lv-content-terms-mentor"><p class="textDark">Mentor Terms of Service</p></a>
+            </div>
+
+            <div class="profile-line"></div>
+            <div class="setting-link">
+                <a href="/headquarters/development"><p class="textDark">Development</p></a>
+            </div>
+            <div class="setting-link">
+                <a href="/headquarters/template"><p class="textDark">Blank page template</p></a>
+            </div>
+            <a href="/headquarters/login"><button class="bt-trans bt-round w160px margin-t-40 margin-b-20">Log out</button></a>
+        </div>
+        <div class="settings-right">
+            <p class="textDarkBig margin-b-20">Statistics</p>
+            <div class="sub-table-item-center margin-b-10">
+                <div class="table-item-side-left"><p class="textDark">Registered mentors:</p></div>
+                <div class="table-item-side-right"><p class="textDark"><%= mentorAmount %></p></div>
+            </div>
+            <div class="sub-table-item-center margin-b-10">
+                <div class="table-item-side-left"><p class="textDark">Registered clients:</p></div>
+                <div class="table-item-side-right"><p class="textDark"><%= clientAmount %></p></div>
+            </div>
+            <div class="sub-table-item-center margin-b-10">
+                <div class="table-item-side-left"><p class="textDark">Booked sessions:</p></div>
+                <div class="table-item-side-right"><p class="textDark"><%= bookingAmount %></p></div>
+            </div>
+            <div class="line-100-white"></div>
+            <a href="/headquarters/view-all/mentor" class="margin-t-10 margin-b-10"><p class="textDark">View all mentors</p></a>
+            <a href="/headquarters/view-all/client"><p class="textDark">View all clients</p></a>
+            <!-- <div class="line-100-white"></div>
+            <p class="textDarkBig">Announcements</p>
+            <form id="form-blog" class="form-blog margin-b-20" action="headquarters/announcement/mentors" method="post">
+                <p class="textDark">For mentors:</p>
+                <textarea name="announcementM" class="textarea" style="margin-bottom: 20px;" maxlength="300"></textarea>
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </form>
+            <form id="form-blog" class="form-blog" action="/headquarters/announcement/clients" method="post">
+                <p class="textDark">For clients:</p>
+                <textarea name="announcementC" class="textarea" style="margin-bottom: 20px;" maxlength="300"></textarea>
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </form> -->
+        </div>
+     </div>
+
+</div>
+

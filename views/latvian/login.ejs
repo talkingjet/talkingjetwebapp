@@ -1,0 +1,128 @@
+<div class="page">
+    <!-- SECTION LOGIN-->
+     <div class="row-topC after-nav" style="background-color: var(--green-300);">
+        <div class="login-left">
+            <p class="textBlueTitle">IENĀKT kā KLIENTS</p>
+            <form class="form-login margin-b-20" action="/lv/login" method="post">            
+                <input type="email" id="emailC" name="emailC" placeholder="Epasts" class="input" maxlength="50">
+                <input type="password" id="passwordC" name="passwordC" placeholder="Parole" class="input margin-b-10" maxlength="50">
+                <p class="textDark-c login-alert"><%= locals.alert4client %></p>
+                <input type="submit" class="bt-trans bt-round w300px" value="Ienākt">
+            </form>
+
+            <a href="/auth/google"><button class="bt-trans bt-round w300px">Ienākt ar Google</button></a>
+
+            <p class="textBlue-a margin-40-0" onclick="modalForgotStepOne(1, 'client')"><b>Aizmirsu paroli</b></p>
+            
+            <p class="textDarkTitle" style="text-align: center;">Nav reģistrēta konta?</p>
+            <p class="textDarkTitle margin-b-20" style="text-align: center;">
+                <a href="<%= linksLV.regUser %>" class="textBlueTitle">Reģistrēties</a>
+            </p>
+        </div>
+        <div class="login-right">
+
+            <p class="textBlueTitle">IENĀKT kā MENTORS</p>
+            <form class="form-login margin-b-20" action="/lv/mentor/login" method="post">            
+                <input type="email" id="emailm" name="emailm" placeholder="Epasts" class="input" maxlength="50">
+                <input type="password" id="passwordm" name="passwordm" placeholder="Parole" class="input margin-b-10" maxlength="50">
+                <p class="textDark-c login-alert"><%= locals.alert4mentor %></p>
+                <input type="submit" class="bt-trans bt-round w300px" value="Ienākt">
+            </form>
+            <div style="height: 46px;"></div>
+            <p class="textBlue-a margin-40-0" onclick="modalForgotStepOne(1, 'mentor')"><b>Aizmirsu paroli</b></p>
+
+            <p class="textDarkTitle" style="text-align: center;">Vai vēlies kļūt par mentoru?</p>
+            <p class="textDarkTitle margin-b-20" style="text-align: center;">
+                <a href="<%= linksLV.mentor.regMentor %>" class="textBlueTitle">Reģistrēties</a>
+            </p>
+        </div>
+     </div>
+    <!-- SECTION TERMS-->
+    <div class="col-topC">
+        <div class="sub-text">
+            <p class="textDark-c margin-t-80 margin-b-80">
+                Pievienojoties Tu piekrīti TalkingJet
+                <a href="<%= linksLV.terms.terms %>" style="color: var(--blue-700); font-weight: bold;">Lietošanas noteikumiem</a>,
+                <a href="<%= linksLV.terms.termsM %>" style="color: var(--blue-700); font-weight: bold;"> Mentora lietošanas noteikumiem</a>,
+                un laiku pa laikam saņemt no mums e-pastus.<br>
+                Lūdzu, izlasiet mūsu
+                <a href="<%= linksLV.terms.privacy %>" style="color: var(--blue-700); font-weight: bold;">Privātuma politiku</a>
+                lai uzzinātu, kā mēs izmantojam Tavus personas datus.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div id="modal-forgot-pass" class="nodisplay">
+    <div id="modal-box-type" class="modal-box">
+        <p class="textDark-c margin-b-40">
+            Mēs nosūtīsim Tev saiti paroles atiestatīšanai.<br>Lūdzu, norādi savu e-pasta adresi.      
+        </p>
+        <form id="form-forgot" class="form-300" method="post">            
+            <input type="email" id="email" name="email" placeholder="Epasts" class="input margin-b-20" maxlength="50">
+            <input type="submit" class="bt-trans bt-round w160px margin-b-20" value="Sūtīt">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="modalForgotStepOne(0)">Aizvērt</button>
+    </div>
+</div>
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div id="modal-alert-box" class="modal-box" style="background-color: var(--green-300);">
+        <p class="textBlueTitle tc margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-c margin-b-40"><%= modalAlert.text %></p>
+
+        <button class="bt-trans bt-round w160px" onclick="modalAlert(0)">Aizvērt</button>
+    </div>
+</div>
+
+<script>
+    function modalForgotStepOne(open, type) {
+        const modal = document.getElementById("modal-forgot-pass");
+        const modalBox = document.getElementById("modal-box-type");
+        const formForgot = document.getElementById("form-forgot");
+
+        switch (open) {
+            case 1:
+                modal.removeAttribute("class");
+                modal.setAttribute("class", "modal")
+                break;
+            case 0:
+                modal.removeAttribute("class");
+                modal.setAttribute("class", "nodisplay")
+                break;
+            default:
+                break;
+        }
+        switch (type) {
+            case 'client':
+                modalBox.removeAttribute("style");
+                modalBox.setAttribute("style", "background-color: var(--green-300);")
+                formForgot.removeAttribute("action");
+                formForgot.setAttribute("action", '<%= linksLV.forgotPassword %>/client')
+                break;
+            case 'mentor':
+                modalBox.removeAttribute("style");
+                modalBox.setAttribute("style", "background-color: var(--lilac-500);")
+                formForgot.removeAttribute("action");
+                formForgot.setAttribute("action", '<%= linksLV.forgotPassword %>/mentor')
+                break;
+            default:
+                break;
+        }
+    }
+
+    function modalAlert(open) {
+        const modal = document.getElementById ("modal-alert")
+        switch (open) {
+            case 1:
+                modal.removeAttribute("class");
+                modal.setAttribute("class", "modal")
+                break;
+            case 0:
+                modal.removeAttribute("class");
+                modal.setAttribute("class", "nodisplay")
+                break;
+            default:
+                break;
+        }
+    }
+</script>

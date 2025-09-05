@@ -1,0 +1,37 @@
+<div class="page" style="background-color: var(--green-300); ">
+    <div class="admin-nav">
+        <a href="/headquarters" class="admin-nav-a-first"><p class="textDark">ADMIN</p></a>
+    </div>
+    <div class="col-topC" style="min-height: 90vh; margin-top: 20px;">
+        <div class="line-100-white"></div>
+        <p class="textDarkSubTitle tc margin-t-20"> View all <%= locals.type %></p>
+        <p class="textDark-c margin-b-20"><i>(Sorted by last names)</i></p>
+
+        <div class="display-column-center" style="width: 100%;">
+            <% userData.forEach(user => { %>
+                <a href="/headquarters/view-profile-<%= locals.type %>/<%= user._id %>" class="sub-table-item-center-users" target="_blank">
+                    <div class="table-item-side-left-users"><p class="textDark"><%= user.fname %></p></div>
+                    <div class="table-item-side-right-users"><p class="textDark"><b><%= user.lname %></b></p></div>
+                </a>
+            <% }) %>
+        </div>
+        <div class="pagination">
+            <% if (currentPage > 1) { %>
+              <a href="?page=<%= currentPage - 1 %>">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon rotate180" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>    
+              </a>
+            <% } %>
+          
+            <% for (let i = 1; i <= totalPages; i++) { %>
+              <a href="?page=<%= i %>" class="<%= i === currentPage ? 'active' : '' %>"><%= i %></a>
+            <% } %>
+          
+            <% if (currentPage < totalPages) { %>
+              <a href="?page=<%= currentPage + 1 %>" class="pagination-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>
+              </a>
+            <% } %>
+        </div>
+    </div>
+</div>
+

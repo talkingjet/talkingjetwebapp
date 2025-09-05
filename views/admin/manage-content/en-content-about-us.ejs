@@ -1,0 +1,42 @@
+<div class="page" style="background-color: var(--green-300); ">
+    <div class="admin-nav">
+        <a href="/headquarters" class="admin-nav-a-first"><p class="textDark">ADMIN</p></a>
+        <a href="/en/about-us" class="admin-nav-a-first" target="_blank"><p class="textDark">ABOUT US PUBLIC</p></a>
+    </div>
+    <div class="col-topC" style="min-height: 90vh; margin-top: 20px;">
+        <div class="line-100-white"></div>
+        <p class="textDarkSubTitle" style="margin-top: 20px;">ABOUT US- manage text content</p>
+        <form id="form-content" class="form-content" action="/headquarters/en-content-about-us" method="post">
+        <!-- Section 1 -->
+            <!-- Paragraph 1 -->
+            <p class="textDark">Paragraph 1 text: max characters 1000</p>
+            <textarea name="sec1Box1Text" class="textarea-with-label" maxlength="1000"><%= sec1.boxes[0].text %></textarea>
+            <!-- Paragraph 2 -->
+            <p class="textDark">Paragraph 2 text: max characters 1000</p>
+            <textarea name="sec1Box2Text" class="textarea-with-label" maxlength="1000"><%= sec1.boxes[1].text %></textarea>
+            <!-- Paragraph 3 -->
+            <p class="textDark">Paragraph 3 text: max characters 1000</p>
+            <textarea name="sec1Box3Text" class="textarea-with-label" maxlength="1000"><%= sec1.boxes[2].text %></textarea>
+            <!-- Paragraph 4 -->
+            <p class="textDark">Paragraph 4 text: max characters 1000</p>
+            <textarea name="sec1Box4Text" class="textarea-with-label" maxlength="1000"><%= sec1.boxes[3].text %></textarea>
+            <div class="profile-line-blue"></div>
+
+
+            <div class="display-row-center" style="width: 100%; margin: 40px 0px 80px 0px;">
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </div>
+            
+        </form>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

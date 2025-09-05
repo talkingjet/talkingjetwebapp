@@ -1,0 +1,59 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="col-topC after-nav pad-40-20" style="min-height: 100vh;">
+        <p class="textDarkSubTitle tc margin-b-20">Payment history</p>
+        <div class="sub-list" id="list-payment-history"></div>
+        <% if (paginatedList.length > perPage) { %>
+            <div class="pagination">
+            <% if (page > 1) { %>
+              <a href="/en/profile/book-session?page=<%= page - 1 %>">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon rotate180" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>    
+              </a>
+            <% } %>
+          
+            <% for (let i = 1; i <= totalPages; i++) { %>
+              <a href="/en/profile/book-session?page=<%= i %>" class="<%= i === page ? 'active' : '' %>"><%= i %></a>
+            <% } %>
+          
+            <% if (page < totalPages) { %>
+              <a href="/en/profile/book-session?page=<%= page + 1 %>" class="pagination-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>
+              </a>
+            <% } %>
+            </div>
+        <% } %>
+     </div>
+</div>
+
+<script>
+/* Convert UTC to display */
+const paginatedList = <%- JSON.stringify(paginatedList) %>;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const list = document.getElementById('list-payment-history');
+        if (Array.isArray(paginatedList)) {
+            paginatedList.forEach(payment => {
+                const utcDateTime = new Date(payment.date);
+                const localDate = utcDateTime.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+                let paymentDescription = "";
+
+                if (payment.description) {
+                  paymentDescription = payment.description
+                }
+                //line
+                /* const line = document.createElement('div');
+                line.setAttribute("class", "line-blue");
+                line.setAttribute("style", "margin: 0px;");
+                list.appendChild(line); */
+                // List item
+                const listItem = document.createElement('div');
+                listItem.setAttribute("class", "list-item");
+                listItem.innerHTML = `<p class="textDark margin-t-10 margin-b-10">${localDate} ${paymentDescription}</p>`
+                
+                list.appendChild(listItem);      
+            });
+        }
+});
+
+
+</script>

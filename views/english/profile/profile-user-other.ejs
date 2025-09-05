@@ -1,0 +1,48 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="row-topC after-nav profile-backbround">
+        <div class="user-left">
+            <img src="<%= myProfile.imgP %>" onclick="modalUpload()" class="user-img-profile">
+            <p class="textDark"><%= otherProfile.fname %> <%= otherProfile.lname %></p>
+            <div class="profile-line"></div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= location %>"/></svg>    
+                <p class="textDark">Located in <%= otherProfile.location[0] %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= person %>"/></svg>    
+                <p class="textDark">Joined in <%= month[otherProfile.createdAt.getMonth()] %> <%= otherProfile.createdAt.getFullYear()%></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= starTwo %>"/></svg>    
+                <% if (!myProfile.rate) { %>
+                    <p class="textDark">No rating yet</p>
+                <% } else { %>
+                    <p class="textDark">Rating of <%= myProfile.rate %></p>
+                <% } %>
+            </div>
+            <div class="profile-line"></div>
+        </div>
+        <div class="user-right">
+            <p class="textDark-j" style="margin-top: 40px;">About me</p>
+            <div class="line-100-white"></div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><%= myProfile.description %></p>
+            </div>
+
+        </div>
+     </div>
+</div>
+<!-------------------------------------------------- MODAL -->
+<!-- Complete registration -->
+<div id="modal-comlete-registration" class="<%= locals.modal.class %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20">You are almost there!</p>
+        <p class="textDark-j margin-b-20">
+            Make sure you have completed all of the following steps:<br>
+            1. Filled in all the necessary information.<br>
+            2. You have verified your email address, if not, check your email.
+        </p>
+        <a href="/en/profile/sign-up/<%= locals.myProfileID %>"><button class="bt-trans bt-10 w300px">Continue</button></a>
+    </div>
+</div>

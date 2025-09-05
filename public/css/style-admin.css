@@ -1,0 +1,111 @@
+@import "branding.css";
+@import "style.css";
+@import "STY-modal.css";
+
+.nodisplay {display: none;}
+
+.section-title {
+    width: 100%;
+    margin: 40px 0px 10px 0px;
+}
+/* -------------------------------------------- SEC Scope */
+.section-scope {
+    width: 100%;
+    background-color: var(--green-300);
+    margin-top: 60px;
+}
+.scope-cards {
+    width: 100%;
+    display: flex; flex-direction: row; flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+.card {
+    width: 45%; min-height: 100px;
+    border: solid 3px var(--green-700);
+    display: flex; flex-direction: column; align-items: center;
+    margin: 10px auto 10px auto;
+}
+.card-body {
+    width: 96%;
+    display: flex; flex-direction: column; justify-content: right;
+    margin-bottom: 10px;
+}
+.card-title {
+    width: 100%;
+    margin: 10px 0px 10px 0px;
+}
+.card-task {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    margin-top: 5px;
+}
+.tasks-check {
+    width: 14px; height: 14px;
+    border: solid 3px var(--green-700);
+}
+.tasks-check-done {
+    width: 14px; height: 14px;
+    background-color: var(--blue-700);
+    border: solid 3px var(--green-700);
+}
+.task {
+    width: calc(100% - 30px);
+    margin-left: 10px;
+}
+
+/* -------------------------------------------- SEC HEX | Branding and To Do */
+.section-hex, .section-todo {
+    width: 100%;
+    background-color: var(--white);
+}
+
+.hex {
+    width: 100%;
+    display: flex; flex-direction: row; flex-wrap: wrap;
+    margin-top: 5px;
+}
+.hexCard-p {
+    width: 25%;
+    height: 100px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+.hexCard-a {
+    width: calc(25% / 2);
+    height: 100px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+
+/* -------------------------------------------- SEC TECH LIST */
+.section-tech {
+    width: 100%;
+    background-color: var(--green-500);
+}
+
+
+
+/* ----------------------------------------------------------- @media */
+@media only screen and (max-width: 800px) {
+    .card {
+        width: 45%;
+    }
+    .hexCard {
+        width: 50%;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .card {
+        width: 80%;
+    }
+}
+
+@media only screen and (max-width: 400px) {
+    .card {
+        width: 90%;
+    }
+    .hexCard {
+        width: 100%;
+        height: 60px;
+    }
+}

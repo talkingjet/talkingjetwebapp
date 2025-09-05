@@ -1,0 +1,231 @@
+/* ----------------------------------------------------------- BUTTONS */
+/* BT with round corners and white background */
+.bt-small {
+    width: 160px; height: 46px;
+    background-color: var(--white);
+    border: 3px solid var(--blue-700);
+    border-radius: 23px;
+    color: var(--blue-700);
+    font-size: 18px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.bt-small:hover {
+    background-color: var(--blue-700);
+    color: var(--text-light);
+}
+/* ------------------------------- */
+/* BT corners */
+.bt-round {border-radius: 23px}
+.bt-10 {border-radius: 10px}
+
+/* BT width */
+.w100px {width: 100px}
+.w160px {width: 160px}
+.w200px {width: 200px}
+.w300px {width: 300px}
+.w70 {width: 70%}
+.w100{width: 100%;}
+
+/* BT padding */
+.bt-pad-30 {padding: 0px 30px;}
+
+/* Oval BT with white background */
+.bt-white {
+    height: 46px;
+    background-color: var(--white);
+    border: 2px solid var(--blue-700);
+    color: var(--blue-700);
+    font-size: 18px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.bt-white:hover {
+    background-color: var(--blue-700);
+    color: var(--text-light);
+}
+
+/* Oval BT with blue background */
+.bt-blue {
+    height: 46px;
+    background-color: var(--blue-700);
+    border: 2px solid var(--blue-700);
+    color: var(--white);
+    font-size: 18px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.bt-blue:hover {
+    background-color: rgba(255, 255, 255, 0);
+    color: var(--blue-700);
+}
+
+/* Oval BT with green background */
+.bt-green {
+    height: 46px;
+    background-color: var(--green-700);
+    border: 2px solid var(--green-700);
+    color: var(--text-dark-hov);
+    font-size: 18px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.bt-green:hover {
+    background-color: rgba(255, 255, 255, 0);
+}
+
+/* Oval BT with blue background and trans hover*/
+.bt-blue-trans {
+    height: 46px;
+    background-color: var(--blue-700);
+    border: 2px solid var(--blue-700);
+    color: var(--white);
+    font-size: 18px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.bt-blue-trans:hover {
+    background-color: rgba(255, 255, 255, 0);
+    color: var(--blue-700);
+}
+
+/* Oval BT with transparent background */
+.bt-trans {
+    height: 46px;
+    background-color: rgba(255, 255, 255, 0);
+    border: 2px solid var(--blue-700);
+    color: var(--blue-700);
+    font-size: 18px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.bt-trans:hover {
+    background-color: var(--blue-700);
+    color: var(--white);
+}
+
+/* BT symbol */
+.bt-symbol-blue {
+    height: 46px; width: 92px;
+    background-color: var(--blue-700);
+    border-radius: 23px;
+    display: flex; justify-content: center; align-items: center;
+    border: 2px solid var(--blue-700);
+    color: var(--white);
+    font-size: 36px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.bt-symbol-blue:hover {
+    background-color: rgba(255, 255, 255, 0);
+    color: var(--blue-700);
+}
+
+.bt-blue-inactive {
+    height: 46px;
+    background-color: var(--blue-700);
+    border: 2px solid var(--blue-700);
+    color: var(--white);
+    font-size: 18px;
+}
+.bt-grey {
+    height: 46px;
+    background-color: var(--grey-500);
+    border: 2px solid var(--grey-500);
+    color: var(--white);
+    font-size: 18px;
+}
+
+/* -----------------------------------------------------------  LINES */
+.line-100-white {
+    width: 100%; height: 2px;
+    background-color: var(--white);
+    margin: 20px 0px;
+}
+.line-100-white-margin10 {
+    width: 100%; height: 2px;
+    background-color: var(--white);
+    margin: 10px 0px;
+}
+.profile-line {
+    width: 100%; height: 2px;
+    background-color: var(--green-300);
+    margin: 20px 0px;
+}
+.profile-line-light {
+    width: 100%; height: 2px;
+    background-color: var(--blue-700);
+    margin: 20px 0px;
+}
+
+.profile-line-blue {
+    width: 100%; height: 1px;
+    background-color: var(--blue-700);
+    margin: 20px 0px;
+}
+
+.line-blue {
+    width: 100%; height: 1px;
+    background-color: var(--blue-700);
+    margin: 20px 0px;
+}
+
+.line-lilac {
+    width: 100%; height: 2px;
+    background-color: var(--lilac-500);
+    margin: 20px 0px;
+}
+.line-trans-space {
+    width: 100%; height: 2px;
+    margin: 20px 0px;
+}
+
+/* -----------------------------------------------------------  ICONS */
+.icon-80px-blue {
+    width: 80px; height: 80px;
+    fill: var(--blue-700);
+}
+.icon-settting {
+    width: 20px; height: 20px;
+    fill: var(--text-dark);
+    margin-right: 10px;
+}
+.icon-arrow-down {
+    width: 100px; height: 100px;
+    fill: var(--text-blue);
+    rotate: 90deg;
+    margin: 20px;
+}
+.icon-nav {
+    width: 30px; height: 30px;
+    fill: var(--text-dark);
+}
+
+/* -----------------------------------------------------------  iframe */
+
+.iframe-video-70 {
+    width: 50%; aspect-ratio: 5/3;
+    border-radius: var(--br-10);
+}
+.iframe-video-grid {
+    width: 100%; aspect-ratio: 5/3;
+    border-radius: var(--br-10);
+}
+
+/* ----------------------------------------------------------- @media */
+@media only screen and (max-width: 800px) {
+    .bt-small, .bt-white, .bt-blue, .bt-green, .bt-blue-trans, .bt-trans, .bt-blue-inactive, .bt-grey {font-size: 16px;}
+}
+@media only screen and (max-width: 600px) {
+    .bt-small, .bt-white, .bt-blue, .bt-green, .bt-blue-trans, .bt-trans, .bt-blue-inactive, .bt-grey {font-size: 14px;}
+}
+@media only screen and (max-width: 400px) {
+    .w300px {width: 200px}
+}

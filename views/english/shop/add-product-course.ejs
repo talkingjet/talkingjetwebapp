@@ -1,0 +1,73 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC" style="min-height: 90vh; background-color: var(--green-300);">
+        <div class="blog-left">
+            <p class="textDarkSubTitle">Add a product - course</p>
+            <div class="profile-line"></div>
+            <div class="setting-link">
+                <a href="/headquarters"><p class="textDark">Admin</p></a>
+            </div>
+
+            <!-- <div class="setting-link">
+                <a href="/en/blog/template"><p class="textDark">Blog post template | example</p></a>
+            </div> -->
+            <div class="profile-line"></div>
+
+            <p class="textDarkSubTitle margin-b-10">Product - course list:</p>
+            <p class="textDark-c margin-b-20"><i>(To view the public course page, you need to log in to one of your profiles.)</i></p>
+            <% productCourse.forEach(product => { %>
+                <div class="blog-list-item">
+                    <a href="/en/shop/product-purchased-course/<%= product._id %>" target="_blank" class="blog-list-text">
+                        <p class="textDarkBig"><%= product.title %></p>
+                        <p class="textBlue"><%= product._id %></p>
+                    </a>
+                    <a href="/en/shop/edit-product-course/<%= product._id %>"><svg xmlns="http://www.w3.org/2000/svg" class="icon-blog" viewBox="0 -960 960 960"><path d="<%= pen %>"/></svg> </a>
+                    <a href="/en/shop/delete-course/<%= product._id %>"><svg xmlns="http://www.w3.org/2000/svg" class="icon-blog" viewBox="0 -960 960 960"><path d="<%= bin %>"/></svg></a>    
+                </div>
+            <% }) %>
+        </div>
+        <div class="blog-right">
+            <form id="form-blog" class="form-blog" action="/en/shop/add-product-course" method="post">
+                <input type="text" name="author" class="input" placeholder="Author max 100" maxlength="100">
+
+                <input type="text" name="title" class="input" placeholder="Title max 200" maxlength="200">
+                <textarea name="summary" class="textarea" placeholder="Summary max 500" maxlength="500"></textarea>
+                <textarea name="text" class="textarea-blog" placeholder="Description max 1500" maxlength="1500"></textarea>
+                <div class="profile-line-blue"></div>
+                <!-- Video links -->
+                <input type="text" name="video1" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video2" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video3" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video4" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video5" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video6" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video7" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video8" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video9" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video10" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video11" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video12" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video13" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video14" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video15" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video16" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video17" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video18" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video19" class="input" placeholder="Video link" maxlength="200">
+                <input type="text" name="video20" class="input" placeholder="Video link" maxlength="200">
+                <div class="profile-line-blue"></div>
+                <input type="number" name="price" class="input" placeholder="Price EUR" maxlength="10">
+                <input type="text" name="priceId" class="input" placeholder="Stripe price ID" maxlength="100">
+                <input type="text" name="productId" class="input" placeholder="Stripe product ID" maxlength="100">
+                <input type="text" name="stripeConnect" class="input" placeholder="Stripe Connect account" maxlength="100">
+
+                <div class="profile-line-blue"></div>
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </form>
+            
+
+        </div>
+     </div>
+
+</div>
+

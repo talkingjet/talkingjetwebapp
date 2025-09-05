@@ -1,0 +1,114 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC after-nav" style="min-height: 80vh; background-color: var(--lilac-500);">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">Upgraded mentoring</p>
+            <div class="line-lilac"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>    
+                <a href="<%= linksEN.mentor.settings %>"><p class="textDark">Back to My profile info</p></a>
+            </div>
+            <% if (myMentor.level[0] === 1 || myMentor.level[0] === 2) { %>
+                <div class="setting-link margin-t-40 margin-b-40">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= wallet %>"/></svg>    
+                    <a href="/stripe/connect/dashboard" target="_blank"><p class="textDark">Stripe dashboard</p></a>
+                </div>
+            <% } %>
+        </div>
+        <div class="settings-right" style="background-color: var(--lilac-500);">
+            <div class="margin-b-40"></div>
+            <!-- Current level of mentoring -->
+            <% if (myMentor.level[0] === 1) { %>
+                <p class="textDark-c">Current level of mentoring: Advanced mentor</p>
+            <% } else if (myMentor.level[0] === 2) { %>
+                <p class="textDark-c">Current level of mentoring: Professional mentor</p>     
+            <% } else { %>
+                <p class="textDark-c">Current level of mentoring: Mentor</p>           
+            <% } %>
+
+<!-- Advanced mentor -->
+            <% if ((myMentor.level[1] === 0 || !myMentor.level[1]) && myMentor.level[0] === 0) { %>
+                <!-- Become Advanced mentor -->
+                <% if (myMentor.bookings.length >= 10 && myMentor.rate >= 3) { %>
+                    <div class="line-100-white"></div>
+                    <p class="textDarkBig margin-b-10">Advanced mentor</p>
+                    <p class="textDark-c margin-b-20">Successfully conducted <b><%= myMentor.bookings.length %></b> sessions and received an average rating of <b><%= myMentor.rate %></b>.</p>
+                    <p class="textDark margin-b-20">
+                        <b>How does the upgrading process work?</b><br>
+                        1. Open a Stripe account.<br>
+                        2. Specify your hourly rate.<br>
+                        3. Clients will be able to book your scheduled times by paying the hourly rate you specified.
+                    </p>
+                    <form class="form-settings" action="/stripe/connect/onboard?upgrade=1" method="post">                            
+                        <input type="submit" class="bt-trans bt-round w160px" value="Upgrade">
+                    </form>           
+                <% } else { %>
+                    <div class="line-100-white"></div>
+                    <p class="textDarkBig margin-b-10">Advanced mentor</p>
+                    <p class="textDark-c">To upgrade to Advanced mentor, you must conduct at least 10 mentoring sessions and have a rating of at least 3.</p>          
+                <% } %>
+            <% } %>
+            <!-- Step 2 becoming Advanced mentor -->
+            <% if (myMentor.level[1] === 11 && myMentor.level[0] === 0) { %>
+                <div class="line-100-white"></div>
+                <p class="textDarkBig tc margin-b-20">Step two of becoming Advanced mentor</p>
+                <p class="textDark-c margin-b-20">Please provide your hourly rate.</p>
+                <form class="form-settings" action="/stripe/connect/create-product?mentor=advanced" method="post">
+                    <input type="number" id="priceEUR" name="priceEUR" class="input-with-label">                          
+                    <input type="submit" class="bt-trans bt-round w160px" value="Save">
+                </form>            
+            <% } %>
+<!-- Professional mentor -->
+            <% if ((myMentor.level[0] === 0 || myMentor.level[0] === 1) && myMentor.level[2] === 0) { %>
+                <div class="line-100-white"></div>
+                <p class="textDarkBig margin-b-10">Profesional mentor</p>
+                <p class="textDark margin-b-20">
+                    <b>How does the Professional Mentor upgrade process work?</b><br>
+                    1. In the section Qualification, attach documents proving your professionalism.<br>
+                    2. Click Request and we will review your qualification<br>
+                    3. After receiving approval, you will be able to open a Stripe account (if you don't have one) and set your hourly rate.<br>
+                    4. And clients will be able to book your scheduled times by paying the hourly rate.
+                </p>
+                <form class="form-settings" action="/en/mentor/settings-level-request-profesional" method="post">
+                    <input type="submit" class="bt-trans bt-round w160px" value="Request">
+                </form> 
+            <% } %>
+            <% if ((myMentor.level[0] === 0 || myMentor.level[0] === 1) && myMentor.level[2] === 22) { %>
+                <div class="line-100-white"></div>
+                <p class="textDarkBig margin-b-10">Profesional mentor</p>
+                <p class="textDark margin-b-20">Request of becoming a Professional mentor is being reviewed.</p> 
+            <% } %>
+            <% if ((myMentor.level[0] === 0 || myMentor.level[0] === 1 ) && myMentor.level[2] === 23) { %>
+                <div class="line-100-white"></div>
+                <p class="textDarkBig margin-b-10">Request to become a Profesional mentor has been approved.</p>
+                <p class="textDark margin-b-20">
+                    <b>How does the upgrading process work?</b><br>
+                    1. Open or verify your Stripe account.<br>
+                    2. Specify your hourly rate.<br>
+                    3. Clients will be able to book your scheduled times by paying the hourly rate you specified.
+                </p>
+                <form class="form-settings" action="/stripe/connect/onboard?upgrade=2" method="post">                            
+                    <input type="submit" class="bt-trans bt-round w160px" value="Upgrade">
+                </form> 
+            <% } %>
+            <% if ((myMentor.level[0] === 0 || myMentor.level[0] === 1) && myMentor.level[2] === 24) { %>
+                <div class="line-100-white"></div>
+                <p class="textDarkBig margin-b-10">Profesional mentor</p>
+                <p class="textDark-c margin-b-20">Please provide your hourly rate.</p>
+                <form class="form-settings" action="/stripe/connect/create-product?mentor=professional" method="post">
+                    <input type="number" id="priceEUR" name="priceEUR" class="input-with-label">                          
+                    <input type="submit" class="bt-trans bt-round w160px" value="Save">
+                </form> 
+            <% } %>
+        </div>
+     </div>
+</div>
+
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

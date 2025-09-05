@@ -1,0 +1,219 @@
+@import "style.css";
+
+
+.nodisplay {display: none;}
+
+/* ------------------------------------------------------ INDEX PAGE */
+/* LAYER 0 - BACKGROUND */
+#lay0-sec1 {
+    width: 100vw; height: 100vh;
+    display: flex; flex-direction: column;
+    margin-top: -50px;
+}
+
+/* --------------------------- section background img */
+.background-img-1 {
+    background-color: var(--green-300); 
+    background-position: 50% 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.background-img-2 {
+    background-color: var(--green-300); 
+    background-position: 50% 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* --------------------------- drop down in section 1 */
+.drop-down-box {
+    width: 60vw; 
+    display: flex; flex-direction: row; flex-wrap: wrap; justify-content: left; align-items: center;
+}
+.drop-down-left {
+    width: 50%; height: 100px;
+    background-color: var(--green-300-op90);
+    display: flex; flex-direction: row; justify-content: center; align-items: center;
+}
+.drop-down-left-2{
+    width: 50%;
+    background-color: var(--green-300-op90);
+    display: flex; flex-direction: column; align-items: flex-start;
+    padding: 0px 20px 20px 20px;
+    box-sizing: border-box;
+}
+.text-drop-down {
+    margin: 5px 0px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    cursor: pointer;
+}
+/* .text-drop-down:hover {color: var(--blue-700);} */
+
+.drop-down-right {
+    width: 50%; height: 100px;
+    background-color: var(--green-300-op70);
+    display: flex; justify-content: center; align-items: center;
+}
+
+.icon-drop-down {
+    width: 40px; height: 40px;
+    fill: var(--text-blue);
+    rotate: 90deg;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+/* --------------------------- 3pc elements */
+.box-grid-3pc {
+    width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px 40px;
+}
+.box-3pc-green-300 {
+    width: 100%;
+    background-color: var(--green-300);
+    padding: 80px;
+    box-sizing: border-box;
+}
+.box-3pc-color {
+    width: 100%;
+    padding: 80px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+
+/* ----------------------- subsection with steps */
+.sub-steps-row {
+    width: 100%;
+    display: flex; flex-direction: row; justify-content: center; align-items: center;
+    margin: 40px 0px 100px 0px;
+}
+.box-step {
+    width: 200px; height: 200px;
+    background-color: var(--white); 
+    display: flex; justify-content: center; align-items: center;
+    font-size: 28px;
+    font-family: "Anton";
+    color: var(--text-blue);
+    margin: 0px;
+}
+.icon-step {
+    width: 100px; height: 100px;
+    fill: var(--blue-700);
+}
+
+.img-box {
+    width: 100%;
+    margin: 20px 0px;
+}
+
+/* ----------------------- subsection 40-60% */
+.sub-40 {
+    width: 40%; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 80px 0px; box-sizing: border-box;
+}
+.sub-60 {
+    width: 60%; min-height: 120vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 80px 80px 80px 80px; box-sizing: border-box;
+}
+
+.qa-row {
+    width: 100%;
+    display: flex; flex-direction: row;
+    margin: 40px 0px;
+}
+
+.icon-qa {
+    font-size: 40px;
+    color: var(--blue-700);
+    margin: -20px 10px 0px 0px;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.icon-qa:hover {color: var(--green-700);}
+
+.qa {
+    display: flex; flex-direction: column;
+}
+
+/* ----------------------------------------------------------- @media */
+@media only screen and (max-width: 1200px) {
+    .box-grid-4pc {
+        grid-template-columns: 1fr 1fr 1fr; gap: 20px 20px;
+    }
+    .box-3pc-color {padding: 80px 40px;}
+}
+
+@media only screen and (max-width: 1000px) {
+    .box-grid-2pc {width: 100%;}
+    .box-grid-3pc {
+        width: 100%;
+        grid-template-columns: 1fr 1fr;
+    }
+    .box-grid-4pc {
+        grid-template-columns: 1fr 1fr; gap: 40px 40px;
+    }
+}
+
+@media only screen and (max-width: 900px) {
+    .box-step {
+        width: 160px; height: 160px;
+        font-size: 20px;
+    }
+}
+
+@media only screen and (max-width: 800px) {
+    .drop-down-box {width: 80vw;}
+    .box-step {
+        width: 120px; height: 120px;
+        font-size: 18px;
+    }
+    .icon-step {width: 60px; height: 60px;}
+    .row-topC {
+        flex-direction: column;
+    }
+    .sub-40 {
+        width: 100%; min-height: 50vh;
+        justify-content: flex-end;
+        padding: 20px 0px;
+    }
+    .sub-60 {
+        width: 100%; min-height: 0vh;
+        padding: 40px 80px;
+    }
+    .qa-row {margin: 20px 0px;}
+}
+
+@media only screen and (max-width: 600px) {
+    .drop-down-box {width: 100%;}
+    .row-topC {flex-direction: column;}
+    .sub-50-left {
+        width: 100%;
+        padding: 80px 40px 80px 40px;
+    }
+    .sub-50-right {
+        width: 100%;
+        padding: 80px 40px 80px 40px;
+    }
+    .box-grid-2pc {
+        width: 80%;
+        grid-template-columns: 1fr; gap: 40px 40px;
+    }
+    .box-grid-3pc, .box-grid-4pc {
+        width: 100%;
+        grid-template-columns: 1fr; 
+    }
+    .sub-steps-row {
+        flex-direction: column;
+        margin: 0px 0px 100px 0px;
+    }
+    .box-step {
+        width: 180px; height: 120px;
+    }
+    .icon-step {rotate: 90deg;}
+    .sub-60 { padding: 40px 20px;}
+}

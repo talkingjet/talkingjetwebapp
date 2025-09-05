@@ -1,0 +1,74 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC after-nav" style="min-height: 80vh; background-color: var(--lilac-500);">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">My profile info</p>
+            <div class="line-lilac"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>    
+                <a href="<%= linksEN.mentor.mymentor %>/<%= locals.myMentorID %>"><p class="textDark">Back to profile</p></a>
+            </div>
+            <div class="line-trans-space"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                <a href="/en/mentor/set-topics"><p class="textDark">Mentoring topics</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                <a href="/en/mentor/upload-documents"><p class="textDark">Qualification</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                <a href="/en/mentor/settings-level"><p class="textDark">Upgraded mentoring</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                <a href="/en/mentor/qa"><p class="textDark">My wellbeing</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= settings %>"/></svg>    
+                    <a href="<%= linksEN.mentor.settingsPassword %>"><p class="textDark">Password</p></a>
+                </div>
+            <div class="line-trans-space"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= cookie %>"/></svg>    
+                <a href="<%= linksEN.mentor.settingsNav.cookiesData %>"><p class="textDark">Terms & Privacy</p></a>
+            </div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= bin %>"/></svg>    
+                <a href="<%= linksEN.mentor.settingsNav.deleteAccount %>"><p class="textDark">Delete account</p></a>
+            </div>
+        </div>
+        <div class="settings-right" style="background-color: var(--lilac-500);">
+            <form class="form-settings" action="/en/mentor/mentor-info-update" method="post">            
+                <label for="fname" class="textDark-j">First name *</label>
+                <input type="text" id="fname" name="fname" class="input-with-label" value="<%= myMentor.fname %>" maxlength="50">
+                
+                <label for="lname" class="textDark-j">Last name *</label>
+                <input type="text" id="lname" name="lname" class="input-with-label" value="<%= myMentor.lname %>" maxlength="50">
+                
+                <label for="email" class="textDark-j">Email *</label>
+                <input type="text" id="email" name="email" class="input-with-label" value="<%= myMentor.email %>" maxlength="50">
+                                                
+                <label for="description" class="textDark-j">Short summary about me | max 300 characters</label>
+                <textarea name="description" class="textarea" id="description" maxlength="300"><%= myMentor.description %></textarea>
+                
+                <label for="description2" class="textDark-j">Longer description about me | max 900 characters</label>
+                <textarea name="description2" class="textarea" id="description2" maxlength="900"><%= myMentor.description2 %></textarea>
+
+                <p class="textDark-c settings-alert"><%= locals.alertText %></p>
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </form>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= locals.modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= locals.modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= locals.modalAlert.text %></p>
+        <button class="<%= locals.modalAlert.bt %>" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

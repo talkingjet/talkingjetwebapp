@@ -1,0 +1,18 @@
+<div class="page">
+    <!-- SECTION - PRIVACY POLICY -->
+    <div class="col-topC pad-40-20 after-nav" style="background-color: var(--green-300);">
+        <div class="sub-title">
+            <p class="textBlueTitle">MENTORA LIETOŠANAS NOTEIKUMI</p>
+        </div>
+        <div class="sub-text">
+            <p class="textDark-j txt-space"><b>Effective Date:</b> <%= sec1.subtitle %></p>
+            <% sec1.boxes.forEach(term => { %>
+                <% if (term.title.length > 0 || term.text > 0) { %>
+                    <p class="textDark-j txt-space preserve-whitespace"><b><%= term.title %></b><br><%= term.text %></p>
+                <% } %>
+            <% }) %>         
+        </div>
+    </div>
+
+</div>
+

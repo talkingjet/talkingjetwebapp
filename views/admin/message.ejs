@@ -1,0 +1,32 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="row-topC" style="min-height: 90vh; background-color: var(--green-300);">
+        <div class="blog-left">
+            <p class="textDarkSubTitle">Send message</p>
+            <div class="profile-line"></div>
+            <div class="setting-link">
+                <a href="/headquarters"><p class="textDark">Admin</p></a>
+            </div>
+            <!-- <div class="setting-link">
+                <a href="/en/blog/template"><p class="textDark">Blog post template | example</p></a>
+            </div> -->
+            <div class="profile-line"></div>
+
+            <p class="textDarkSubTitle" style="margin-bottom: 20px;">Messages:</p>
+
+        </div>
+        <div class="blog-right">
+            <form id="form-blog" class="form-blog" action="/en/headquarters/send-message" method="post">
+                <!-- Title -->
+                <input type="text" name="user" class="input" placeholder="@user-name" maxlength="200">
+                <textarea name="text" class="textarea-blog" placeholder="Message max 1500" maxlength="1500"></textarea>
+                <div class="profile-line-blue"></div>
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </form>
+            
+
+        </div>
+     </div>
+
+</div>
+

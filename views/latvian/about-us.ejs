@@ -1,0 +1,50 @@
+<div class="page">
+    <!-- SECTION - ABOUT US-->
+    <div class="col-topC pad-40-20 after-nav" style="background-color: var(--green-300);">
+        <div class="sub-title">
+            <p class="textBlueTitle">PAR MUMS</p>
+        </div>
+        <div class="sub-text">
+            <p class="textDark-j preserve-whitespace margin-t-40"><%= sec1.boxes[0].text %></p>
+            <p class="textDark-j preserve-whitespace margin-t-40"><%= sec1.boxes[1].text %></p>
+            <p class="textDark-j preserve-whitespace margin-t-40"><%= sec1.boxes[2].text %></p>
+            <p class="textDark-j preserve-whitespace margin-t-40"><%= sec1.boxes[3].text %></p>
+        </div>
+    </div>
+    <!-- SECTION - CONTACTS-->
+    <div class="col-topC pad-40-20" style="background-color: var(--green-300);">
+        <div class="sub-title">
+            <p class="textBlueTitle">KONTAKTI</p>
+        </div>
+        <div class="sub-form">
+            <form action="/message/contact-form-lv" method="post" style="width: 100%;">
+                <label for="fname" class="textDark-j">Vārds *</label><br>
+                <input type="text" id="fname" name="fname" class="form-input"><br>
+    
+                <label for="lname" class="textDark-j">Uzvārds *</label><br>
+                <input type="text" id="lname" name="lname" class="form-input"><br>
+    
+                <label for="email" class="textDark-j">Epasts *</label><br>
+                <input type="text" id="email" name="email" class="form-input"><br>
+    
+                <label for="message" class="textDark-j">Ziņa</label><br>
+                <textarea type="text" id="message" name="message" class="form-textarea"></textarea><br>
+
+                <div class="display-row-center" style="width: 100%;">
+                    <input type="submit" class="bt-trans bt-round w160px" value="Sūtīt">
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex green">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

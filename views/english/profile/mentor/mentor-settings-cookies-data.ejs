@@ -1,0 +1,41 @@
+<div class="page">
+    <!-- SECTION - COOKIES and DATA-->
+     <div class="row-topC after-nav" style="min-height: 80vh;">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">Terms & Privacy</p>
+            <div class="line-lilac"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>    
+                <a href="<%= linksEN.mentor.settings %>"><p class="textDark">Back to My profile info</p></a>
+            </div>
+
+        </div>
+        <div class="settings-right" style="background-color: var(--lilac-500);">
+            <a href="<%= linksEN.terms.privacy %>"><p class="textBlue-a margin-t-20">Privacy policy</p></a>
+            <a href="<%= linksEN.terms.cookie %>"><p class="textBlue-a margin-t-20">Cookie policy</p></a>
+            <a href="<%= linksEN.terms.termsM %>"><p class="textBlue-a">Mentor Terms of Service</p></a>
+            <form class="form-settings" action="/en/mentor/settings-change-cookies-policy" method="post">            
+                <label for="cookiePolicy" class="textDark-c margin-b-10">
+                    By using our website, you acknowledge that you have read and understood Privacy policy, Cookie Policy and Mentor Terms of Service.
+                </label>
+
+                <input type="checkbox" id="cookiePolicy" name="cookiePolicy" class="checkbox-big margin-b-20" checked>
+                                                
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </form>
+            <div class="line-100-white"></div>
+            <p class="textDark margin-b-20">Download profile data</p>
+            <a href="/download/export-user-data-mentor-en"><button class="bt-trans bt-round w160px">Download</button></a>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= locals.modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= locals.modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= locals.modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>

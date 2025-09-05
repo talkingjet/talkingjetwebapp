@@ -1,0 +1,33 @@
+<div class="page">
+    <!-- SECTION - COOKIES and DATA-->
+     <div class="row-topC after-nav" style="min-height: 80vh;">
+        <div class="settings-left">
+            <p class="textDarkSubTitle">Dzēst kontu</p>
+            <div class="profile-line"></div>
+            <div class="setting-link">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-settting" viewBox="0 -960 960 960"><path d="<%= back %>"/></svg>    
+                <a href="<%= linksLV.profile.settings %>"><p class="textDark">Atpakaļ uz Mana profila info</p></a>
+            </div>
+
+        </div>
+        <div class="settings-right">
+            <p class="textDark-c margin-t-20">Konta dzēšana ir neatgriezeniska un to nevar atsaukt.<br>
+                Visi Tavi dati, tostarp profils un saglabātais saturs, tiks neatgriezeniski dzēsti.<br><br>
+                Ja esi pārliecināts, noklikšķini uz <b>Dzēst</b>, lai turpinātu.
+            </p>
+            <form class="form-settings" action="/lv/profile/settings-delete-account" method="post">                                                          
+                <input type="submit" class="bt-trans bt-round w160px" value="Dzēst">
+            </form>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Alert -->
+<div id="modal-alert" class="<%= locals.modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= locals.modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= locals.modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Labi</button>
+    </div>
+</div>

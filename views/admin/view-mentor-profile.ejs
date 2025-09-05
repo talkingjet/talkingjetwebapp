@@ -1,0 +1,219 @@
+<style>
+    .form-100w {
+        width: 100%;
+        display: flex; flex-direction: column; align-items: center;
+    }
+    .textarea {
+        width: 100%; height: 100px;
+        background-color: var(--white);
+        border: none;
+        outline: none;
+        color: var(--text-dark);
+        font-size: 14px;
+        font-family: 'Spinnaker', sans-serif;
+        margin: 10px 0px 40px 0px;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+</style>
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="row-topC profile-backbround">
+        <div class="user-left">
+            <img src="<%= myMentor.imgP %>" class="user-img-mentor">
+            <p class="textDark"><%= myMentor.fname %> <%= myMentor.lname %></p>
+            <div class="line-lilac"></div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= location %>"/></svg>    
+                <p class="textDark">Located in <%= myMentor.location[0] %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= mail %>"/></svg>    
+                <p class="textDark"><%= myMentor.email %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= person %>"/></svg>    
+                <p class="textDark">Joined in <%= month[myMentor.createdAt.getMonth()] %> <%= myMentor.createdAt.getFullYear()%></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= fillerIcons.globe %>"/></svg>    
+                    <% myMentor.language.forEach(lang => { %>
+                        <p class="textDark" style="margin-right: 10px;"><%= lang.toUpperCase() %></p>
+                    <% }) %>             
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= starTwo %>"/></svg>    
+                <% if (!myMentor.rate) { %>
+                    <p class="textDark">No rating yet</p>
+                <% } else { %>
+                    <p class="textDark">Rating of <%= myMentor.rate %></p>
+                <% } %>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= fillerIcons.star %>"/></svg>    
+                <% if (myMentor.level && myMentor.level[0] === 0) { %>
+                    <p class="textDark">Mentor level - Mentor</p>
+                <% } %>
+                <% if (myMentor.level && myMentor.level[0] === 1) { %>
+                    <p class="textDark">Mentor level - Advanced Mentor</p>
+                <% } %>
+                <% if (myMentor.level && myMentor.level[0] === 2) { %>
+                    <p class="textDark">Mentor level - Professional Mentor</p>
+                <% } %> 
+            </div>
+            <div class="line-lilac"></div>
+            <div class="user-info" style="flex-wrap: wrap;">
+                <% myMentor.topics.main.forEach(topic => { %>
+                    <div class="user-topic-mentor-main"><p class="textDark"><%= topic %></p></div>
+                <% }) %> 
+                <% myMentor.topics.others.forEach(topic => { %>
+                    <div class="user-topic-mentor-other"><p class="textDark"><%= topic %></p></div>
+                <% }) %> 
+            </div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><i><%= myMentor.description %></i></p>
+            </div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><%= myMentor.description2 %></p>
+            </div>
+            <div class="line-lilac"></div>
+            <p class="textDark-j margin-b-10">My wellbeing</p>
+            <% myMentor.qa.answ.forEach(function(a, index) { %>
+                <div class="user-info-column">
+                    <p class="textDark"><%= questions2025[index].text %></p>
+                    <p class="textDark margin-b-20" style="margin-left: 20px;"><i><%= a %></i></p>
+                </div>            
+            <% }) %> 
+            <div class="line-lilac"></div>
+            <p class="textDark margin-b-10">Attachments</p>
+            <% myMentor.sensitiveDoc.forEach(doc => { %>
+                <div class="user-info">
+                    <svg xmlns="http://www.w3.org/2000/svg" onclick="modalImg('<%= doc.img %>')" class="user-info-icon" style="cursor: pointer;" viewBox="0 -960 960 960"><path d="<%= attachment %>"/></svg>    
+                    <p class="textDark" onclick="modalImg('<%= doc.img %>')" style="cursor: pointer;"><%= doc.title %></p>
+                </div>            
+            <% }) %>
+            <div class="line-lilac"></div>
+            <a href="/headquarters/view-profile-mentors-edit/<%= myMentor._id %>"><button class="bt-trans bt-round w200px">Edit profile</button></a>
+            <div class="margin-b-40"></div>
+        </div>
+        <div class="user-right color-mentor">
+            <% if (myMentor.level[2] === 22) { %>
+                <p class="textDark-j margin-t-20 margin-b-20">Mentor has requested to become a Professional Mentor</p>
+                
+                <form class="form-settings" action="/en/mentor/settings-level-request-profesional-admin-review" method="post">                            
+                    <input type="text" name="mentorId" value="<%= myMentor._id %>" hidden>
+                    <input type="submit" class="bt-trans bt-round w200px" value="Accept">
+                </form>
+            <% } %>
+
+            <!-- Restrict user -->
+            <% if (myMentor.active[0] === 900) { %>
+                <p class="textDark-j margin-t-20 margin-b-20">Mentor is restricted due to My wellbeing answers.</p>
+            <% } %>
+            <% if (myMentor.active[0] === 901) { %>
+                <p class="textDark-j margin-t-20">Mentor is restricted by Admin.</p>
+            <% } %>
+            <!-- Restrict un remove restiction bt -->
+            <% if (myMentor.active[0] === 901) { %>
+                <form class="form-settings margin-t-20" action="/remove-restriction-mentor" method="post">                            
+                    <input type="text" name="mentorId" value="<%= myMentor._id %>" hidden>
+                    <input type="submit" class="bt-trans bt-round w200px" value="Remove restriction">
+                </form>
+            <% } else { %>
+                <form class="form-settings margin-t-20" action="/restrict-mentor" method="post">                            
+                    <input type="text" name="mentorId" value="<%= myMentor._id %>" hidden>
+                    <input type="submit" class="bt-trans bt-round w200px" value="Restrict mentor">
+                </form>         
+            <% } %>
+            
+            <div class="line-100-white "></div>
+            <p class="textDark-j margin-b-10">Direct message</p>
+            <p class="textDark-c margin-b-10"><i>The message by default starts with:<br>"Hi _first_name_ !"<br>Max 500 characters.</i></p>
+
+            <form id="form-blog" class="form-100w" action="/headquarters/dm/mentor/<%= myMentor._id %>" method="post">
+                <textarea name="dmText" class="textarea" style="margin-bottom: 20px;" maxlength="500"></textarea>
+                <input type="submit" class="bt-trans bt-round w200px" value="Send">
+            </form>
+            <div class="line-100-white "></div>
+            <p class="textDark-j margin-b-10">Previous messages from Admin</p>
+            <div id="allDMs_list" style="width: 100%; display: flex; flex-direction: column;"></div>
+            <div class="line-100-white "></div>
+            <p class="textDark-j margin-b-20">Available sessions</p>
+            <div class="user-info-column" id="book_session_list" style="align-items: center; width: 100%;"></div>
+            <div class="line-100-white"></div>
+            <a href="/headquarters/view-profile-mentors-bookings/<%= myMentor._id %>"><button class="bt-trans bt-round w200px">Bookings</button></a>
+        </div>
+     </div>
+</div>
+
+<div id="modal_img" class="nodisplay" onclick="modalClose('modal_img')">
+    <img id="modalImg" class="modalImg">
+</div>
+<script>
+/* Convert all DMs */
+const allDms = <%- JSON.stringify(allDms) %>;
+document.addEventListener('DOMContentLoaded', function() {
+    const list = document.getElementById('allDMs_list');
+        if (Array.isArray(allDms)) {
+            allDms.forEach(dmObj => {
+                //convert date and time to local
+                const utcDateTime = new Date(dmObj.createdAt);
+                const localDate = utcDateTime.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+                //div
+                const div = document.createElement('div');
+                div.setAttribute("class", "user-info-column")
+                //text
+                const textP = document.createElement('p');
+                textP.setAttribute("class", "textDark")
+                textP.textContent = dmObj.dm;
+                div.appendChild(textP);
+                //date
+                const dateP = document.createElement('p');
+                dateP.setAttribute("class", "textDark margin-b-20")
+                dateP.textContent = localDate;
+                div.appendChild(dateP);
+
+
+                list.appendChild(div)
+            });
+        }
+});
+/* Convert UTC to display */
+const utcTimeTable = <%- JSON.stringify(timeTable) %>;
+document.addEventListener('DOMContentLoaded', function() {
+    const list = document.getElementById('book_session_list');
+        if (Array.isArray(utcTimeTable)) {
+            utcTimeTable.forEach((utc, idx) => {
+                //convert date and time to local
+                const utcDateTime = new Date(utc);
+                const localDate = utcDateTime.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const localTime = utcDateTime.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit'})
+                //button
+                const button = document.createElement('button');
+                button.setAttribute("class", "bt-blue-inactive w100 bt-round margin-b-10")
+                button.setAttribute("style", "display: flex; flex-direction: row; align-items: center;")
+                //date
+                const dateP = document.createElement('p');
+                dateP.setAttribute("style", "width: 50%;")
+                dateP.textContent = localDate;
+                button.appendChild(dateP);
+                //time
+                const timeP = document.createElement('p');
+                timeP.setAttribute("style", "width: 50%;")
+                timeP.textContent = localTime;
+                button.appendChild(timeP);
+
+                list.appendChild(button)
+            });
+        }
+});
+
+    function modalImg(url) {
+        const img = document.getElementById("modalImg");
+        img.removeAttribute("src");
+        img.setAttribute("src", url)    
+        const modal =document.getElementById("modal_img");
+        modal.removeAttribute("class");
+        modal.setAttribute("class", "modal_img")    
+    }
+</script>

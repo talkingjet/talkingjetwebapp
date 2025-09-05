@@ -1,0 +1,22 @@
+<div class="page" style="background-color: var(--green-300); ">
+    <div class="admin-nav">
+        <a href="/headquarters" class="admin-nav-a-first"><p class="textDark">ADMIN</p></a>
+        <a href="/headquarters/en-content-services/text" class="admin-nav-a-second"><p class="textDark">SERVICES - TEXT CONTENT</p></a>
+        <a href="/headquarters/en-content-services/img" class="admin-nav-a-second"><p class="textDark">SERVICES - IMAGE CONTENT</p></a>
+        <a href="/en/services" class="admin-nav-a-first" target="_blank"><p class="textDark">SERVICES PUBLIC</p></a>
+    </div>
+    <div class="col-topC" style="min-height: 90vh; margin-top: 20px;">
+        <div class="line-100-white"></div>
+        <p class="textDarkSubTitle margin-t-20 margin-b-20">SERVICES - manage image content</p>
+
+    <!-- Section 6 -->
+        <p class="textDarkTitle margin-b-10">Section 6</p>
+        <p class="textDark">Review profile image 1:</p>
+        <img src="<%= sec6.imgBg %>" style="width: 200px" class="margin-b-10">
+        <form action="/upload/page-img/<%= sec6._id %>/imgBg/imgBg_publicId" method="POST" enctype="multipart/form-data" class="form-modal margin-b-20 display-column-center">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+     </div>
+</div>
+

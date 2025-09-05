@@ -1,0 +1,39 @@
+<div class="page">
+    <!-- SECTION DELETE-->
+     <div class="col-topC pad-40-20 after-nav" style="min-height: 80vh; background-color: var(--lilac-500);">
+        <p class="textDarkTitle margin-b-20">Raksti</p>
+
+        <% paginatedBlogList.forEach(blog => { %>
+            <div class="main-container">
+                <% if (blog.imgMain && blog.imgMain.length > 3) { %>
+                    <div style="background-image: url('<%= blog.imgMain %>');" class="image-section"></div>
+                    <% } else { %>
+                    <div style="background-image: url('<%= defaultImg %>');" class="image-section"></div>
+                <% } %> 
+                <a href="/lv/blog/post/<%= blog._id %>" class="text-section">
+                    <p class="textDarkSubTitle margin-b-10"><%= blog.title %></p>
+                    <p class="textDark-j"><%= blog.summary %></p>
+                </a>
+            </div>
+        <% }) %>
+
+        <div class="pagination">
+            <% if (page > 1) { %>
+              <a href="/lv/blog/list?page=<%= page - 1 %>">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon rotate180" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>    
+              </a>
+            <% } %>
+          
+            <% for (let i = 1; i <= totalPages; i++) { %>
+              <a href="/lv/blog/list?page=<%= i %>" class="<%= i === page ? 'active' : '' %>"><%= i %></a>
+            <% } %>
+          
+            <% if (page < totalPages) { %>
+              <a href="/lv/blog/list?page=<%= page + 1 %>" class="pagination-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>
+              </a>
+            <% } %>
+        </div>
+     </div>
+</div>
+

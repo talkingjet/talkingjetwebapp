@@ -1,0 +1,176 @@
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="row-topC after-nav profile-backbround">
+        <div class="user-left">
+            <img src="<%= myMentor.imgP %>" onclick="modalUpload()" class="user-img-mentor">
+            <p class="textDark"><%= myMentor.fname %> <%= myMentor.lname %></p>
+            <div class="line-lilac"></div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= location %>"/></svg>    
+                <p class="textDark">Located in <%= myMentor.location[0] %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= person %>"/></svg>    
+                <p class="textDark">Joined in <%= month[myMentor.createdAt.getMonth()] %> <%= myMentor.createdAt.getFullYear()%></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= fillerIcons.globe %>"/></svg>    
+                    <% myMentor.language.forEach(lang => { %>
+                        <p class="textDark" style="margin-right: 10px;"><%= lang.toUpperCase() %></p>
+                    <% }) %>             
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= starTwo %>"/></svg>    
+                <% if (!myMentor.rate) { %>
+                    <p class="textDark">No rating yet</p>
+                <% } else { %>
+                    <p class="textDark">Rating of <%= myMentor.rate %></p>
+                <% } %>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= fillerIcons.star %>"/></svg>    
+                <% if (myMentor.level && myMentor.level[0] === 0) { %>
+                    <p class="textDark">Mentor level - Mentor</p>
+                <% } %>
+                <% if (myMentor.level && myMentor.level[0] === 1) { %>
+                    <p class="textDark">Mentor level - Advanced Mentor</p>
+                <% } %>
+                <% if (myMentor.level && myMentor.level[0] === 2) { %>
+                    <p class="textDark">Mentor level - Professional Mentor</p>
+                <% } %> 
+            </div>
+            <div class="line-lilac"></div>
+            <div class="user-info" style="flex-wrap: wrap;">
+                <% myMentor.topics.main.forEach(topic => { %>
+                    <div class="user-topic-mentor-main"><p class="textDark"><%= topic %></p></div>
+                <% }) %> 
+                <% myMentor.topics.others.forEach(topic => { %>
+                    <div class="user-topic-mentor-other"><p class="textDark"><%= topic %></p></div>
+                <% }) %> 
+            </div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><i><%= myMentor.description %></i></p>
+            </div>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><%= myMentor.description2 %></p>
+            </div>
+        </div>
+        <div class="user-right color-mentor">
+            <% if (lastDm.dm) { %>
+                <p class="textDark margin-t-20">Hi <%= myMentor.fname %>!<br><%= lastDm.dm %></p>
+                <div class="line-100-white"></div>
+            <% } %>
+            <p class="textDark-j margin-b-20" style="margin-top: 40px;">Upcoming sessions</p>
+            <div class="user-info-column" id="pendingBooking-list" style="align-items: center; width: 100%;"></div>
+            <div class="user-info-center">
+                <a href="/en/mentor/booked-sessions-list" class="textBlue-a">View all bookings</a>
+            </div>
+            <div class="user-info-center">
+                <a href="/en/mentor/available-schedule" class="textBlue-a">Available schedule</a>
+            </div>
+            <div class="user-info-center">
+                <a href="/en/mentor/preview/<%= locals.myMentorID %>" class="textBlue-a">Preview public profile</a>
+            </div>
+            <div class="user-info-center">
+                <a href="<%= linksEN.mentor.settings %>"><p class="textBlue-a">My profile info</p></a>
+            </div>
+            <% if (myMentor.userid == "" || myMentor.userid == null) { %>
+                <div class="user-info-center">
+                    <a href="/en/register-client-from-mentor"><p class="textBlue-a">Become a client</p></a>
+                </div>               
+            <% } else { %>
+                <div class="user-info-center">
+                    <a href="/en/profile/switch-to-user-cookie/<%= myMentor.userid %>"><p class="textBlue-a">Switch to client profile</p></a>
+                </div>            
+            <% } %>
+            <div class="line-100-white"></div>
+            <div class="user-info-center">
+                <a href="/message/contact-admin-en-mentor"><p class="textBlue-a">Contact Admin</p></a>
+            </div>
+            <div class="user-info-center">
+                <a href="/log-out"><p class="textBlue-a">Log out</p></a>
+            </div>
+
+        </div>
+     </div>
+</div>
+<!-------------------------------------------------- MODAL -->
+<!-- Complete registration -->
+<div id="modal-comlete-registration" class="<%= locals.modalReg %>">
+    <div class="modal-card" style="background-color: var(--lilac-500);">
+        <p class="textBlueTitle margin-b-20">You are almost there!</p>
+        <p class="textDark-c margin-b-20">
+            Please check your email and verify the link<br>
+            <i>(if you don't see the email in your inbox, please check your spam or junk folder as well).</i><br>
+        </p>    
+    </div>
+</div>
+<!-- Veto because of the QA -->
+<div id="modal-veto" class="<%= modalVeto.class %>">
+    <div class="modal-box lilac">
+        <p class="textDark-c margin-b-20">
+            It seems you're going through a tough time.<br>
+            We are sorry, but you cannot be a mentor right now. To be an effective mentor, you need to be in a
+            stable place yourself.<br><br>
+            Please seek professional help for your well-being. You don't
+            have to go through this alone.        
+        </p>    
+    </div>
+</div>
+<!-- Veto because of Admin - restricted -->
+<div id="modal-veto-restrict" class="<%= modalVetoRestrict.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textDark-c margin-b-20">Your account is restricted.</p>    
+    </div>
+</div>
+<!-- Alert -->
+<div id="modal-alert" class="<%= modalAlert.class %>">
+    <div class="modal-box-flex lilac">
+        <p class="textBlueTitle margin-b-20"><%= modalAlert.title %></p>
+        <p class="textDark-j margin-b-20"><%= modalAlert.text %></p>
+        <button class="bt-blue-trans bt-round w160px" onclick="modalAlertClose()">Ok</button>
+    </div>
+</div>
+<!-- Upload profile img -->
+<div id="modal-upload" class="nodisplay">
+    <div class="modal-box-flex lilac">
+        <p class="textDark-c margin-b-20">Upload profile image ( 500 x 500 px )</p>
+        <form action="/upload/mentor-img-en" method="POST" enctype="multipart/form-data" class="form-modal margin-b-20">
+            <input type="file" name="image" class="input-upload" accept="image/*" required>
+            <input type="submit" class="bt-blue-trans bt-round w160px" value="Save">
+        </form>
+        <button class="bt-trans bt-round w160px" onclick="modalClose('modal-upload')">Cancel</button>
+    </div>
+</div>
+
+<script>
+    /* Convert UTC to display */
+const pendingBookings = <%- JSON.stringify(pendingBookings) %>;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const list = document.getElementById('pendingBooking-list');
+        if (Array.isArray(pendingBookings)) {
+            pendingBookings.forEach(booking => {
+                const utcDateTime = new Date(booking.startTime);
+                const localDate = utcDateTime.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const localTime = utcDateTime.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit'})
+                //div
+                const itemDiv = document.createElement('div');
+                itemDiv.setAttribute("class", "session-item");
+                itemDiv.innerHTML = `<div class="session-item-left">
+                            <p class="textLight" style="margin-right: 20px;">${localDate}</p>
+                            <p class="textLight" style="margin-right: 20px;">${localTime}</p>
+                        </div>
+                        <p class="textLight">${booking.fname} ${booking.lname}</p>`
+                // add to ejs list div
+                list.appendChild(itemDiv)
+            });
+        }
+});
+
+    function modalUpload() {
+        const modal =document.getElementById("modal-upload");
+        modal.removeAttribute("class");
+        modal.setAttribute("class", "modal")
+    }
+</script>

@@ -1,0 +1,41 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="col-topC after-nav" style="min-height: 80vh; background-color: var(--lilac-500);">
+        <div class="sub-form margin-t-40">
+            <p class="textDarkSubTitle">Complete the Sign up</p>
+            <div class="profile-line"></div>
+            <form class="form-100w" action="/en/mentor/sign-up-qa" method="post">            
+                <!-- Questionnaire -->
+                <% questions2025.forEach((q, index) => { %>
+                    <div class="question">
+                      <p class="textDarkBig tc" style="margin: 60px 0px 20px 0px;"><%= q.text %></p>
+                
+                      <% q.options.forEach(option => { %>
+                        <label class="option textDark">
+                          <input type="radio" name="question<%= index + 1 %>" value="<%= option %>" required>
+                          <span><%= option %></span>
+                        </label>
+                      <% }) %>
+                    </div>
+                <% }) %>
+
+                <p class="textDark-c settings-alert"><%= locals.alertText %></p>
+                <input type="submit" class="bt-trans bt-round w160px" value="Save">
+            </form>
+        </div>
+     </div>
+</div>
+
+<!-------------------------------------------------- MODAL -->
+<!-- Complete registration -->
+<div id="modal-veto" class="<%= modalAlert.class %>">
+    <div class="modal-box lilac">
+        <p class="textDark-c margin-b-20">
+            It seems you're going through a tough time.<br>
+            We are sorry, but you cannot become a mentor right now. To be an effective mentor, you need to be in a
+            stable place yourself.<br><br>
+            Please seek professional help for your well-being. You don't
+            have to go through this alone.        
+        </p>    
+    </div>
+</div>

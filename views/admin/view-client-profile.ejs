@@ -1,0 +1,103 @@
+<style>
+    .form-100w {
+        width: 100%;
+        display: flex; flex-direction: column; align-items: center;
+    }
+    .textarea {
+        width: 100%; height: 100px;
+        background-color: var(--white);
+        border: none;
+        outline: none;
+        color: var(--text-dark);
+        font-size: 14px;
+        font-family: 'Spinnaker', sans-serif;
+        margin: 10px 0px 40px 0px;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+</style>
+<div class="page">
+    <!-- SECTION PROFILE-->
+     <div class="row-topC profile-backbround">
+        <div class="user-left">
+            <img src="<%= myProfile.imgP %>" class="user-img-profile">
+            <p class="textDark"><%= myProfile.fname %> <%= myProfile.lname %></p>
+            <div class="profile-line"></div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= location %>"/></svg>    
+                <p class="textDark">Located in <%= myProfile.location[0] %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= mail %>"/></svg>    
+                <p class="textDark"><%= myProfile.email %></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= person %>"/></svg>    
+                <p class="textDark">Joined in <%= month[myProfile.createdAt.getMonth()] %> <%= myProfile.createdAt.getFullYear()%></p>
+            </div>
+            <div class="user-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="user-info-icon" viewBox="0 -960 960 960"><path d="<%= starTwo %>"/></svg>    
+                <% if (!myProfile.rate) { %>
+                    <p class="textDark">No rating yet</p>
+                <% } else { %>
+                    <p class="textDark">Rating of <%= myProfile.rate %></p>
+                <% } %>
+            </div>
+            <div class="profile-line"></div>
+            <p class="textDark-j margin-b-10">About me</p>
+            <div class="user-info">
+                <p class="textDark-j preserve-whitespace"><%= myProfile.description %></p>
+            </div>
+            <div class="profile-line"></div>
+            <p class="textDark-j margin-b-10">My wellbeing</p>
+            <% myProfile.qa.answ.forEach(function(a, index) { %>
+                <div class="user-info-column">
+                    <p class="textDark"><%= questions2025[index].text %></p>
+                    <p class="textDark margin-b-20" style="margin-left: 20px;"><i><%= a %></i></p>
+                </div>            
+            <% }) %> 
+        </div>
+        <div class="user-right">
+            <!-- Restrict user -->
+            <% if (myProfile.active[0] === 900) { %>
+                <p class="textDark-j margin-t-20 margin-b-20">Client is restricted due to My wellbeing answers.</p>
+            <% } %>
+            <% if (myProfile.active[0] === 901) { %>
+                <p class="textDark-j margin-t-20">Client is restricted by Admin.</p>
+            <% } %>
+            <!-- Restrict un remove restiction bt -->
+            <% if (myProfile.active[0] === 901) { %>
+                <form class="form-settings margin-t-20" action="/remove-restriction-client" method="post">                            
+                    <input type="text" name="profileId" value="<%= myProfile._id %>" hidden>
+                    <input type="submit" class="bt-trans bt-round w200px" value="Remove restriction">
+                </form>
+            <% } else { %>
+                <form class="form-settings margin-t-20" action="/restrict-client" method="post">                            
+                    <input type="text" name="profileId" value="<%= myProfile._id %>" hidden>
+                    <input type="submit" class="bt-trans bt-round w200px" value="Restrict client">
+                </form>         
+            <% } %>
+            <div class="line-100-white "></div>
+
+            <p class="textDark-c margin-b-10">Direct message</p>
+            <p class="textDark-c margin-b-10"><i>The message by default starts with:<br>"Hi _first_name_ !"<br>Max 500 characters.</i></p>
+            <form id="form-blog" class="form-100w" action="/headquarters/dm/client/<%= myProfile._id %>" method="post">
+                <textarea name="dmText" class="textarea" style="margin-bottom: 20px;" maxlength="500"></textarea>
+                <input type="submit" class="bt-trans bt-round w200px" value="Send">
+            </form>
+            <div class="line-100-white "></div>
+            <p class="textDark-j margin-b-10">Previous messages from Admin</p>
+            <% allDms.forEach(mgsObject => {
+                const date = new Date(mgsObject.createdAt);
+                const formattedDate = date.toLocaleDateString();
+            %>
+                <div class="user-info-column">
+                    <p class="textDark"><%= mgsObject.dm %></p>
+                    <p class="textDark margin-b-20"><i>( <%= formattedDate %> )</i></p>
+                </div>            
+            <% }) %>
+            <div class="line-100-white"></div>
+            <a href="/headquarters/view-profile-clients-bookings/<%= myProfile._id %>"><button class="bt-trans bt-round w200px">Bookings</button></a>
+        </div>
+     </div>
+</div>

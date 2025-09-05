@@ -1,0 +1,24 @@
+<div class="page">
+    <!-- SECTION DELETE-->
+     <div class="col-topC pad-40-20 after-nav" style="min-height: 80vh; background-color: var(--lilac-500);">
+        <p class="textBlueTitle margin-b-20"><%= course.title %></p>
+        <div class="sub-text">
+            <p class="textDark-j"><%= course.summary %></p>
+        </div>
+        <div class="sub-text">
+            <img src="<%= course.imgMain %>" style="width: 100%;">
+        </div>
+        <div class="sub-text margin-b-40">
+            <p class="textDark-j"><%= course.text %></p>
+        </div>
+        <div class="sub-text">
+            <p class="textDark-j margin-b-10">Autors: <%= course.author %></p>
+            <p class="textDarkBig">Cena: <%= course.price %>&#x20AC;</p>
+        </div>
+        <form action="/stripe/checkout/product" method="post">
+            <input type="text" name="productId" value="<%= course._id %>" hidden>
+            <input type="submit" value="Buy" class="bt-blue-trans w200px bt-round">
+        </form>
+     </div>
+</div>
+

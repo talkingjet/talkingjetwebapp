@@ -1,0 +1,32 @@
+<div class="page">
+    <!-- SECTION - PROFILE INFO UPDATE-->
+     <div class="col-topC after-nav" style="min-height: 80vh; background-color: var(--lilac-500);">
+        <div class="sub-form margin-t-40">
+            <p class="textDarkSubTitle">Mentoringa tēmas</p>
+            <div class="line-100-white"></div>
+            <form class="form-100w" action="/lv/mentor/set-topics" method="post">
+                <p class="textDark-c margin-b-20">
+                    Lūdzu, norādi, par kuru no šīm tēmām vadīsi mentoringa sesijas.                
+                </p>
+                <div class="checkboxDiv margin-b-40">
+                    <% titles.forEach(function(title, index) { %>
+                        <div class="margin-b-10">
+                          <label class="textDark">
+                            <input type="checkbox" name="selectedTopics" value="<%= title %>" <%= myMentor.topics.main && myMentor.topics.main.includes(title) ? 'checked' : '' %>>
+                            <%= title %>
+                          </label>
+                        </div>
+                      <% }) %>
+                </div>
+                <p class="textDark-c margin-b-20">
+                    Vari arī piedāvāt savas tēmas.                </p>
+                <input type="text" class="input" name="topicOther1" value="<%= myMentor.topics.others && myMentor.topics.others[0] ? myMentor.topics.others[0] : '' %>">
+                <input type="text" class="input" name="topicOther2" value="<%= myMentor.topics.others && myMentor.topics.others[1] ? myMentor.topics.others[1] : '' %>">
+                <input type="text" class="input" name="topicOther3" value="<%= myMentor.topics.others && myMentor.topics.others[2] ? myMentor.topics.others[2] : '' %>">
+
+                <p class="textDark-c settings-alert"><%= locals.alertText %></p>
+                <input type="submit" class="bt-trans bt-round w160px" value="Tālāk">
+            </form>
+        </div>
+     </div>
+</div>

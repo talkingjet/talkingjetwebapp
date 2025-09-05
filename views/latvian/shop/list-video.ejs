@@ -1,0 +1,39 @@
+<div class="page">
+    <!-- SECTION DELETE-->
+     <div class="col-topC pad-40-20 after-nav" style="min-height: 80vh; background-color: var(--lilac-500);">
+        <p class="textDarkTitle margin-b-20">Video</p>
+
+        <div class="box-grid-4pc">
+            <% paginatedvideoList.forEach(video => { %>
+                <a href="/lv/shop/product-purchased-video/<%= video._id %>" class="box-4pc-white white-hover-color" target="_blank">
+                    <% if (video.imgMain && video.imgMain.length > 3) { %>
+                        <div class="img-div" style="background-image: url('<%= video.imgMain %>');"></div>
+                        <% } else { %>
+                        <div class="img-div" style="background-image: url('<%= defaultImg %>');"></div>
+                    <% } %> 
+                    <p class="textDarkTitle tc margin-t-10 margin-b-10"><%= video.title %></p>
+                    <p class="textDark-j"><%= video.summary %></p>
+                </a>
+            <% }) %>
+        </div>
+        <div class="margin-b-20"></div>
+        <div class="pagination">
+            <% if (page > 1) { %>
+              <a href="/lv/shop/video-list?page=<%= page - 1 %>">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon rotate180" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>    
+              </a>
+            <% } %>
+          
+            <% for (let i = 1; i <= totalPages; i++) { %>
+              <a href="/lv/shop/video-list?page=<%= i %>" class="<%= i === page ? 'active' : '' %>"><%= i %></a>
+            <% } %>
+          
+            <% if (page < totalPages) { %>
+              <a href="/lv/shop/video-list?page=<%= page + 1 %>" class="pagination-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="pagination-icon" viewBox="0 -960 960 960"><path d="<%= arrow %>"/></svg>
+              </a>
+            <% } %>
+        </div>
+     </div>
+</div>
+

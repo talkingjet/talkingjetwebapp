@@ -1,0 +1,63 @@
+<div class="page">
+    <!-- Header -->
+    <div id="header" class="display-row-center">
+        <div class="header-left">
+            <!-- SVG logo -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="logo-nav" viewBox="0 -960 960 960"><path d="<%= logo %>"/></svg>    
+        </div>
+        <div id="nav" class="display-row-center">
+            <% navEN.forEach(link => { %>
+                <% if (link[0] !== "" /* condition for not showing this page in nav */) { %>
+
+                    <% if (link[0] == "") { %>
+                        <a href="<%= link[1] %>" class="nav-li-a-onPage"><%= link[0] %></a>
+                      <% } else { %>
+                        <a href="<%= link[1] %>" class="nav-li-a"><%= link[0] %></a>
+                      <% } %>
+                     
+                <% } %>   
+            <% }) %>
+        </div>
+        <div id="burger" onclick="burger()">
+            <svg xmlns="http://www.w3.org/2000/svg" class="burger-icon" viewBox="0 -960 960 960"><path d="<%= burger %>"/></svg>
+        </div>
+        <div class="header-right">
+            <% if (isLoggedIn) { %>
+                <div class="profile-initials"><a href="<%= linksEN.profile.myProfile %>/<%= myProfileID %>"><p class="textLightSubTitle"><%= userInitials%></p></a></div>
+              <% } else { %>
+                <a href="<%= linksEN.login %>" class="nav-login">Login</a>
+            <% } %>
+        </div>
+    </div>
+    <div id="burger-nav" class="burger-nav display-column-center">
+        <% navEN.forEach(link => { %>
+            <% if (link[0] !== "" /* condition for not showing this page in nav */) { %>
+
+                <% if (link[0] == "") { %>
+                    <a href="<%= link[1] %>"><p class="nav-li-a-onPage display-column-center"><%= link[0] %></p></a>
+                  <% } else { %>
+                    <a href="<%= link[1] %>"><p class="textDark display-column-center"><%= link[0] %></p></a>
+                  <% } %>
+              
+            <% } %>
+        <% }) %> 
+    </div>
+    <!-- SECTION DELETE-->
+     <div class="col-topC pad-40-20 after-nav" style="min-height: 80vh; background-color: var(--green-300);">
+        <p class="textDark">SECTION</p>
+     </div>
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="footer-nav">
+            <% footerEN.forEach(link => { %>
+                <% if (link[0] !== "" /* condition for not showing this page in nav */) { %>
+                    <a href="<%= link[1] %>"><%= link[0] %></a>
+                <% } %>
+            <% }) %> 
+        </div>
+        <div class="footer-info">
+            <p class="textDark">&#169; <%= new Date().getFullYear() %> by Talking Jet</p>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,182 @@
+.section-line { /* Dzēst jo vairs neizmanto, tikai vecajā dizainā */
+    width: 100%; height: 2px;
+    background-color: var(--blue-700);
+}
+
+/* ----------------------------------------------------------- SECTION COMPONENTS */
+.after-nav {margin-top: 60px}
+
+/* POZITIONS column */
+.col-center {
+    width: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+.col-topL {
+    width: 100%;
+    display: flex; flex-direction: column; align-items: flex-start;
+}
+.col-topC {
+    width: 100%;
+    display: flex; flex-direction: column; align-items: center;
+}
+.col-topR {
+    width: 100%;
+    display: flex; flex-direction: column; align-items: flex-end;
+}
+.col-botC {
+    width: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+}
+
+/* POZITIONS row */
+.row-center {
+    width: 100%;
+    display: flex; flex-direction: row; justify-content: center; align-items: center;
+}
+.row-topC {
+    width: 100%;
+    display: flex; flex-direction: row; /* align-items: center;  for add blog post */
+}
+
+/* PADDING */
+.pad-0-20 {padding: 0px 20px; box-sizing: border-box;}
+.pad-20 {padding: 20px; box-sizing: border-box;}
+.pad-40-20 {padding: 40px 20px; box-sizing: border-box;}
+.pad-120-20 {padding: 120px 20px; box-sizing: border-box;}
+
+/* ----------------------------------------------------------- SUBSECTIONS */
+.sub-title, .sub-center { /* Titles and others */
+    width: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    margin-bottom: 40px;
+}
+.sub-article { /* Blog */
+    width: 70%;
+    display: flex; flex-direction: column;
+}
+
+.sub-text {
+    width: 70%;
+    display: flex; flex-direction: column;
+    margin-bottom: 40px;
+}
+.sub-form {
+    width: 40%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    margin-bottom: 40px;
+}
+.sub-video {
+    width: 70%;
+    display: flex; flex-direction: column; align-items: center;
+    margin-bottom: 40px;
+}
+.sub-row-c {
+    width: 100%;
+    display: flex; flex-direction: row; justify-content: center; align-items: center;
+}
+/* -------------- Table 50:50 ------------ */
+.sub-table-item-center {
+    width: 100%;
+    display: flex; flex-direction: row;
+}
+.table-item-side-left {
+    width: 50%;
+    display: flex; justify-content: right; align-items: center;
+}
+.table-item-side-right {
+    width: 50%;
+    display: flex; justify-content: left; align-items: center;
+    padding: 0px 0px 0px 20px; box-sizing: border-box;
+}
+/* -------------- Table 50:50 list for all mentors and clients in Admin ------------ */
+.sub-table-item-center-users {
+    width: 100%;
+    display: flex; flex-direction: row;
+    padding: 3px 0px; box-sizing: border-box;
+}
+.sub-table-item-center-users:hover {background-color: var(--white);}
+
+.table-item-side-left-users {
+    width: 50%;
+    display: flex; justify-content: right; align-items: center;
+    padding: 0px 10px 0px 0px; box-sizing: border-box;
+}
+.table-item-side-right-users {
+    width: 50%;
+    display: flex; justify-content: left; align-items: center;
+}
+
+
+/* -------------- GRID ------------ */
+.sub-grid-4pc {
+    width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px 20px;
+}
+.grid-pc {
+    width: 100%;
+    display: flex; flex-direction: column; align-items: center;
+}
+/* ------------------------------- */
+
+
+
+
+/* Margins */
+.margin-20-0 {margin: 20px 0px 20px 0px;}
+.margin-40-0 {margin: 40px 0px 40px 0px;}
+.margin-b-10 {margin-bottom: 10px;}
+.margin-b-20 {margin-bottom: 20px;}
+.margin-b-40 {margin-bottom: 40px;}
+.margin-b-80 {margin-bottom: 80px;}
+
+.margin-t-120 {margin-top: 120px;}
+.margin-t-80 {margin-top: 80px;}
+.margin-t-40 {margin-top: 40px;}
+.margin-t-20 {margin-top: 20px;}
+.margin-t-10 {margin-top: 10px;}
+
+
+
+
+
+
+/* ----------------------------------------------------------- @media */
+@media only screen and (max-width: 1200px) {
+    .sub-square {width: 180px; height: 180px;}
+    .box-grid-4pc {
+        grid-template-columns: 1fr 1fr 1fr; gap: 20px 20px;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .sub-form {width: 50%;}
+    .box-grid-4pc {
+        grid-template-columns: 1fr 1fr; gap: 40px 40px;
+    }
+}
+
+@media only screen and (max-width: 800px) {
+    .sub-form {width: 60%;}
+    .sub-square {width: 25vw; height: 25vw;}
+}
+
+@media only screen and (max-width: 600px) {
+    .sub-text, .sub-video {width: 80%;}
+    .sub-form {width: 70%;}
+    .sub-row-squares {
+        flex-wrap: wrap;
+        justify-content: center; align-items: center;
+    }
+    .sub-square {
+        width: 40vw; height: 40vw;
+    }
+    .box-grid-4pc {
+        width: 100%;
+        grid-template-columns: 1fr; 
+    }
+}
+
+@media only screen and (max-width: 400px) {
+    .sub-text, .sub-video {width: 100%;}
+    .sub-form {width: 90%;}
+}
