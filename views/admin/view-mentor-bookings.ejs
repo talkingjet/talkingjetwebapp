@@ -17,6 +17,8 @@
                         </div>
                         <div class="list-item-c">
                             <p class="textBlue margin-b-10"><%= booking.topic %>: <%= booking.fname %> <%= booking.lname %></p>
+                            <p class="textDark" id="joinedM" data-booking-id="<%= booking.id %>">Mentor joined: </p>
+                            <p class="textDark margin-b-10" id="joinedC" data-booking-id="<%= booking.id %>">Client joined: </p>
                             <% booking.dm.forEach(dm => { %>
                                 <div class="list-item-with-icon">
                                     <% if (dm[0] === "c") { %>
@@ -86,6 +88,32 @@ document.addEventListener('DOMContentLoaded', function() {
             const p = document.querySelector(`.localDateTimeItem[data-booking-id="${booking.id}"]`);
             if (p) {
                 p.innerHTML = `${localDate}<br>${localTime}`;
+            }
+
+            // Convert Mentor/Client joined UTC to local and inject
+            const mentorJoinedEl = document.querySelector(`#joinedM[data-booking-id="${booking.id}"]`);
+            const clientJoinedEl = document.querySelector(`#joinedC[data-booking-id="${booking.id}"]`);
+
+            if (mentorJoinedEl) {
+                if (booking.joinedM) {
+                    const joinedMDate = new Date(booking.joinedM);
+                    const mLocalDate = joinedMDate.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+                    const mLocalTime = joinedMDate.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+                    mentorJoinedEl.textContent = `Mentor joined: ${mLocalDate} ${mLocalTime}`;
+                } else {
+                    mentorJoinedEl.textContent = 'Mentor joined: —';
+                }
+            }
+
+            if (clientJoinedEl) {
+                if (booking.joinedC) {
+                    const joinedCDate = new Date(booking.joinedC);
+                    const cLocalDate = joinedCDate.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+                    const cLocalTime = joinedCDate.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+                    clientJoinedEl.textContent = `Client joined: ${cLocalDate} ${cLocalTime}`;
+                } else {
+                    clientJoinedEl.textContent = 'Client joined: —';
+                }
             }
         });
     }
