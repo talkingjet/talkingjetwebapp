@@ -4,6 +4,8 @@ const {routeDescriptionEN} = require('../../public/js/route-description');
 const bcrypt = require('bcrypt');
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
+const nodemailer = require('nodemailer');
+
 const {month} = require('../links');
 const {back, location, person, hand, cookie, bin, comment, arrow, star, starTwo, settings} = require('../../public/svg');
 const {questions2025} = require('../../public/js/signUpQa');
@@ -163,8 +165,9 @@ router.post('/booking-step-2', async (req, res)=>{
         });
         await booking.save();
 
-        // Fetch the profile
+        // Fetch the profile and mentor documents
         const profile = await Profile.findById(userId);
+        const mentor = await Mentor.findById(mentorId);
         let updatedBookingCredits = profile.bookingCredits || [];
         const mentorIndex = updatedBookingCredits.indexOf(mentorId);
         if (mentorIndex !== -1) {
@@ -182,6 +185,29 @@ router.post('/booking-step-2', async (req, res)=>{
             $push: { bookings: booking._id },
             $pull: { timeTable: dateTime }
         });
+
+        //Send email to Mentor about the booking
+        const transporter = nodemailer.createTransport({
+            service: 'gmail',
+            auth: {
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS,
+            },
+            });
+    
+        await transporter.sendMail({
+            from: process.env.EMAIL_USER,
+            to: mentor.email,
+            subject: 'New booking',
+            html: `
+                <div style="background-color: #eafdd4; padding: 20px; font-family: Arial, sans-serif; color: #383838;">
+                    <h3 style="margin: 40px 0 20px 0;">Hi ${mentor.fname} ${mentor.lname},</h3>
+                    <p style="color: #383838; margin: 20px 0;">${profile.fname} ${profile.lname} booked a session with you on ${topic} topic.</p>
+                    <p style="color: #383838; margin: 20px 0 0 0;">Best, <br>The TalkingJet Team</p>
+                    <a href="https://www.talkingjet.com/"><p style="color: #041c94; margin: 10px 0px 40px 0px;">www.talkingjet.com</p></a>
+                </div>
+                `        
+            });
 
         //Add to statistics
         const bookingDoc = await Statistics.findOne({_id: statisticDocuments.bookedSessions});

@@ -164,6 +164,7 @@ router.post('/booking-step-2', async (req, res)=>{
 
         // Fetch the profile
         const profile = await Profile.findById(userId);
+        const mentor = await Mentor.findById(mentorId);
         let updatedBookingCredits = profile.bookingCredits || [];
         const mentorIndex = updatedBookingCredits.indexOf(mentorId);
         if (mentorIndex !== -1) {
@@ -181,6 +182,29 @@ router.post('/booking-step-2', async (req, res)=>{
             $push: { bookings: booking._id },
             $pull: { timeTable: dateTime }
         });
+        
+        //Send email to Mentor about the booking
+        const transporter = nodemailer.createTransport({
+            service: 'gmail',
+            auth: {
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS,
+            },
+            });
+    
+        await transporter.sendMail({
+            from: process.env.EMAIL_USER,
+            to: mentor.email,
+            subject: 'Jauna rezervācija',
+            html: `
+                <div style="background-color: #eafdd4; padding: 20px; font-family: Arial, sans-serif; color: #383838;">
+                    <h3 style="margin: 40px 0 20px 0;">Sveiki, ${mentor.fname} ${mentor.lname}!</h3>
+                    <p style="color: #383838; margin: 20px 0;">${profile.fname} ${profile.lname} rezervēja sesiju tēmai ${topic}.</p>
+                    <p style="color: #383838; margin: 20px 0 0 0;">Ar cieņu, <br>TalkingJet komanda</p>
+                    <a href="https://www.talkingjet.com/"><p style="color: #041c94; margin: 10px 0px 40px 0px;">www.talkingjet.com</p></a>
+                </div>
+                `        
+            });
 
         //Add to statistics
         const bookingDoc = await Statistics.findOne({_id: statisticDocuments.bookedSessions});
