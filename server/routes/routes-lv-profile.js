@@ -290,6 +290,20 @@ router.post('/booked-sessions-status-update/:bookingID', async (req, res)=>{
         res.redirect("/lv/login/0")
       }
 });
+//Booked session START button - POST
+router.post('/booked-sessions-start/:bookingID', async (req, res)=>{
+    try {
+        //Client joined the session
+        await Booking.findByIdAndUpdate(req.params.bookingID, {
+            joinedC: new Date()
+        })
+    
+        res.redirect(`${Booking.meetLink}`)
+      } catch (error) {
+        console.log(error);
+        res.redirect("/lv/login/0")
+      }
+});
 //Booking rating
 router.post('/booking-rate', async (req, res)=>{
     try {

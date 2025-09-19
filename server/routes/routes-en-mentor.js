@@ -907,6 +907,20 @@ router.post('/booked-sessions-status-update/:bookingID', async (req, res)=>{
         res.redirect("/en/login/0")
       }
 });
+//Booked session START button - POST
+router.post('/booked-sessions-start/:bookingID', async (req, res)=>{
+    try {
+        //Client joined the session
+        await Booking.findByIdAndUpdate(req.params.bookingID, {
+            joinedM: new Date()
+        })
+    
+        res.redirect(`${Booking.meetLink}`)
+      } catch (error) {
+        console.log(error);
+        res.redirect("/en/login/0")
+      }
+});
 //Booking rating
 router.post('/booking-rate', async (req, res)=>{
     try {
@@ -1531,9 +1545,11 @@ router.get('/public/:myMentorID', async (req, res)=>{
         let timeTable = [];
 
         if (myMentor && myMentor.timeTable) {
-            // Filter out past dates and sort from latest to furthest
+            // Filter out dates less than 24h ahead and sort from latest to furthest
+            const now = new Date();
+            const twentyFourHoursFromNow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
             timeTable = myMentor.timeTable
-                .filter(date => new Date(date) > new Date())
+                .filter(date => new Date(date) > twentyFourHoursFromNow)
                 .sort((a, b) => new Date(a) - new Date(b));
         }
 

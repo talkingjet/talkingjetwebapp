@@ -32,7 +32,9 @@
                             <% if (booking.status === "Canceled") { %>
                                 <button class="bt-grey w160px bt-round">Canceled</button>
                             <% } else if (booking.status === "Start") { %>
-                                <a href="<%= booking.meetLink %>" target="_blank"><button class="bt-green w160px bt-round">Start</button></a>
+                                <form action="/en/profile/booked-sessions-start/<%= booking.id %>" method="post">
+                                    <input type="submit" class="bt-green w160px bt-round" value="Start">
+                                </form>
                             <% } else if (booking.status === "Finished") { %>
                                 <p class="textDark margin-b-20">Finished</p>
                                 <div class="rating-stars ">

@@ -15,6 +15,9 @@ const BookingSchema = new Schema({
     meetLink: String,
     startTime: Date,
     endTime: Date,
+    //Joined
+    joinedC: Date,
+    joinedM: Date,
     //
     createdAt: {type: Date, default: Date.now,},
 })
