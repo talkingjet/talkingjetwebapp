@@ -54,19 +54,26 @@ router.get('/book-session', async (req, res)=>{
             );
             
             const now = new Date();
+            const twentyFourHoursFromNow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
             // Filter mentors with non-empty timeTable and map to include nearestTime
             let mentorsWithTime = mentors
                 .map(mentor => {
                     if (Array.isArray(mentor.timeTable) && mentor.timeTable.length > 0) {
-                        // Find the nearest time (future or past, but closest to now)
+                        // Find the nearest future time that is at least 24 hours in the future
                         const times = mentor.timeTable.map(t => new Date(t));
-                        let nearest = times[0];
-                        let minDiff = Math.abs(times[0] - now);
-                        for (let i = 1; i < times.length; i++) {
-                            const diff = Math.abs(times[i] - now);
+                        const futureTimes = times.filter(time => time > twentyFourHoursFromNow);
+                        
+                        if (futureTimes.length === 0) {
+                            return null; // No future times available (at least 24h in the future)
+                        }
+                        
+                        let nearest = futureTimes[0];
+                        let minDiff = futureTimes[0] - now;
+                        for (let i = 1; i < futureTimes.length; i++) {
+                            const diff = futureTimes[i] - now;
                             if (diff < minDiff) {
                                 minDiff = diff;
-                                nearest = times[i];
+                                nearest = futureTimes[i];
                             }
                         }
                         return {
