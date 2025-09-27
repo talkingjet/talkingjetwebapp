@@ -802,7 +802,7 @@ router.get('/booked-sessions-list', async (req, res)=>{
         // Find all bookings for this user
         const bookings = await Booking.find({
             _id: { $in: myProfile.bookings }
-        }).sort({ startTime: 1 }); // Sort by startTime in descending order startTime: -1
+        }).sort({ startTime: -1 }); // Sort by startTime in descending order startTime: -1
 
         // Format bookings data with User information
         const formattedBookings = await Promise.all(bookings.map(async (booking) => {
@@ -1344,12 +1344,14 @@ router.get('/:myMentorID', async (req, res)=>{
             modalVetoRestrict.class = "modal-with-nav"
         }
         
-        // Find all bookings with status 0
+        // Find all bookings with status 0 that start after current time
         let pendingBookings = [];
         if (myMentor && myMentor.bookings && myMentor.bookings.length > 0) {
+            const currentTime = new Date();
             const bookings = await Booking.find({
                 _id: { $in: myMentor.bookings },
-                'status.0': 0
+                'status.0': 0,
+                startTime: { $gt: currentTime }
             }).sort({ startTime: 1 }).limit(5);
             
             // Get all user IDs from bookings
@@ -1380,7 +1382,7 @@ router.get('/:myMentorID', async (req, res)=>{
             const dmAdmin = await DmAdmin.findOne({_id: myMentor.dmAdmin});
             lastDm = Array.isArray(dmAdmin.dms) && dmAdmin.dms.length > 0 ? dmAdmin.dms[dmAdmin.dms.length - 1] : {};
         }
-
+        
         res.render('latvian/profile/profile-mentor', {
             locals, month, location, person, hand, starTwo,
             myMentor, mentorTopics, fillerIcons,
