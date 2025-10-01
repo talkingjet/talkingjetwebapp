@@ -111,7 +111,7 @@ const footerEN = [
 //Footer LV
 const navLV = [ 
     ["SĀKUMS", linksLV.home],
-    ["SERVISI", linksLV.services],
+    ["PAKALPOJUMI", linksLV.services],
     ["SELF-HELP HUB", linksLV.selfHelpHub],
     ["KĻUSTI PAR MENTORU", linksLV.becomeMentor]
 ]

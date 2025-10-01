@@ -19,7 +19,10 @@ router.post('/connect/onboard', async (req, res) => {
       const account = await stripe.accounts.create({
         type: 'express',
         email: user.email,
-        metadata: { userId: user._id.toString() }
+        metadata: { userId: user._id.toString() },
+        capabilities: {
+          transfers: { requested: true },
+        },
       });
       user.stripeAccountId = account.id;
     }
