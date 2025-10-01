@@ -664,14 +664,11 @@ router.get('/services-bt-book', async (req, res)=>{
     try {
         switch (req.cookies.userType) {
             case 'client':
-                res.redirect(`/en/profile/${req.cookies.userId}`)
-                break;
+                return res.redirect(`/lv/profile/${req.cookies.userId}`)
             case 'mentor':
-                res.redirect(`/en/mentor/${req.cookies.userId}`)
-                break;
+                return res.redirect(`/lv/mentor/${req.cookies.userId}`)
             default:
-                return redirect("/en/login/0")
-                break;
+                return res.redirect("/lv/login/0")
         }
     } catch (error) {
         console.log(error);
