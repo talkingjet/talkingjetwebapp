@@ -386,6 +386,19 @@ router.post('/checkout/product-mentor', async (req, res) => {
 
     if (!user || !mentor) return res.redirect('/en/login/0');
 
+        // ---  ADD FAST CHECK HERE (capabilities: acct.capabilities, - look for transfers === 'active') ---
+    /* const acct = await stripe.accounts.retrieve(mentor.stripeAccountId);
+    console.log(' Stripe account check:', {
+      id: acct.id,
+      charges_enabled: acct.charges_enabled,
+      payouts_enabled: acct.payouts_enabled,
+      details_submitted: acct.details_submitted,
+      capabilities: acct.capabilities,
+      currently_due: acct.requirements?.currently_due,
+      eventually_due: acct.requirements?.eventually_due,
+    }); */
+    // --- END FAST CHECK ---
+
     //Check the customer in DB and Stripe
     let customer;
     try {
