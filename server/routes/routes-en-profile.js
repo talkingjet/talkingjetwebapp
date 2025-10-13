@@ -257,7 +257,7 @@ router.get('/booked-sessions-list', async (req, res)=>{
             const currentTime = new Date();
             
             let status;
-            if (currentTime >= new Date(date.getTime() - 30 * 60 * 1000) && currentTime <= new Date(date.getTime() + 60 * 60 * 1000)) {
+            if (currentTime >= new Date(date.getTime() - 10 * 60 * 1000) && currentTime <= new Date(date.getTime() + 60 * 60 * 1000)) {
                 status = bookingStatus[4]; // "Start" 10 minutes before and 60 minutes after
             } else if (currentTime > new Date(date.getTime() + 60 * 60 * 1000)) {
                 status = bookingStatus[3]; // "Finished" status if 60 minutes after start time
