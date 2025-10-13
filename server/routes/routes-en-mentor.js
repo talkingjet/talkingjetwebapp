@@ -854,7 +854,6 @@ router.get('/booked-sessions-list', async (req, res)=>{
             } else {
                 status = bookingStatus[booking.status[0]]; // Original status logic
             }
-            
             return {
                 id: booking._id,
                 date: date,
@@ -914,8 +913,9 @@ router.post('/booked-sessions-start/:bookingID', async (req, res)=>{
         await Booking.findByIdAndUpdate(req.params.bookingID, {
             joinedM: new Date()
         })
-    
-        res.redirect(`${Booking.meetLink}`)
+        const booking = await Booking.findById(req.params.bookingID);
+
+        res.redirect(`${booking.meetLink}`)
       } catch (error) {
         console.log(error);
         res.redirect("/en/login/0")
@@ -1549,7 +1549,7 @@ router.get('/public/:myMentorID', async (req, res)=>{
             const now = new Date();
             const twentyFourHoursFromNow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
             timeTable = myMentor.timeTable
-                .filter(date => new Date(date) > twentyFourHoursFromNow)
+                /* .filter(date => new Date(date) > twentyFourHoursFromNow) */
                 .sort((a, b) => new Date(a) - new Date(b));
         }
 

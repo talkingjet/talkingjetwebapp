@@ -887,8 +887,9 @@ router.post('/booked-sessions-start/:bookingID', async (req, res)=>{
         await Booking.findByIdAndUpdate(req.params.bookingID, {
             joinedM: new Date()
         })
-    
-        res.redirect(`${Booking.meetLink}`)
+        const booking = await Booking.findById(req.params.bookingID);
+
+        res.redirect(`${booking.meetLink}`)
       } catch (error) {
         console.log(error);
         res.redirect("/lv/login/0")
