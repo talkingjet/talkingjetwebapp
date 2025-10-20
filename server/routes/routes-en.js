@@ -130,10 +130,10 @@ router.post('/register-user', async(req, res)=>{
         });
         // Set cookies
         res.cookie('userId', profile._id, {
-            maxAge: 24 * 60 * 60 * 1000 // 24 hours
+            maxAge: 6 * 30 * 24 * 60 * 60 * 1000 // 6 months
         });
         res.cookie('userType', "client", {
-            maxAge: 24 * 60 * 60 * 1000 // 24 hours
+            maxAge: 6 * 30 * 24 * 60 * 60 * 1000 // 6 months
         });
 
         // Setup Nodemailer and send verification email -------------
@@ -185,10 +185,10 @@ router.get('/verify/:token', async (req, res) => {
         
         // Set cookies
         res.cookie('userId', user._id, {
-            maxAge: 24 * 60 * 60 * 1000 // 24 hours
+            maxAge: 6 * 30 * 24 * 60 * 60 * 1000 // 6 months
         });
         res.cookie('userType', "client", {
-            maxAge: 24 * 60 * 60 * 1000 // 24 hours
+            maxAge: 6 * 30 * 24 * 60 * 60 * 1000 // 6 months
         });
 
         res.redirect(`/en/profile/${user._id}`); 
@@ -303,10 +303,10 @@ router.post('/register-client-from-mentor', async(req, res)=>{
 
         // Set cookies
         res.cookie('userId', profile._id, {
-            maxAge: 24 * 60 * 60 * 1000 // 24 hours
+            maxAge: 6 * 30 * 24 * 60 * 60 * 1000 // 6 months
         });
         res.cookie('userType', "client", {
-            maxAge: 24 * 60 * 60 * 1000 // 24 hours
+            maxAge: 6 * 30 * 24 * 60 * 60 * 1000 // 6 months
         });
 
         // Setup Nodemailer and send verification email -------------
@@ -432,10 +432,10 @@ router.post('/login', async function (req, res) {
         if(isMatch) { //Email matches with password
             // Set cookies
             res.cookie('userId', profile._id, {
-                maxAge: 24 * 60 * 60 * 1000 // 24 hours
+                maxAge: 6 * 30 * 24 * 60 * 60 * 1000 // 6 months
             });
             res.cookie('userType', "client", {
-                maxAge: 24 * 60 * 60 * 1000 // 24 hours
+                maxAge: 6 * 30 * 24 * 60 * 60 * 1000 // 6 months
             });
             
             res.redirect('/en/profile/'+profile._id); 
