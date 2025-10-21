@@ -936,7 +936,7 @@ router.post('/booking-rate', async (req, res)=>{
         const profile = await Profile.findById(booking.user);
 
         const newCount = profile.ratetotal + 1;
-        const newAverage = Math.round(((mentor.rate * mentor.ratetotal) + Number(rate)) / newCount);
+        const newAverage = Math.round(((profile.rate * profile.ratetotal) + Number(rate)) / newCount);
     
         profile.rate = newAverage;
         profile.ratetotal = newCount;
@@ -1365,7 +1365,7 @@ router.get('/:myMentorID', async (req, res)=>{
         res.cookie('userType', "mentor", {
             maxAge: 24 * 60 * 60 * 1000 // 24 hours
         }); 
-
+        console.log(req.params.myMentorID)
         const myMentor = await Mentor.findOne({_id: req.params.myMentorID});
 
         if (!myMentor.isVerified === true) {
