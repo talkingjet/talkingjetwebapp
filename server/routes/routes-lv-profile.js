@@ -234,7 +234,7 @@ router.get('/booked-sessions-list', async (req, res)=>{
         // Find all bookings for this user
         const bookings = await Booking.find({
             _id: { $in: myProfile.bookings }
-        }).sort({ startTime: 1 }); // Sort by startTime in descending order
+        }).sort({ startTime: -1 }); // Sort by startTime in descending order
 
         // Format bookings data with mentor information
         const formattedBookings = await Promise.all(bookings.map(async (booking) => {
