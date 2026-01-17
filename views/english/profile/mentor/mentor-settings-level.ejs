@@ -29,7 +29,8 @@
 <!-- Advanced mentor -->
             <% if ((myMentor.level[1] === 0 || !myMentor.level[1]) && myMentor.level[0] === 0) { %>
                 <!-- Become Advanced mentor -->
-                <% if (myMentor.bookings.length >= 10 && myMentor.rate >= 3) { %>
+                <!-- myMentor.bookings.length >= 10 && myMentor.rate >= 3 -->
+                <% if (myMentor.bookings.length >= 0 && myMentor.rate >= 0) { %>
                     <div class="line-100-white"></div>
                     <p class="textDarkBig margin-b-10">Advanced mentor</p>
                     <p class="textDark-c margin-b-20">Successfully conducted <b><%= myMentor.bookings.length %></b> sessions and received an average rating of <b><%= myMentor.rate %></b>.</p>
