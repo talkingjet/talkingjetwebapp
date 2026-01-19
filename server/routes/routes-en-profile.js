@@ -57,7 +57,7 @@ router.get('/book-session', async (req, res)=>{
             );
             
             const now = new Date();
-            const twentyFourHoursFromNow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+            const twentyFourHoursFromNow = new Date(now.getTime() /* + 24 * 60 * 60 * 1000 */);
             // Filter mentors with non-empty timeTable and map to include nearestTime
             let mentorsWithTime = mentors
                 .map(mentor => {
