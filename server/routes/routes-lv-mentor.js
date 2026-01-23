@@ -62,6 +62,10 @@ router.get('/register-mentor', async (req, res)=>{
         }
     }
     try {
+        if (req.body.input_11_gps && req.body.input_11_gps.trim() !== '') {
+            // It's a bot — either drop request or pretend success
+            return res.redirect(`/lv/login/0`);
+        }
         const countryList = Object.values(countries).map(c => c.name).sort();
         let languages = ISO6391.getAllNames();
         const sec1 = await PageSection.findOne({_id: sectionIdEn.signUp});

@@ -16,6 +16,19 @@ router.post('/connect/onboard', async (req, res) => {
     const user = await Mentor.findById(req.cookies.userId);
 
     if (!user.stripeAccountId) {
+      // Get website from request body/query, or use default
+      let website = req.body?.website || req.query?.website || null;
+      
+      // If no website provided, use default
+      if (!website) {
+        website = 'www.talkingjet.com';
+      }
+      
+      // Ensure website has protocol (https://)
+      if (website && !website.startsWith('http://') && !website.startsWith('https://')) {
+        website = `https://${website}`;
+      }
+
       const account = await stripe.accounts.create({
         type: 'express',
         email: user.email,
@@ -23,8 +36,36 @@ router.post('/connect/onboard', async (req, res) => {
         capabilities: {
           transfers: { requested: true },
         },
+        business_profile: {
+          url: website,
+        },
       });
       user.stripeAccountId = account.id;
+    } else {
+      // Account already exists - update website if not set or if provided in request
+      try {
+        const existingAccount = await stripe.accounts.retrieve(user.stripeAccountId);
+        
+        // If account doesn't have a website, or if website is provided in request, update it
+        const websiteFromRequest = req.body?.website || req.query?.website;
+        if (!existingAccount.business_profile?.url || websiteFromRequest) {
+          let website = websiteFromRequest || 'www.talkingjet.com';
+          
+          // Ensure website has protocol (https://)
+          if (website && !website.startsWith('http://') && !website.startsWith('https://')) {
+            website = `https://${website}`;
+          }
+          
+          await stripe.accounts.update(user.stripeAccountId, {
+            business_profile: {
+              url: website,
+            },
+          });
+        }
+      } catch (updateErr) {
+        // Log error but don't block onboarding if update fails
+        console.error('Error updating Stripe account website:', updateErr);
+      }
     }
     if (req.query.upgrade) {
       switch (req.query.upgrade) {

@@ -1,6 +1,13 @@
 @import "style.css";
 @import "STY-modal.css";
 
+/* Bot input */
+.input-11 {
+    width: 1px; height: 1px;
+    position: absolute;
+    left: -9999px;
+}
+
 /* ------------------------------------------------------------- FORMS */
 .nodisplay {
     display: none;

@@ -84,6 +84,10 @@ router.get('/register-user', async (req, res)=>{
 // REGISTER USER - post
 router.post('/register-user', async(req, res)=>{
     try {
+        if (req.body.input_11_gps && req.body.input_11_gps.trim() !== '') {
+            // It's a bot — either drop request or pretend success
+            return res.redirect(`/en/login/0`);
+        }
         //Check if agrees to Terms of Services
         const { agree } = req.body;
         if (!agree) {
